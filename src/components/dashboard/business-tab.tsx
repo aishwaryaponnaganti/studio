@@ -1,7 +1,6 @@
 'use client';
 
 import { useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
 import { ArrowRight, Landmark, Loader2 } from 'lucide-react';
 import { summarizeBusinessIdea } from '@/ai/flows/summarize-business-idea';
 import { Button } from '@/components/ui/button';
@@ -15,8 +14,34 @@ const fundingSchemes = [
   { name: 'PMEGP', description: 'A credit-linked subsidy programme for setting up of new micro-enterprises in the non-farm sector.', interest: 'Varies', eligibility: 'Above 18 years, passed 8th standard' },
 ];
 
+const indianBanks = [
+  // Public Sector Banks
+  { name: 'State Bank of India', description: 'India\'s largest public sector bank.' },
+  { name: 'Punjab National Bank', description: 'One of the oldest banks in India.' },
+  { name: 'Bank of Baroda', description: 'A major Indian multinational, public sector banking company.' },
+  { name: 'Canara Bank', description: 'A leading public sector bank with a large network.' },
+  { name: 'Union Bank of India', description: 'One of the leading public sector banks of the country.' },
+  { name: 'Bank of India', description: 'A prominent commercial bank under the Ministry of Finance.' },
+  { name: 'Indian Bank', description: 'A major public sector bank headquartered in Chennai.' },
+
+  // Private Sector Banks
+  { name: 'HDFC Bank', description: 'India\'s largest private sector bank by assets.' },
+  { name: 'ICICI Bank', description: 'A multinational banking and financial services company.' },
+  { name: 'Axis Bank', description: 'One of the largest private sector banks in India.' },
+  { name: 'Kotak Mahindra Bank', description: 'A leading Indian private sector bank.' },
+  { name: 'IndusInd Bank', description: 'Specializes in retail banking services.' },
+  { name: 'Yes Bank', description: 'A high-end private sector bank.' },
+  { name: 'Federal Bank', description: 'A major Indian commercial bank in the private sector.' },
+  
+  // Regional and Other Banks
+  { name: 'Bandhan Bank', description: 'Focuses on microfinance and retail banking.' },
+  { name: 'RBL Bank', description: 'A fast-growing private sector bank.' },
+  { name: 'South Indian Bank', description: 'A major private sector bank headquartered in Kerala.' },
+];
+
+
 function SubmitButton() {
-  const { pending } = useFormStatus();
+  const { pending } = useActionState();
   return (
     <Button type="submit" disabled={pending} className="w-full">
       {pending ? (
@@ -112,6 +137,21 @@ export function BusinessTab() {
             </CardContent>
             <CardFooter>
               <Button variant="secondary" className="w-full">Learn More</Button>
+            </CardFooter>
+          </Card>
+        ))}
+
+        <h2 className="text-2xl font-bold font-headline mt-8">Explore Banks</h2>
+         {indianBanks.map(bank => (
+          <Card key={bank.name}>
+            <CardHeader className='pb-4'>
+              <CardTitle className="flex items-center gap-2 text-xl"><Landmark className="text-primary h-5 w-5"/>{bank.name}</CardTitle>
+              <CardDescription>{bank.description}</CardDescription>
+            </CardHeader>
+            <CardFooter>
+              <Button variant="outline" className="w-full">
+                Visit Website
+              </Button>
             </CardFooter>
           </Card>
         ))}
