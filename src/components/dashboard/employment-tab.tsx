@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { Building, MapPin, Shield, Star } from 'lucide-react';
+import { Building, MapPin, Shield, Star, LocateFixed } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { useToast } from '@/hooks/use-toast';
 
 const jobs = [
   { id: 1, title: 'Corporate Admin', company: 'Tech Solutions Ltd.', location: 'Bangalore', type: 'Educated', safety: 5, imageId: 'job-corporate' },
@@ -33,9 +34,56 @@ function SafetyRating({ rating }: { rating: number }) {
 
 export function EmploymentTab() {
   const [monitoring, setMonitoring] = useState(false);
+  const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
+  const [locationError, setLocationError] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const educatedJobs = jobs.filter(job => job.type === 'Educated');
   const uneducatedJobs = jobs.filter(job => job.type === 'Uneducated');
+
+  const handleMonitoringChange = (checked: boolean) => {
+    setMonitoring(checked);
+    if (checked) {
+      setLocationError(null);
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          setLocation({
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+          });
+          toast({
+            title: 'Monitoring Enabled',
+            description: 'Your location is now being securely monitored.',
+          });
+        },
+        (error) => {
+          console.error('Geolocation Error:', error);
+          let description = 'An unknown error occurred while getting your location.';
+          if (error.code === error.PERMISSION_DENIED) {
+            description = 'Please allow location access in your browser settings to use this feature.';
+          } else if (error.code === error.POSITION_UNAVAILABLE) {
+            description = 'Your location information is currently unavailable.';
+          }
+          setLocationError(description);
+          toast({
+            variant: 'destructive',
+            title: 'Location Error',
+            description,
+          });
+          setMonitoring(false);
+          setLocation(null);
+        }
+      );
+    } else {
+      setLocation(null);
+      setLocationError(null);
+      toast({
+        title: 'Monitoring Disabled',
+        description: 'Location tracking has been turned off.',
+      });
+    }
+  };
+
 
   const JobCard = ({ job }: { job: typeof jobs[0] }) => {
     const image = PlaceHolderImages.find(img => img.id === job.imageId);
@@ -107,15 +155,22 @@ export function EmploymentTab() {
               <Label htmlFor="safety-monitoring" className="text-base font-medium flex-grow">
                 {monitoring ? 'Monitoring Active' : 'Enable Monitoring'}
               </Label>
-              <Switch id="safety-monitoring" checked={monitoring} onCheckedChange={setMonitoring} />
+              <Switch id="safety-monitoring" checked={monitoring} onCheckedChange={handleMonitoringChange} />
             </div>
-            {monitoring && (
+            {monitoring && location && (
                <Alert>
-                <Shield className="h-4 w-4" />
-                <AlertTitle>Status: Safe</AlertTitle>
+                <LocateFixed className="h-4 w-4" />
+                <AlertTitle>Status: Safe & Monitored</AlertTitle>
                 <AlertDescription>
-                  We are tracking your location securely. In case of deviation into an unsafe area, your emergency contacts will be alerted.
+                  Your location ({location.latitude.toFixed(4)}, {location.longitude.toFixed(4)}) is being tracked. In case of deviation into an unsafe area, your emergency contacts will be alerted.
                 </AlertDescription>
+              </Alert>
+            )}
+             {locationError && (
+              <Alert variant="destructive">
+                <LocateFixed className="h-4 w-4" />
+                <AlertTitle>Could Not Get Location</AlertTitle>
+                <AlertDescription>{locationError}</AlertDescription>
               </Alert>
             )}
             <Button variant="destructive" className="w-full">
