@@ -3,7 +3,7 @@
 import { config } from 'dotenv';
 config();
 
-import '@/ai/flows/summarize-business-idea.ts';
+import '@/ai/flows/generate-business-plan.ts';
 import '@/ai/flows/multilingual-assistant.ts';
 import '@/ai/flows/generate-job-descriptions.ts';
 import '@/ai/flows/text-to-speech-flow.ts';

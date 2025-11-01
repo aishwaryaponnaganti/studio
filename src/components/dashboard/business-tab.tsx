@@ -3,7 +3,7 @@
 import { useActionState, useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Landmark, Loader2, Mic, Play, Square, Languages, Wand2 } from 'lucide-react';
-import { summarizeBusinessIdea } from '@/ai/flows/summarize-business-idea';
+import { generateBusinessPlan } from '@/ai/flows/generate-business-plan';
 import { generateBusinessPrompt } from '@/ai/flows/generate-business-prompt';
 import { textToSpeech } from '@/ai/flows/text-to-speech-flow';
 import { speechToText } from '@/ai/flows/speech-to-text-flow';
@@ -60,11 +60,11 @@ function SubmitButton({ pending }: { pending: boolean }) {
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Analyzing...
+          Generating...
         </>
       ) : (
         <>
-          Analyze My Idea
+          Generate Business Plan
           <ArrowRight className="ml-2 h-4 w-4" />
         </>
       )}
@@ -73,7 +73,7 @@ function SubmitButton({ pending }: { pending: boolean }) {
 }
 
 export function BusinessTab() {
-  const [state, formAction, isPending] = useActionState(summarizeBusinessIdeaAction, null);
+  const [state, formAction, isPending] = useActionState(generateBusinessPlanAction, null);
   const [ideaText, setIdeaText] = useState('');
   const [language, setLanguage] = useState('en-US');
   const [isRecording, setIsRecording] = useState(false);
@@ -87,24 +87,24 @@ export function BusinessTab() {
 
   useEffect(() => {
     // @ts-ignore
-    if (state?.summary && !state?.error) {
+    if (state?.businessPlan && !state?.error) {
       // Don't clear the text area so the user can see the prompt they used
     }
   }, [state]);
 
-  async function summarizeBusinessIdeaAction(
+  async function generateBusinessPlanAction(
     _prevState: any,
     formData: FormData,
-  ): Promise<{ summary: string } | { error: string } | null> {
+  ): Promise<{ businessPlan: string } | { error: string } | null> {
     const businessIdea = formData.get('businessIdea') as string;
     if (!businessIdea || businessIdea.trim().length < 20) {
       return { error: 'Please provide a detailed business idea (at least 20 characters).' };
     }
     try {
-      const result = await summarizeBusinessIdea({ businessIdea });
+      const result = await generateBusinessPlan({ businessIdea });
       return result;
     } catch (e) {
-      return { error: 'Failed to analyze idea. Please try again.' };
+      return { error: 'Failed to generate business plan. Please try again.' };
     }
   }
 
@@ -172,18 +172,18 @@ export function BusinessTab() {
 
   const handlePlayAnalysis = async () => {
     // @ts-ignore
-    const summaryText = state?.summary;
-    if (!summaryText || isSynthesizing) return;
+    const planText = state?.businessPlan;
+    if (!planText || isSynthesizing) return;
 
     setIsSynthesizing(true);
     try {
-      const { audioDataUri } = await textToSpeech({ text: summaryText, language });
+      const { audioDataUri } = await textToSpeech({ text: planText, language });
       if (audioPlayerRef.current) {
         audioPlayerRef.current.src = audioDataUri;
         audioPlayerRef.current.play();
       }
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Playback Failed', description: 'Could not generate audio for the analysis. Please try again.' });
+      toast({ variant: 'destructive', title: 'Playback Failed', description: 'Could not generate audio for the business plan. Please try again.' });
     } finally {
       setIsSynthesizing(false);
     }
@@ -197,8 +197,8 @@ export function BusinessTab() {
         <Card>
           <form action={formAction}>
             <CardHeader>
-              <CardTitle>AI Business Idea Analyzer</CardTitle>
-              <CardDescription>Enter a simple business idea, use our AI to refine it into a detailed prompt, and then get a full analysis.</CardDescription>
+              <CardTitle>AI Business Plan Generator</CardTitle>
+              <CardDescription>Enter a simple idea, refine it with AI into a detailed prompt, and then generate a full business plan.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
@@ -251,19 +251,19 @@ export function BusinessTab() {
         </Card>
 
         {/* @ts-ignore */}
-        {state?.summary && (
+        {state?.businessPlan && (
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>AI Analysis Result</CardTitle>
+              <CardTitle>AI-Generated Business Plan</CardTitle>
               <Button onClick={handlePlayAnalysis} disabled={isSynthesizing || isRecording} size="icon" variant="outline">
                 {isSynthesizing ? <Loader2 className="animate-spin" /> : <Play />}
-                <span className="sr-only">Play Analysis</span>
+                <span className="sr-only">Play Business Plan</span>
               </Button>
             </CardHeader>
             <CardContent>
-              <div className="text-sm text-foreground space-y-4 whitespace-pre-wrap font-body">
+              <div className="prose prose-sm dark:prose-invert max-w-none text-foreground space-y-4 whitespace-pre-wrap font-body">
                 {/* @ts-ignore */}
-                {state.summary}
+                {state.businessPlan}
               </div>
             </CardContent>
           </Card>
