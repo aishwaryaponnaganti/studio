@@ -2,8 +2,9 @@
 
 import { useActionState, useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Landmark, Loader2, Mic, Play, Square, Languages } from 'lucide-react';
+import { ArrowRight, Landmark, Loader2, Mic, Play, Square, Languages, Wand2 } from 'lucide-react';
 import { summarizeBusinessIdea } from '@/ai/flows/summarize-business-idea';
+import { generateBusinessPrompt } from '@/ai/flows/generate-business-prompt';
 import { textToSpeech } from '@/ai/flows/text-to-speech-flow';
 import { speechToText } from '@/ai/flows/speech-to-text-flow';
 
@@ -78,6 +79,7 @@ export function BusinessTab() {
   const [isRecording, setIsRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [isSynthesizing, setIsSynthesizing] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const audioPlayerRef = useRef<HTMLAudioElement | null>(null);
@@ -86,7 +88,7 @@ export function BusinessTab() {
   useEffect(() => {
     // @ts-ignore
     if (state?.summary && !state?.error) {
-      setIdeaText('');
+      // Don't clear the text area so the user can see the prompt they used
     }
   }, [state]);
 
@@ -105,6 +107,22 @@ export function BusinessTab() {
       return { error: 'Failed to analyze idea. Please try again.' };
     }
   }
+
+  const handleGeneratePrompt = async () => {
+    if (!ideaText || ideaText.trim().length < 10) {
+       toast({ variant: 'destructive', title: 'Idea Too Short', description: 'Please enter a brief business idea first (at least 10 characters).' });
+       return;
+    }
+    setIsGenerating(true);
+    try {
+      const { efficientPrompt } = await generateBusinessPrompt({ businessIdea: ideaText });
+      setIdeaText(efficientPrompt);
+    } catch (error) {
+      toast({ variant: 'destructive', title: 'Prompt Generation Failed', description: 'Could not generate a better prompt. Please try again.' });
+    } finally {
+      setIsGenerating(false);
+    }
+  };
 
   const handleRecord = async () => {
     if (isRecording) {
@@ -171,7 +189,7 @@ export function BusinessTab() {
     }
   };
 
-  const isProcessing = isPending || isRecording || isTranscribing || isSynthesizing;
+  const isProcessing = isPending || isRecording || isTranscribing || isSynthesizing || isGenerating;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -180,10 +198,10 @@ export function BusinessTab() {
           <form action={formAction}>
             <CardHeader>
               <CardTitle>AI Business Idea Analyzer</CardTitle>
-              <CardDescription>Share your business idea, and our AI will provide constructive feedback, suggest improvements, and identify potential challenges.</CardDescription>
+              <CardDescription>Enter a simple business idea, use our AI to refine it into a detailed prompt, and then get a full analysis.</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <div className="flex flex-col sm:flex-row gap-2">
                    <div className="flex items-center gap-2">
                     <Languages className="text-muted-foreground" />
@@ -202,19 +220,26 @@ export function BusinessTab() {
                     {isRecording ? <Square className="mr-2 text-red-500" /> : <Mic className="mr-2" />}
                     {isRecording ? 'Stop' : isTranscribing ? 'Transcribing...' : 'Record Idea'}
                   </Button>
+                   <Button type="button" variant="outline" onClick={handleGeneratePrompt} disabled={isProcessing} className="w-full sm:w-auto">
+                    {isGenerating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2"/>}
+                    {isGenerating ? 'Generating...' : 'Generate Prompt'}
+                  </Button>
                 </div>
-                <Label htmlFor="business-idea" className="sr-only">Your Business Idea</Label>
-                <Textarea
-                  id="business-idea"
-                  name="businessIdea"
-                  placeholder="Describe your business idea in detail here, or use the voice recorder."
-                  rows={8}
-                  required
-                  minLength={20}
-                  value={ideaText}
-                  onChange={(e) => setIdeaText(e.target.value)}
-                  disabled={isProcessing}
-                />
+                 <div className="space-y-2">
+                  <Label htmlFor="business-idea">Your Business Idea</Label>
+                  <Textarea
+                    id="business-idea"
+                    name="businessIdea"
+                    placeholder="e.g., 'An app for selling handmade crafts by rural women' or use the voice recorder."
+                    rows={8}
+                    required
+                    minLength={20}
+                    value={ideaText}
+                    onChange={(e) => setIdeaText(e.target.value)}
+                    disabled={isProcessing}
+                  />
+                  <p className="text-xs text-muted-foreground">Start with a simple idea, then click "Generate Prompt" to let AI expand it for a better analysis.</p>
+                </div>
               </div>
               {/* @ts-ignore */}
               {state?.error && <p className="text-sm font-medium text-destructive mt-2">{state.error}</p>}
@@ -236,11 +261,9 @@ export function BusinessTab() {
               </Button>
             </CardHeader>
             <CardContent>
-              <div className="text-sm text-foreground space-y-4">
+              <div className="text-sm text-foreground space-y-4 whitespace-pre-wrap font-body">
                 {/* @ts-ignore */}
-                {state.summary.split('\n').map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
+                {state.summary}
               </div>
             </CardContent>
           </Card>
