@@ -133,7 +133,9 @@ export function BusinessTab() {
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mediaRecorder = new MediaRecorder(stream);
+      // Specify the MIME type for wider compatibility
+      const options = { mimeType: 'audio/webm' };
+      const mediaRecorder = new MediaRecorder(stream, options);
       mediaRecorderRef.current = mediaRecorder;
       audioChunksRef.current = [];
 
@@ -155,6 +157,7 @@ export function BusinessTab() {
             });
             setIdeaText(transcription);
           } catch (error) {
+            console.error('Transcription Error:', error);
             toast({ variant: 'destructive', title: 'Transcription Failed', description: 'Could not transcribe audio. Please try again.' });
           } finally {
             setIsTranscribing(false);
@@ -166,6 +169,7 @@ export function BusinessTab() {
       mediaRecorder.start();
       setIsRecording(true);
     } catch (err) {
+      console.error('Microphone Error:', err);
       toast({ variant: 'destructive', title: 'Microphone Error', description: 'Could not access microphone. Please check permissions.' });
     }
   };
