@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { ArrowRight, Landmark, Loader2 } from 'lucide-react';
 import { summarizeBusinessIdea } from '@/ai/flows/summarize-business-idea';
 import { Button } from '@/components/ui/button';
@@ -34,7 +35,7 @@ function SubmitButton() {
 }
 
 export function BusinessTab() {
-  const [state, formAction] = useFormState(summarizeBusinessIdeaAction, null);
+  const [state, formAction] = useActionState(summarizeBusinessIdeaAction, null);
 
   async function summarizeBusinessIdeaAction(
     _prevState: any,
