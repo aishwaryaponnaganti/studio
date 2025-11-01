@@ -1,13 +1,31 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Landmark, Loader2 } from 'lucide-react';
+import { ArrowRight, Landmark, Loader2, Mic, Play, Square, Languages } from 'lucide-react';
 import { summarizeBusinessIdea } from '@/ai/flows/summarize-business-idea';
+import { textToSpeech } from '@/ai/flows/text-to-speech-flow';
+import { speechToText } from '@/ai/flows/speech-to-text-flow';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
+
+const languages = [
+  { code: 'en-US', name: 'English' },
+  { code: 'hi-IN', name: 'Hindi' },
+  { code: 'te-IN', name: 'Telugu' },
+  { code: 'ta-IN', name: 'Tamil' },
+  { code: 'kn-IN', name: 'Kannada' },
+  { code: 'bn-IN', name: 'Bengali' },
+  { code: 'mr-IN', name: 'Marathi' },
+  { code: 'gu-IN', name: 'Gujarati' },
+  { code: 'ml-IN', name: 'Malayalam' },
+  { code: 'ur-IN', name: 'Urdu' },
+];
 
 const fundingSchemes = [
   { name: 'Mudra Yojana', description: 'Collateral-free loans up to ₹10 lakh for non-corporate, non-farm small/micro enterprises.', interest: 'Varies by bank', eligibility: 'All non-farm businesses' },
@@ -16,7 +34,6 @@ const fundingSchemes = [
 ];
 
 const indianBanks = [
-  // Public Sector Banks
   { name: 'State Bank of India', description: 'India\'s largest public sector bank.', website: 'https://www.sbi.co.in' },
   { name: 'Punjab National Bank', description: 'One of the oldest banks in India.', website: 'https://www.pnbindia.in' },
   { name: 'Bank of Baroda', description: 'A major Indian multinational, public sector banking company.', website: 'https://www.bankofbaroda.in' },
@@ -24,8 +41,6 @@ const indianBanks = [
   { name: 'Union Bank of India', description: 'One of the leading public sector banks of the country.', website: 'https://www.unionbankofindia.co.in' },
   { name: 'Bank of India', description: 'A prominent commercial bank under the Ministry of Finance.', website: 'https://www.bankofindia.co.in' },
   { name: 'Indian Bank', description: 'A major public sector bank headquartered in Chennai.', website: 'https://www.indianbank.in' },
-
-  // Private Sector Banks
   { name: 'HDFC Bank', description: 'India\'s largest private sector bank by assets.', website: 'https://www.hdfcbank.com' },
   { name: 'ICICI Bank', description: 'A multinational banking and financial services company.', website: 'https://www.icicibank.com' },
   { name: 'Axis Bank', description: 'One of the largest private sector banks in India.', website: 'https://www.axisbank.com' },
@@ -33,17 +48,12 @@ const indianBanks = [
   { name: 'IndusInd Bank', description: 'Specializes in retail banking services.', website: 'https://www.indusind.com' },
   { name: 'Yes Bank', description: 'A high-end private sector bank.', website: 'https://www.yesbank.in' },
   { name: 'Federal Bank', description: 'A major Indian commercial bank in the private sector.', website: 'https://www.federalbank.co.in' },
-  
-  // Regional and Other Banks
   { name: 'Bandhan Bank', description: 'Focuses on microfinance and retail banking.', website: 'https://www.bandhanbank.com' },
   { name: 'RBL Bank', description: 'A fast-growing private sector bank.', website: 'https://www.rblbank.com' },
   { name: 'South Indian Bank', description: 'A major private sector bank headquartered in Kerala.', website: 'https://www.southindianbank.com' },
 ];
 
-
-function SubmitButton() {
-  // @ts-ignore
-  const { pending } = useActionState();
+function SubmitButton({ pending }: { pending: boolean }) {
   return (
     <Button type="submit" disabled={pending} className="w-full">
       {pending ? (
@@ -62,7 +72,23 @@ function SubmitButton() {
 }
 
 export function BusinessTab() {
-  const [state, formAction] = useActionState(summarizeBusinessIdeaAction, null);
+  const [state, formAction, isPending] = useActionState(summarizeBusinessIdeaAction, null);
+  const [ideaText, setIdeaText] = useState('');
+  const [language, setLanguage] = useState('en-US');
+  const [isRecording, setIsRecording] = useState(false);
+  const [isTranscribing, setIsTranscribing] = useState(false);
+  const [isSynthesizing, setIsSynthesizing] = useState(false);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const audioPlayerRef = useRef<HTMLAudioElement | null>(null);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    // @ts-ignore
+    if (state?.summary && !state?.error) {
+      setIdeaText('');
+    }
+  }, [state]);
 
   async function summarizeBusinessIdeaAction(
     _prevState: any,
@@ -80,6 +106,73 @@ export function BusinessTab() {
     }
   }
 
+  const handleRecord = async () => {
+    if (isRecording) {
+      mediaRecorderRef.current?.stop();
+      setIsRecording(false);
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mediaRecorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = mediaRecorder;
+      audioChunksRef.current = [];
+
+      mediaRecorder.ondataavailable = event => {
+        audioChunksRef.current.push(event.data);
+      };
+
+      mediaRecorder.onstop = async () => {
+        setIsTranscribing(true);
+        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
+        const reader = new FileReader();
+        reader.readAsDataURL(audioBlob);
+        reader.onloadend = async () => {
+          const base64Audio = reader.result as string;
+          try {
+            const { transcription } = await speechToText({
+              audioDataUri: base64Audio,
+              language: language,
+            });
+            setIdeaText(transcription);
+          } catch (error) {
+            toast({ variant: 'destructive', title: 'Transcription Failed', description: 'Could not transcribe audio. Please try again.' });
+          } finally {
+            setIsTranscribing(false);
+          }
+        };
+        stream.getTracks().forEach(track => track.stop());
+      };
+
+      mediaRecorder.start();
+      setIsRecording(true);
+    } catch (err) {
+      toast({ variant: 'destructive', title: 'Microphone Error', description: 'Could not access microphone. Please check permissions.' });
+    }
+  };
+
+  const handlePlayAnalysis = async () => {
+    // @ts-ignore
+    const summaryText = state?.summary;
+    if (!summaryText || isSynthesizing) return;
+
+    setIsSynthesizing(true);
+    try {
+      const { audioDataUri } = await textToSpeech({ text: summaryText, language });
+      if (audioPlayerRef.current) {
+        audioPlayerRef.current.src = audioDataUri;
+        audioPlayerRef.current.play();
+      }
+    } catch (error) {
+      toast({ variant: 'destructive', title: 'Playback Failed', description: 'Could not generate audio for the analysis. Please try again.' });
+    } finally {
+      setIsSynthesizing(false);
+    }
+  };
+
+  const isProcessing = isPending || isRecording || isTranscribing || isSynthesizing;
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <div className="lg:col-span-2 space-y-6">
@@ -90,23 +183,44 @@ export function BusinessTab() {
               <CardDescription>Share your business idea, and our AI will provide constructive feedback, suggest improvements, and identify potential challenges.</CardDescription>
             </CardHeader>
             <CardContent>
-              <Label htmlFor="business-idea" className="sr-only">Your Business Idea</Label>
-              <Textarea
-                id="business-idea"
-                name="businessIdea"
-                placeholder="Describe your business idea in detail here..."
-                rows={8}
-                required
-                minLength={20}
-              />
-               {/* @ts-ignore */}
-               {state?.error && (
-                // @ts-ignore
-                <p className="text-sm font-medium text-destructive mt-2">{state.error}</p>
-              )}
+              <div className="space-y-4">
+                <div className="flex flex-col sm:flex-row gap-2">
+                   <div className="flex items-center gap-2">
+                    <Languages className="text-muted-foreground" />
+                    <Select onValueChange={setLanguage} defaultValue={language} disabled={isProcessing}>
+                      <SelectTrigger className="w-full sm:w-[120px]">
+                        <SelectValue placeholder="Language" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {languages.map(lang => (
+                          <SelectItem key={lang.code} value={lang.code}>{lang.name}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <Button type="button" variant="outline" onClick={handleRecord} disabled={isProcessing} className="w-full sm:w-auto">
+                    {isRecording ? <Square className="mr-2 text-red-500" /> : <Mic className="mr-2" />}
+                    {isRecording ? 'Stop' : isTranscribing ? 'Transcribing...' : 'Record Idea'}
+                  </Button>
+                </div>
+                <Label htmlFor="business-idea" className="sr-only">Your Business Idea</Label>
+                <Textarea
+                  id="business-idea"
+                  name="businessIdea"
+                  placeholder="Describe your business idea in detail here, or use the voice recorder."
+                  rows={8}
+                  required
+                  minLength={20}
+                  value={ideaText}
+                  onChange={(e) => setIdeaText(e.target.value)}
+                  disabled={isProcessing}
+                />
+              </div>
+              {/* @ts-ignore */}
+              {state?.error && <p className="text-sm font-medium text-destructive mt-2">{state.error}</p>}
             </CardContent>
             <CardFooter>
-              <SubmitButton />
+              <SubmitButton pending={isPending} />
             </CardFooter>
           </form>
         </Card>
@@ -114,8 +228,12 @@ export function BusinessTab() {
         {/* @ts-ignore */}
         {state?.summary && (
           <Card>
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>AI Analysis Result</CardTitle>
+              <Button onClick={handlePlayAnalysis} disabled={isSynthesizing || isRecording} size="icon" variant="outline">
+                {isSynthesizing ? <Loader2 className="animate-spin" /> : <Play />}
+                <span className="sr-only">Play Analysis</span>
+              </Button>
             </CardHeader>
             <CardContent>
               <div className="text-sm text-foreground space-y-4">
@@ -164,6 +282,7 @@ export function BusinessTab() {
           </Card>
         ))}
       </div>
+      <audio ref={audioPlayerRef} className="hidden" />
     </div>
   );
 }
