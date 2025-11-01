@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A diverse group of empowered Indian women smiling.",
+      "imageUrl": "https://images.unsplash.com/photo-1761125050322-bbfc155571bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbXBvd2VyZWQlMjBpbmRpYW4lMjB3b21lbnxlbnwwfHx8fDE3NjE5NjY1ODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "empowered indian women"
+    },
+    {
+      "id": "job-corporate",
+      "description": "A woman working in a modern office.",
+      "imageUrl": "https://images.unsplash.com/photo-1600275669439-14e40452d20b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMG9mZmljZXxlbnwwfHx8fDE3NjE4ODkxMjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman office"
+    },
+    {
+      "id": "job-tailor",
+      "description": "A woman working at a sewing machine.",
+      "imageUrl": "https://images.unsplash.com/photo-1753162657191-c8002d067f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMHRhaWxvcnxlbnwwfHx8fDE3NjE5NjY1ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman tailor"
+    },
+    {
+      "id": "business-idea",
+      "description": "A lightbulb representing a new idea.",
+      "imageUrl": "https://images.unsplash.com/photo-1603571993026-f3d79ff1c1b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsaWdodGJ1bGIlMjBpZGVhfGVufDB8fHx8MTc2MTg4OTk2MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lightbulb idea"
+    },
+    {
+      "id": "funding",
+      "description": "Illustrations of coins and currency notes.",
+      "imageUrl": "https://images.unsplash.com/photo-1624953187665-7d41d0ade16e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtb25leSUyMGZpbmFuY2V8ZW58MHx8fHwxNzYxOTY2NTgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "money finance"
+    }
+  ]
 }
