@@ -15,31 +15,16 @@ export function Dashboard() {
 
   return (
     <>
-      <div className="relative w-full h-[400px] md:h-[500px]">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            className="object-cover"
-            data-ai-hint={heroImage.imageHint}
-            priority
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="container text-center px-4">
-            <h1 className="text-4xl md:text-6xl font-headline font-bold text-foreground">
-              Welcome to ShaktiSphere
-            </h1>
-            <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-              A complete ecosystem that empowers Indian women to find safe jobs, launch businesses, and receive constant guidance and protection.
-            </p>
-          </div>
+      <div className="container pt-12 pb-12 px-4">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-6xl font-headline font-bold text-foreground">
+            Welcome to ShaktiSphere
+          </h1>
+          <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+            A complete ecosystem that empowers Indian women to find safe jobs, launch businesses, and receive constant guidance and protection.
+          </p>
         </div>
-      </div>
 
-      <div className="container -mt-24 md:-mt-32 z-10 relative pb-12 px-4">
         <Tabs defaultValue="overview" className="w-full">
           <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto h-auto p-2">
             <TabsTrigger value="overview" className="py-2 sm:text-base">Overview</TabsTrigger>
