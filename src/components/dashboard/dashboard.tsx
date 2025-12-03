@@ -1,16 +1,18 @@
 'use client';
 
-import Image from 'next/image';
+import { useState } from 'react';
 import { Bot, Briefcase, Handshake, Lightbulb, LocateFixed, Shield, Settings } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { EmploymentTab } from './employment-tab';
 import { BusinessTab } from './business-tab';
 import { MultilingualAssistant } from './multilingual-assistant';
+import { SettingsTab } from './settings-tab';
 
 export function Dashboard() {
+  const [activeTab, setActiveTab] = useState('overview');
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
 
   return (
@@ -25,11 +27,12 @@ export function Dashboard() {
           </p>
         </div>
 
-        <Tabs defaultValue="overview" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto h-auto p-2">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-4 max-w-3xl mx-auto h-auto p-2">
             <TabsTrigger value="overview" className="py-2 sm:text-base">Overview</TabsTrigger>
             <TabsTrigger value="employment" className="py-2 sm:text-base">Employment</TabsTrigger>
             <TabsTrigger value="business" className="py-2 sm:text-base">Business</TabsTrigger>
+            <TabsTrigger value="settings" className="py-2 sm:text-base">Settings</TabsTrigger>
           </TabsList>
           
           <TabsContent value="overview" className="mt-6">
@@ -82,7 +85,10 @@ export function Dashboard() {
                   <CardDescription>Secure location tracking system to ensure your safety when you travel for work.</CardDescription>
                 </CardContent>
               </Card>
-              <Card>
+              <Card 
+                className="cursor-pointer hover:bg-muted/50 transition-colors"
+                onClick={() => setActiveTab('settings')}
+              >
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2"><Settings className="text-primary"/> App Settings</CardTitle>
                 </CardHeader>
@@ -99,6 +105,10 @@ export function Dashboard() {
 
           <TabsContent value="business" className="mt-6">
             <BusinessTab />
+          </TabsContent>
+
+          <TabsContent value="settings" className="mt-6">
+            <SettingsTab />
           </TabsContent>
         </Tabs>
       </div>
