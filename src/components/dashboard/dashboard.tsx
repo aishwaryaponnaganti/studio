@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Bot, Briefcase, Handshake, Lightbulb, LocateFixed, Shield } from 'lucide-react';
+import { Bot, Briefcase, Handshake, Lightbulb, LocateFixed, Shield, Settings } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -80,6 +80,14 @@ export function Dashboard() {
                 </CardHeader>
                 <CardContent>
                   <CardDescription>Secure location tracking system to ensure your safety when you travel for work.</CardDescription>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2"><Settings className="text-primary"/> App Settings</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription>Customize your language, notifications, and other application preferences.</CardDescription>
                 </CardContent>
               </Card>
             </div>
