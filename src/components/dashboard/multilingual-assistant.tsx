@@ -17,7 +17,31 @@ type Message = {
   content: string;
 };
 
-const languages = ['Hindi', 'English', 'Telugu', 'Tamil', 'Kannada', 'Bengali', 'Marathi', 'Gujarati', 'Malayalam', 'Urdu', 'Odia', 'Assamese', 'Punjabi'];
+const languages = [
+  'English',
+  'Hindi',
+  'Assamese',
+  'Bengali',
+  'Bodo',
+  'Dogri',
+  'Gujarati',
+  'Kannada',
+  'Kashmiri',
+  'Konkani',
+  'Maithili',
+  'Malayalam',
+  'Manipuri',
+  'Marathi',
+  'Nepali',
+  'Odia',
+  'Punjabi',
+  'Sanskrit',
+  'Santali',
+  'Sindhi',
+  'Tamil',
+  'Telugu',
+  'Urdu',
+];
 
 export function MultilingualAssistant() {
   const [messages, setMessages] = useState<Message[]>([]);

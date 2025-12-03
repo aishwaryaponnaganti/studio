@@ -16,16 +16,29 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 
 const languages = [
-  { code: 'en-US', name: 'English' },
-  { code: 'hi-IN', name: 'Hindi' },
-  { code: 'te-IN', name: 'Telugu' },
-  { code: 'ta-IN', name: 'Tamil' },
-  { code: 'kn-IN', name: 'Kannada' },
-  { code: 'bn-IN', name: 'Bengali' },
-  { code: 'mr-IN', name: 'Marathi' },
-  { code: 'gu-IN', name: 'Gujarati' },
-  { code: 'ml-IN', name: 'Malayalam' },
-  { code: 'ur-IN', name: 'Urdu' },
+  { name: 'English', code: 'en-IN' },
+  { name: 'Hindi', code: 'hi-IN' },
+  { name: 'Assamese', code: 'as-IN' },
+  { name: 'Bengali', code: 'bn-IN' },
+  { name: 'Bodo', code: 'brx-IN' },
+  { name: 'Dogri', code: 'doi-IN' },
+  { name: 'Gujarati', code: 'gu-IN' },
+  { name: 'Kannada', code: 'kn-IN' },
+  { name: 'Kashmiri', code: 'ks-IN' },
+  { name: 'Konkani', code: 'kok-IN' },
+  { name: 'Maithili', code: 'mai-IN' },
+  { name: 'Malayalam', code: 'ml-IN' },
+  { name: 'Manipuri', code: 'mni-IN' },
+  { name: 'Marathi', code: 'mr-IN' },
+  { name: 'Nepali', code: 'ne-IN' },
+  { name: 'Odia', code: 'or-IN' },
+  { name: 'Punjabi', code: 'pa-IN' },
+  { name: 'Sanskrit', code: 'sa-IN' },
+  { name: 'Santali', code: 'sat-IN' },
+  { name: 'Sindhi', code: 'sd-IN' },
+  { name: 'Tamil', code: 'ta-IN' },
+  { name: 'Telugu', code: 'te-IN' },
+  { name: 'Urdu', code: 'ur-IN' },
 ];
 
 const fundingSchemes = [
@@ -75,7 +88,7 @@ function SubmitButton({ pending }: { pending: boolean }) {
 export function BusinessTab() {
   const [state, formAction, isPending] = useActionState(generateBusinessPlanAction, null);
   const [ideaText, setIdeaText] = useState('');
-  const [language, setLanguage] = useState('en-US');
+  const [language, setLanguage] = useState('en-IN');
   const [isRecording, setIsRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [isSynthesizing, setIsSynthesizing] = useState(false);
