@@ -1,41 +1,16 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useToast } from '@/hooks/use-toast';
 
-export function SettingsTab() {
-  const [theme, setTheme] = useState('light');
-  const { toast } = useToast();
+type SettingsTabProps = {
+  theme: string;
+  onThemeChange: (isDark: boolean) => void;
+};
 
-  useEffect(() => {
-    const storedTheme = localStorage.getItem('theme') || 'light';
-    setTheme(storedTheme);
-    if (storedTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, []);
-
-  const handleThemeChange = (isDark: boolean) => {
-    const newTheme = isDark ? 'dark' : 'light';
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-    toast({
-      title: 'Theme Updated',
-      description: `Switched to ${newTheme} mode.`,
-    });
-  };
-
+export function SettingsTab({ theme, onThemeChange }: SettingsTabProps) {
   const languages = [
     { name: 'English', code: 'en-IN' },
     { name: 'Hindi', code: 'hi-IN' },
@@ -106,7 +81,7 @@ export function SettingsTab() {
             <Switch
               id="theme-switch"
               checked={theme === 'dark'}
-              onCheckedChange={handleThemeChange}
+              onCheckedChange={onThemeChange}
             />
           </div>
         </CardContent>

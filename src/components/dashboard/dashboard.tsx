@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import { Bot, Briefcase, Handshake, Lightbulb, LocateFixed, Shield, Settings } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,8 +10,14 @@ import { BusinessTab } from './business-tab';
 import { MultilingualAssistant } from './multilingual-assistant';
 import { SettingsTab } from './settings-tab';
 
-export function Dashboard() {
-  const [activeTab, setActiveTab] = useState('overview');
+type DashboardProps = {
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+  theme: string;
+  onThemeChange: (isDark: boolean) => void;
+};
+
+export function Dashboard({ activeTab, setActiveTab, theme, onThemeChange }: DashboardProps) {
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
 
   return (
@@ -108,7 +113,7 @@ export function Dashboard() {
           </TabsContent>
 
           <TabsContent value="settings" className="mt-6">
-            <SettingsTab />
+            <SettingsTab theme={theme} onThemeChange={onThemeChange} />
           </TabsContent>
         </Tabs>
       </div>
