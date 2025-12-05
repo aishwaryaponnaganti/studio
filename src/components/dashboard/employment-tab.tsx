@@ -1,17 +1,20 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
-import { Building, MapPin, Shield, Star, LocateFixed } from 'lucide-react';
+import { useActionState, useState } from 'react';
+import { Building, MapPin, Shield, Star, LocateFixed, Loader2, ArrowRight } from 'lucide-react';
+import { generateJobDescription } from '@/ai/flows/generate-job-descriptions';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
+import { Textarea } from '../ui/textarea';
 
 const jobs = [
   { id: 1, title: 'Corporate Admin', company: 'Tech Solutions Ltd.', location: 'Bangalore', type: 'Educated', safety: 5, imageId: 'job-corporate' },
@@ -32,11 +35,50 @@ function SafetyRating({ rating }: { rating: number }) {
   );
 }
 
+function SubmitButton({ pending }: { pending: boolean }) {
+  return (
+    <Button type="submit" disabled={pending} className="w-full">
+      {pending ? (
+        <>
+          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          Generating...
+        </>
+      ) : (
+        <>
+          Generate Description
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </>
+      )}
+    </Button>
+  );
+}
+
 export function EmploymentTab() {
   const [monitoring, setMonitoring] = useState(false);
   const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [state, formAction, isPending] = useActionState(generateJobDescriptionAction, null);
   const { toast } = useToast();
+
+  async function generateJobDescriptionAction(
+    _prevState: any,
+    formData: FormData,
+  ): Promise<{ jobDescription: string } | { error: string } | null> {
+    const jobTitle = formData.get('jobTitle') as string;
+    const keywords = formData.get('keywords') as string;
+
+    if (!jobTitle || !keywords) {
+      return { error: 'Please provide both a job title and keywords.' };
+    }
+    
+    try {
+      const result = await generateJobDescription({ jobTitle, keywords });
+      return result;
+    } catch (e) {
+      return { error: 'Failed to generate job description. Please try again.' };
+    }
+  }
+
 
   const educatedJobs = jobs.filter(job => job.type === 'Educated');
   const uneducatedJobs = jobs.filter(job => job.type === 'Uneducated');
@@ -143,6 +185,42 @@ export function EmploymentTab() {
             ))}
           </div>
         </div>
+         <Card>
+          <form action={formAction}>
+            <CardHeader>
+              <CardTitle>AI Job Description Generator</CardTitle>
+              <CardDescription>For entrepreneurs: enter a job title and keywords to generate a professional job description.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="jobTitle">Job Title</Label>
+                <Input id="jobTitle" name="jobTitle" placeholder="e.g., Master Tailor" required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="keywords">Keywords</Label>
+                <Input id="keywords" name="keywords" placeholder="e.g., cutting, stitching, pattern making, team supervision" required />
+              </div>
+              {/* @ts-ignore */}
+              {state?.error && <p className="text-sm font-medium text-destructive mt-2">{state.error}</p>}
+            </CardContent>
+            <CardFooter>
+              <SubmitButton pending={isPending} />
+            </CardFooter>
+          </form>
+        </Card>
+        {/* @ts-ignore */}
+        {state?.jobDescription && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Generated Job Description</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="prose prose-sm dark:prose-invert max-w-none text-foreground space-y-4 whitespace-pre-wrap font-body">
+                <Textarea readOnly value={state.jobDescription} rows={12} className="bg-muted" />
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </div>
       <div>
         <Card className="sticky top-20">
