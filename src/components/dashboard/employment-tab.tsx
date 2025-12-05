@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useActionState, useState } from 'react';
-import { Building, MapPin, Shield, Star, LocateFixed, Loader2, ArrowRight } from 'lucide-react';
+import { Building, MapPin, Shield, Star, LocateFixed, Loader2, ArrowRight, Link as LinkIcon } from 'lucide-react';
 import { generateJobDescription } from '@/ai/flows/generate-job-descriptions';
 
 import { Badge } from '@/components/ui/badge';
@@ -17,12 +17,14 @@ import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '../ui/textarea';
 
 const jobs = [
-  { id: 1, title: 'Corporate Admin', company: 'Tech Solutions Ltd.', location: 'Bangalore', type: 'Educated', safety: 5, imageId: 'job-corporate' },
-  { id: 2, title: 'Master Tailor', company: 'Shree Garments', location: 'Jaipur', type: 'Uneducated', safety: 4, imageId: 'job-tailor' },
-  { id: 3, title: 'Data Entry Operator (Remote)', company: 'InfoData Inc.', location: 'Work from Home', type: 'Educated', safety: 5, imageId: 'job-corporate' },
-  { id: 4, title: 'Beauty Services Professional', company: 'Glamour Salon', location: 'Mumbai', type: 'Uneducated', safety: 4, imageId: 'job-tailor' },
-  { id: 5, title: 'Healthcare Assistant', company: 'Apollo Hospital', location: 'Delhi', type: 'Educated', safety: 5, imageId: 'job-corporate' },
-  { id: 6, title: 'Housekeeping Staff', company: 'Elite Services', location: 'Pune', type: 'Uneducated', safety: 3, imageId: 'job-tailor' },
+  { id: 1, title: 'Senior React Developer', company: 'Tech Mahindra', location: 'Bangalore', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Naukri.com' },
+  { id: 2, title: 'Handicraft Artisan', company: 'Jaipur Crafts', location: 'Jaipur', type: 'Uneducated', safety: 4, imageId: 'job-tailor', source: 'Local NGO' },
+  { id: 3, title: 'Digital Marketing Manager', company: 'Growthify', location: 'Remote', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'LinkedIn' },
+  { id: 4, title: 'Beautician & Stylist', company: 'Urban Company', location: 'Mumbai', type: 'Uneducated', safety: 4, imageId: 'job-tailor', source: 'Apna.co' },
+  { id: 5, title: 'Registered Nurse', company: 'Apollo Hospital', location: 'Delhi', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Indeed' },
+  { id: 6, title: 'Food Delivery Partner', company: 'Swiggy', location: 'Pune', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'Swiggy Partner App' },
+  { id: 7, title: 'Data Scientist', company: 'Tata Consultancy Services', location: 'Hyderabad', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Foundit' },
+  { id: 8, title: 'Garment Factory Worker', company: 'Shahi Exports', location: 'Tiruppur', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'WorkIndia' },
 ];
 
 function SafetyRating({ rating }: { rating: number }) {
@@ -131,7 +133,7 @@ export function EmploymentTab() {
     const image = PlaceHolderImages.find(img => img.id === job.imageId);
     return (
       <Card key={job.id} className="overflow-hidden flex flex-col">
-        <CardHeader className="pb-0">
+        <CardHeader className="pb-4">
           {image && (
             <div className="relative h-40 w-full mb-4">
               <Image
@@ -154,7 +156,12 @@ export function EmploymentTab() {
             </div>
           </div>
         </CardHeader>
-        <CardContent className="flex-grow"></CardContent>
+        <CardContent className="flex-grow pt-0">
+          <div className="text-xs text-muted-foreground flex items-center gap-1.5">
+            <LinkIcon className="h-3 w-3" />
+            <span>via {job.source}</span>
+          </div>
+        </CardContent>
         <CardFooter className="flex justify-between items-center bg-muted/50 py-3 px-6">
           <div className="flex flex-col">
             <span className="text-xs font-semibold text-muted-foreground">Safety Rating</span>
@@ -178,7 +185,7 @@ export function EmploymentTab() {
           </div>
         </div>
         <div>
-          <h2 className="text-2xl font-bold font-headline mb-4">Jobs for Uneducated Women</h2>
+          <h2 className="text-2xl font-bold font-headline mb-4">Jobs for Uneducated & Semi-Skilled Women</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {uneducatedJobs.map(job => (
               <JobCard key={job.id} job={job} />
@@ -260,3 +267,5 @@ export function EmploymentTab() {
     </div>
   );
 }
+
+    
