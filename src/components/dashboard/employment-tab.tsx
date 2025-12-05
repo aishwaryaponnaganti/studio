@@ -18,12 +18,12 @@ import { Textarea } from '../ui/textarea';
 
 const jobs = [
   { id: 1, title: 'Senior React Developer', company: 'Tech Mahindra', location: 'Bangalore', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Naukri.com' },
-  { id: 2, title: 'Handicraft Artisan', company: 'Jaipur Crafts', location: 'Jaipur', type: 'Uneducated', safety: 4, imageId: 'job-tailor', source: 'Local NGO' },
-  { id: 3, title: 'Digital Marketing Manager', company: 'Growthify', location: 'Remote', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'LinkedIn' },
-  { id: 4, title: 'Beautician & Stylist', company: 'Urban Company', location: 'Mumbai', type: 'Uneducated', safety: 4, imageId: 'job-tailor', source: 'Apna.co' },
-  { id: 5, title: 'Registered Nurse', company: 'Apollo Hospital', location: 'Delhi', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Indeed' },
+  { id: 2, title: 'Digital Marketing Manager', company: 'Growthify', location: 'Remote', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'LinkedIn' },
+  { id: 3, title: 'Data Scientist', company: 'Tata Consultancy Services', location: 'Hyderabad', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Foundit' },
+  { id: 4, title: 'Registered Nurse', company: 'Apollo Hospital', location: 'Delhi', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Indeed' },
+  { id: 5, title: 'Housekeeping Staff', company: 'Urban Company', location: 'Mumbai', type: 'Uneducated', safety: 4, imageId: 'job-tailor', source: 'Apna App' },
   { id: 6, title: 'Food Delivery Partner', company: 'Swiggy', location: 'Pune', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'Swiggy Partner App' },
-  { id: 7, title: 'Data Scientist', company: 'Tata Consultancy Services', location: 'Hyderabad', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Foundit' },
+  { id: 7, 'title': 'Cook for Household', 'company': 'Private Residence', 'location': 'Chennai', 'type': 'Uneducated', 'safety': 4, 'imageId': 'job-tailor', 'source': 'Helper4U' },
   { id: 8, title: 'Garment Factory Worker', company: 'Shahi Exports', location: 'Tiruppur', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'WorkIndia' },
 ];
 
@@ -267,5 +267,7 @@ export function EmploymentTab() {
     </div>
   );
 }
+
+    
 
     
