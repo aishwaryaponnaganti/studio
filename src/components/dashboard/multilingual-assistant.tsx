@@ -11,6 +11,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { Avatar, AvatarFallback } from '../ui/avatar';
 import { ScrollArea } from '../ui/scroll-area';
 import { cn } from '@/lib/utils';
+import { useTranslations } from '@/hooks/use-translations';
 
 type Message = {
   role: 'user' | 'assistant';
@@ -18,32 +19,13 @@ type Message = {
 };
 
 const languages = [
-  'English',
-  'Hindi',
-  'Assamese',
-  'Bengali',
-  'Bodo',
-  'Dogri',
-  'Gujarati',
-  'Kannada',
-  'Kashmiri',
-  'Konkani',
-  'Maithili',
-  'Malayalam',
-  'Manipuri',
-  'Marathi',
-  'Nepali',
-  'Odia',
-  'Punjabi',
-  'Sanskrit',
-  'Santali',
-  'Sindhi',
-  'Tamil',
-  'Telugu',
-  'Urdu',
+  'Assamese', 'Bengali', 'Bodo', 'Dogri', 'English', 'Gujarati', 'Hindi', 'Kannada', 'Kashmiri', 
+  'Konkani', 'Maithili', 'Malayalam', 'Manipuri', 'Marathi', 'Nepali', 'Odia', 'Punjabi', 
+  'Sanskrit', 'Santali', 'Sindhi', 'Tamil', 'Telugu', 'Urdu',
 ];
 
 export function MultilingualAssistant() {
+  const { t } = useTranslations();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [language, setLanguage] = useState('English');
@@ -70,7 +52,7 @@ export function MultilingualAssistant() {
       const assistantMessage: Message = { role: 'assistant', content: response.response };
       setMessages(prev => [...prev, assistantMessage]);
     } catch (error) {
-      const errorMessage: Message = { role: 'assistant', content: "Sorry, I couldn't process your request. Please try again." };
+      const errorMessage: Message = { role: 'assistant', content: t('assistant.error') };
       setMessages(prev => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
@@ -82,18 +64,18 @@ export function MultilingualAssistant() {
       <SheetTrigger asChild>
         <Button className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg" size="icon">
           <Bot className="h-8 w-8" />
-          <span className="sr-only">Open AI Assistant</span>
+          <span className="sr-only">{t('assistant.open')}</span>
         </Button>
       </SheetTrigger>
       <SheetContent className="flex flex-col w-full sm:max-w-lg">
         <SheetHeader>
-          <SheetTitle>24/7 AI Assistant</SheetTitle>
-          <SheetDescription>Your personal guide. Ask me anything in your native language.</SheetDescription>
+          <SheetTitle>{t('assistant.title')}</SheetTitle>
+          <SheetDescription>{t('assistant.description')}</SheetDescription>
         </SheetHeader>
         <div className="py-4">
           <Select onValueChange={setLanguage} defaultValue={language}>
             <SelectTrigger>
-              <SelectValue placeholder="Select a language" />
+              <SelectValue placeholder={t('assistant.selectLanguagePlaceholder')} />
             </SelectTrigger>
             <SelectContent>
               {languages.map(lang => (
@@ -143,7 +125,7 @@ export function MultilingualAssistant() {
           <Input
             value={input}
             onChange={e => setInput(e.target.value)}
-            placeholder="Type your message..."
+            placeholder={t('assistant.inputPlaceholder')}
             disabled={isLoading}
           />
           <Button type="submit" size="icon" disabled={isLoading}>

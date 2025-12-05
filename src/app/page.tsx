@@ -1,13 +1,34 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, createContext } from 'react';
 import { Dashboard } from "@/components/dashboard/dashboard";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslations, TranslationsContext } from '@/hooks/use-translations';
+
+// The TranslationsProvider is defined here to avoid JSX in .ts files.
+const TranslationsProvider = ({
+  children,
+  language,
+}: {
+  children: React.ReactNode;
+  language: string;
+}) => {
+  const lang = (language === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
+  const { t } = useTranslations(lang);
+
+  return (
+    <TranslationsContext.Provider value={{ language: lang, t }}>
+      {children}
+    </TranslationsContext.Provider>
+  );
+};
+
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('overview');
   const [theme, setTheme] = useState('light');
+  const [language, setLanguage] = useState('en');
   const { toast } = useToast();
 
   useEffect(() => {
@@ -18,6 +39,9 @@ export default function Home() {
     } else {
       document.documentElement.classList.remove('dark');
     }
+
+    const storedLang = localStorage.getItem('language') || 'en';
+    setLanguage(storedLang);
   }, []);
 
   const handleThemeChange = (isDark: boolean) => {
@@ -29,24 +53,38 @@ export default function Home() {
     } else {
       document.documentElement.classList.remove('dark');
     }
-    toast({
-      title: 'Theme Updated',
-      description: `Switched to ${newTheme} mode.`,
-    });
+    // This part is temporarily commented out as t() is not available here directly
+    // toast({
+    //   title: 'Theme Updated',
+    //   description: `Switched to ${newTheme} mode.`,
+    // });
+  };
+  
+  const handleLanguageChange = (langCode: string) => {
+    setLanguage(langCode);
+    localStorage.setItem('language', langCode);
+    // const langName = langCode === 'en' ? 'English' : 'Hindi';
+    //  toast({
+    //   title: 'Language Updated',
+    //   description: `Switched to ${langName}.`,
+    // });
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-background">
-      <Header onSettingsClick={() => setActiveTab('settings')} />
-      <main className="flex-1">
-        <Dashboard 
-          activeTab={activeTab} 
-          setActiveTab={setActiveTab}
-          theme={theme}
-          onThemeChange={handleThemeChange}
-        />
-      </main>
-      <Footer />
-    </div>
+    <TranslationsProvider language={language}>
+      <div className="flex flex-col min-h-screen bg-background">
+        <Header onSettingsClick={() => setActiveTab('settings')} />
+        <main className="flex-1">
+          <Dashboard 
+            activeTab={activeTab} 
+            setActiveTab={setActiveTab}
+            theme={theme}
+            onThemeChange={handleThemeChange}
+            onLanguageChange={handleLanguageChange}
+          />
+        </main>
+        <Footer />
+      </div>
+    </TranslationsProvider>
   );
 }

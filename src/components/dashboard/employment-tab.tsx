@@ -15,21 +15,28 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '../ui/textarea';
+import { useTranslations } from '@/hooks/use-translations';
 
 const jobs = [
-  { id: 1, title: 'Senior React Developer', company: 'Tech Mahindra', location: 'Bangalore', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Naukri.com' },
-  { id: 2, title: 'Digital Marketing Manager', company: 'Growthify', location: 'Remote', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'LinkedIn' },
-  { id: 3, title: 'Data Scientist', company: 'Tata Consultancy Services', location: 'Hyderabad', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Foundit' },
-  { id: 4, title: 'Registered Nurse', company: 'Apollo Hospital', location: 'Delhi', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Indeed' },
-  { id: 5, title: 'Housekeeping Staff', company: 'Urban Company', location: 'Mumbai', type: 'Uneducated', safety: 4, imageId: 'job-tailor', source: 'Apna App' },
-  { id: 6, title: 'Food Delivery Partner', company: 'Swiggy', location: 'Pune', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'Swiggy Partner App' },
-  { id: 7, 'title': 'Cook for Household', 'company': 'Private Residence', 'location': 'Chennai', 'type': 'Uneducated', 'safety': 4, 'imageId': 'job-tailor', 'source': 'Helper4U' },
-  { id: 8, title: 'Garment Factory Worker', company: 'Shahi Exports', location: 'Tiruppur', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'WorkIndia' },
+    // Educated Jobs from various sources
+    { id: 1, title: 'Senior React Developer', company: 'Tech Mahindra', location: 'Bangalore', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Naukri.com' },
+    { id: 2, title: 'Digital Marketing Manager', company: 'Growthify', location: 'Remote', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'LinkedIn' },
+    { id: 3, title: 'Data Scientist', company: 'Tata Consultancy Services', location: 'Hyderabad', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Foundit' },
+    { id: 4, title: 'Registered Nurse', company: 'Apollo Hospital', location: 'Delhi', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Indeed' },
+
+    // Uneducated/Semi-skilled Jobs from various sources
+    { id: 5, title: 'Housekeeping Staff', company: 'Urban Company', location: 'Mumbai', type: 'Uneducated', safety: 4, imageId: 'job-tailor', source: 'Apna App' },
+    { id: 6, title: 'Food Delivery Partner', company: 'Swiggy', location: 'Pune', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'Swiggy Partner App' },
+    { id: 7, title: 'Cook for Household', company: 'Private Residence (via Helper4U)', location: 'Chennai', type: 'Uneducated', safety: 4, imageId: 'job-tailor', source: 'Helper4U' },
+    { id: 8, title: 'Garment Factory Worker', company: 'Shahi Exports (via WorkIndia)', location: 'Tiruppur', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'WorkIndia' },
+    { id: 9, title: 'Electrician Helper', company: 'Local Contractor', location: 'Kolkata', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'OLX Jobs' },
+    { id: 10, title: 'Child Care / Nanny', company: 'BookMyBai Verified', location: 'Noida', type: 'Uneducated', safety: 5, imageId: 'job-tailor', source: 'BookMyBai' }
 ];
 
 function SafetyRating({ rating }: { rating: number }) {
+  const { t } = useTranslations();
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-1" aria-label={`${t('employment.safetyRating')}: ${rating} ${t('employment.outOf5Stars')}`}>
       {[...Array(5)].map((_, i) => (
         <Star key={i} className={`h-4 w-4 ${i < rating ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
       ))}
@@ -38,16 +45,17 @@ function SafetyRating({ rating }: { rating: number }) {
 }
 
 function SubmitButton({ pending }: { pending: boolean }) {
+  const { t } = useTranslations();
   return (
     <Button type="submit" disabled={pending} className="w-full">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Generating...
+          {t('common.generating')}
         </>
       ) : (
         <>
-          Generate Description
+          {t('employment.generateDescriptionButton')}
           <ArrowRight className="ml-2 h-4 w-4" />
         </>
       )}
@@ -56,6 +64,7 @@ function SubmitButton({ pending }: { pending: boolean }) {
 }
 
 export function EmploymentTab() {
+  const { t } = useTranslations();
   const [monitoring, setMonitoring] = useState(false);
   const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
@@ -70,14 +79,14 @@ export function EmploymentTab() {
     const keywords = formData.get('keywords') as string;
 
     if (!jobTitle || !keywords) {
-      return { error: 'Please provide both a job title and keywords.' };
+      return { error: t('employment.jobDescriptionForm.error.missingFields') };
     }
     
     try {
       const result = await generateJobDescription({ jobTitle, keywords });
       return result;
     } catch (e) {
-      return { error: 'Failed to generate job description. Please try again.' };
+      return { error: t('employment.jobDescriptionForm.error.generationFailed') };
     }
   }
 
@@ -96,22 +105,22 @@ export function EmploymentTab() {
             longitude: position.coords.longitude,
           });
           toast({
-            title: 'Monitoring Enabled',
-            description: 'Your location is now being securely monitored.',
+            title: t('employment.monitoring.enabled.title'),
+            description: t('employment.monitoring.enabled.description'),
           });
         },
         (error) => {
           console.error('Geolocation Error:', error);
-          let description = 'An unknown error occurred while getting your location.';
+          let description = t('employment.monitoring.error.unknown');
           if (error.code === error.PERMISSION_DENIED) {
-            description = 'Please allow location access in your browser settings to use this feature.';
+            description = t('employment.monitoring.error.permissionDenied');
           } else if (error.code === error.POSITION_UNAVAILABLE) {
-            description = 'Your location information is currently unavailable.';
+            description = t('employment.monitoring.error.unavailable');
           }
           setLocationError(description);
           toast({
             variant: 'destructive',
-            title: 'Location Error',
+            title: t('employment.monitoring.error.title'),
             description,
           });
           setMonitoring(false);
@@ -122,8 +131,8 @@ export function EmploymentTab() {
       setLocation(null);
       setLocationError(null);
       toast({
-        title: 'Monitoring Disabled',
-        description: 'Location tracking has been turned off.',
+        title: t('employment.monitoring.disabled.title'),
+        description: t('employment.monitoring.disabled.description'),
       });
     }
   };
@@ -150,7 +159,9 @@ export function EmploymentTab() {
             <Building className="h-4 w-4" /> {job.company}
           </CardDescription>
           <div className="flex justify-between items-center pt-2">
-            <Badge variant={job.type === 'Educated' ? 'default' : 'secondary'}>{job.type}</Badge>
+            <Badge variant={job.type === 'Educated' ? 'default' : 'secondary'}>
+              {job.type === 'Educated' ? t('employment.jobType.educated') : t('employment.jobType.uneducated')}
+            </Badge>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <MapPin className="h-4 w-4" /> {job.location}
             </div>
@@ -159,15 +170,15 @@ export function EmploymentTab() {
         <CardContent className="flex-grow pt-0">
           <div className="text-xs text-muted-foreground flex items-center gap-1.5">
             <LinkIcon className="h-3 w-3" />
-            <span>via {job.source}</span>
+            <span>{t('employment.via')} {job.source}</span>
           </div>
         </CardContent>
         <CardFooter className="flex justify-between items-center bg-muted/50 py-3 px-6">
           <div className="flex flex-col">
-            <span className="text-xs font-semibold text-muted-foreground">Safety Rating</span>
+            <span className="text-xs font-semibold text-muted-foreground">{t('employment.safetyRating')}</span>
             <SafetyRating rating={job.safety} />
           </div>
-          <Button>Apply Now</Button>
+          <Button>{t('employment.applyNowButton')}</Button>
         </CardFooter>
       </Card>
     );
@@ -177,7 +188,7 @@ export function EmploymentTab() {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <div className="lg:col-span-2 space-y-8">
         <div>
-          <h2 className="text-2xl font-bold font-headline mb-4">Jobs for Educated Women</h2>
+          <h2 className="text-2xl font-bold font-headline mb-4">{t('employment.educatedJobsTitle')}</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {educatedJobs.map(job => (
               <JobCard key={job.id} job={job} />
@@ -185,7 +196,7 @@ export function EmploymentTab() {
           </div>
         </div>
         <div>
-          <h2 className="text-2xl font-bold font-headline mb-4">Jobs for Uneducated & Semi-Skilled Women</h2>
+          <h2 className="text-2xl font-bold font-headline mb-4">{t('employment.uneducatedJobsTitle')}</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {uneducatedJobs.map(job => (
               <JobCard key={job.id} job={job} />
@@ -195,17 +206,17 @@ export function EmploymentTab() {
          <Card>
           <form action={formAction}>
             <CardHeader>
-              <CardTitle>AI Job Description Generator</CardTitle>
-              <CardDescription>For entrepreneurs: enter a job title and keywords to generate a professional job description.</CardDescription>
+              <CardTitle>{t('employment.jobDescriptionForm.title')}</CardTitle>
+              <CardDescription>{t('employment.jobDescriptionForm.description')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="jobTitle">Job Title</Label>
-                <Input id="jobTitle" name="jobTitle" placeholder="e.g., Master Tailor" required />
+                <Label htmlFor="jobTitle">{t('employment.jobDescriptionForm.jobTitleLabel')}</Label>
+                <Input id="jobTitle" name="jobTitle" placeholder={t('employment.jobDescriptionForm.jobTitlePlaceholder')} required />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="keywords">Keywords</Label>
-                <Input id="keywords" name="keywords" placeholder="e.g., cutting, stitching, pattern making, team supervision" required />
+                <Label htmlFor="keywords">{t('employment.jobDescriptionForm.keywordsLabel')}</Label>
+                <Input id="keywords" name="keywords" placeholder={t('employment.jobDescriptionForm.keywordsPlaceholder')} required />
               </div>
               {/* @ts-ignore */}
               {state?.error && <p className="text-sm font-medium text-destructive mt-2">{state.error}</p>}
@@ -219,7 +230,7 @@ export function EmploymentTab() {
         {state?.jobDescription && (
           <Card>
             <CardHeader>
-              <CardTitle>Generated Job Description</CardTitle>
+              <CardTitle>{t('employment.generatedJobDescription.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="prose prose-sm dark:prose-invert max-w-none text-foreground space-y-4 whitespace-pre-wrap font-body">
@@ -232,34 +243,34 @@ export function EmploymentTab() {
       <div>
         <Card className="sticky top-20">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Shield /> Safety Monitoring</CardTitle>
-            <CardDescription>Enable live monitoring when traveling for a job to ensure your security.</CardDescription>
+            <CardTitle className="flex items-center gap-2"><Shield /> {t('employment.safetyMonitoring.title')}</CardTitle>
+            <CardDescription>{t('employment.safetyMonitoring.description')}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center space-x-4 p-4 border rounded-lg bg-background">
               <Label htmlFor="safety-monitoring" className="text-base font-medium flex-grow">
-                {monitoring ? 'Monitoring Active' : 'Enable Monitoring'}
+                {monitoring ? t('employment.safetyMonitoring.monitoringActive') : t('employment.safetyMonitoring.enableMonitoring')}
               </Label>
               <Switch id="safety-monitoring" checked={monitoring} onCheckedChange={handleMonitoringChange} />
             </div>
             {monitoring && location && (
                <Alert>
                 <LocateFixed className="h-4 w-4" />
-                <AlertTitle>Status: Safe & Monitored</AlertTitle>
+                <AlertTitle>{t('employment.safetyMonitoring.status.title')}</AlertTitle>
                 <AlertDescription>
-                  Your location ({location.latitude.toFixed(4)}, {location.longitude.toFixed(4)}) is being tracked. In case of deviation into an unsafe area, your emergency contacts will be alerted.
+                  {t('employment.safetyMonitoring.status.description', { lat: location.latitude.toFixed(4), long: location.longitude.toFixed(4) })}
                 </AlertDescription>
               </Alert>
             )}
              {locationError && (
               <Alert variant="destructive">
                 <LocateFixed className="h-4 w-4" />
-                <AlertTitle>Could Not Get Location</AlertTitle>
+                <AlertTitle>{t('employment.safetyMonitoring.error.title')}</AlertTitle>
                 <AlertDescription>{locationError}</AlertDescription>
               </Alert>
             )}
             <Button variant="destructive" className="w-full">
-              Send Emergency Alert
+              {t('employment.safetyMonitoring.sendAlertButton')}
             </Button>
           </CardContent>
         </Card>
@@ -267,7 +278,3 @@ export function EmploymentTab() {
     </div>
   );
 }
-
-    
-
-    

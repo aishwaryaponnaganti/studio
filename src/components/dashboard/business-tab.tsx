@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslations } from '@/hooks/use-translations';
 
 const languages = [
   { name: 'English', code: 'en-IN' },
@@ -23,7 +24,7 @@ const languages = [
   { name: 'Bodo', code: 'brx-IN' },
   { name: 'Dogri', code: 'doi-IN' },
   { name: 'Gujarati', code: 'gu-IN' },
-  { name: 'Kannada', code: 'kn-IN' },
+  { name: 'Kannada', 'code': 'kn-IN' },
   { name: 'Kashmiri', code: 'ks-IN' },
   { name: 'Konkani', code: 'kok-IN' },
   { name: 'Maithili', code: 'mai-IN' },
@@ -42,42 +43,31 @@ const languages = [
 ];
 
 const fundingSchemes = [
-  { name: 'Mudra Yojana', description: 'Collateral-free loans up to ₹10 lakh for non-corporate, non-farm small/micro enterprises.', interest: 'Varies by bank', eligibility: 'All non-farm businesses' },
-  { name: 'Stand-Up India', description: 'Bank loans between ₹10 lakh and ₹1 Crore to at least one SC/ST and one woman borrower per bank branch.', interest: 'Base Rate + 3% + Tenor Premium', eligibility: 'SC/ST or Women Entrepreneurs' },
-  { name: 'PMEGP', description: 'A credit-linked subsidy programme for setting up of new micro-enterprises in the non-farm sector.', interest: 'Varies', eligibility: 'Above 18 years, passed 8th standard' },
+  { name: 'Mudra Yojana', descriptionKey: 'mudraYojana.description', interestKey: 'mudraYojana.interest', eligibilityKey: 'mudraYojana.eligibility' },
+  { name: 'Stand-Up India', descriptionKey: 'standUpIndia.description', interestKey: 'standUpIndia.interest', eligibilityKey: 'standUpIndia.eligibility' },
+  { name: 'PMEGP', descriptionKey: 'pmegp.description', interestKey: 'pmegp.interest', eligibilityKey: 'pmegp.eligibility' },
 ];
 
 const indianBanks = [
-  { name: 'State Bank of India', description: 'India\'s largest public sector bank.', website: 'https://www.sbi.co.in' },
-  { name: 'Punjab National Bank', description: 'One of the oldest banks in India.', website: 'https://www.pnbindia.in' },
-  { name: 'Bank of Baroda', description: 'A major Indian multinational, public sector banking company.', website: 'https://www.bankofbaroda.in' },
-  { name: 'Canara Bank', description: 'A leading public sector bank with a large network.', website: 'https://www.canarabank.com' },
-  { name: 'Union Bank of India', description: 'One of the leading public sector banks of the country.', website: 'https://www.unionbankofindia.co.in' },
-  { name: 'Bank of India', description: 'A prominent commercial bank under the Ministry of Finance.', website: 'https://www.bankofindia.co.in' },
-  { name: 'Indian Bank', description: 'A major public sector bank headquartered in Chennai.', website: 'https://www.indianbank.in' },
-  { name: 'HDFC Bank', description: 'India\'s largest private sector bank by assets.', website: 'https://www.hdfcbank.com' },
-  { name: 'ICICI Bank', description: 'A multinational banking and financial services company.', website: 'https://www.icicibank.com' },
-  { name: 'Axis Bank', description: 'One of the largest private sector banks in India.', website: 'https://www.axisbank.com' },
-  { name: 'Kotak Mahindra Bank', description: 'A leading Indian private sector bank.', website: 'https://www.kotak.com' },
-  { name: 'IndusInd Bank', description: 'Specializes in retail banking services.', website: 'https://www.indusind.com' },
-  { name: 'Yes Bank', description: 'A high-end private sector bank.', website: 'https://www.yesbank.in' },
-  { name: 'Federal Bank', description: 'A major Indian commercial bank in the private sector.', website: 'https://www.federalbank.co.in' },
-  { name: 'Bandhan Bank', description: 'Focuses on microfinance and retail banking.', website: 'https://www.bandhanbank.com' },
-  { name: 'RBL Bank', description: 'A fast-growing private sector bank.', website: 'https://www.rblbank.com' },
-  { name: 'South Indian Bank', description: 'A major private sector bank headquartered in Kerala.', website: 'https://www.southindianbank.com' },
+  { name: 'State Bank of India', descriptionKey: 'sbi.description', website: 'https://www.sbi.co.in' },
+  { name: 'Punjab National Bank', descriptionKey: 'pnb.description', website: 'https://www.pnbindia.in' },
+  { name: 'Bank of Baroda', descriptionKey: 'bob.description', website: 'https://www.bankofbaroda.in' },
+  { name: 'HDFC Bank', descriptionKey: 'hdfc.description', website: 'https://www.hdfcbank.com' },
+  { name: 'ICICI Bank', descriptionKey: 'icici.description', website: 'https://www.icicibank.com' },
 ];
 
 function SubmitButton({ pending }: { pending: boolean }) {
+  const { t } = useTranslations();
   return (
     <Button type="submit" disabled={pending} className="w-full">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Generating...
+          {t('common.generating')}
         </>
       ) : (
         <>
-          Generate Business Plan
+          {t('business.generatePlanButton')}
           <ArrowRight className="ml-2 h-4 w-4" />
         </>
       )}
@@ -86,6 +76,7 @@ function SubmitButton({ pending }: { pending: boolean }) {
 }
 
 export function BusinessTab() {
+  const { t } = useTranslations();
   const [state, formAction, isPending] = useActionState(generateBusinessPlanAction, null);
   const [ideaText, setIdeaText] = useState('');
   const [language, setLanguage] = useState('en-IN');
@@ -111,19 +102,19 @@ export function BusinessTab() {
   ): Promise<{ businessPlan: string } | { error: string } | null> {
     const businessIdea = formData.get('businessIdea') as string;
     if (!businessIdea || businessIdea.trim().length < 20) {
-      return { error: 'Please provide a detailed business idea (at least 20 characters).' };
+      return { error: t('business.errors.ideaTooShortForPlan') };
     }
     try {
       const result = await generateBusinessPlan({ businessIdea });
       return result;
     } catch (e) {
-      return { error: 'Failed to generate business plan. Please try again.' };
+      return { error: t('business.errors.planGenerationFailed') };
     }
   }
 
   const handleGeneratePrompt = async () => {
     if (!ideaText || ideaText.trim().length < 10) {
-       toast({ variant: 'destructive', title: 'Idea Too Short', description: 'Please enter a brief business idea first (at least 10 characters).' });
+       toast({ variant: 'destructive', title: t('business.errors.ideaTooShortForPrompt.title'), description: t('business.errors.ideaTooShortForPrompt.description') });
        return;
     }
     setIsGenerating(true);
@@ -131,7 +122,7 @@ export function BusinessTab() {
       const { efficientPrompt } = await generateBusinessPrompt({ businessIdea: ideaText });
       setIdeaText(efficientPrompt);
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Prompt Generation Failed', description: 'Could not generate a better prompt. Please try again.' });
+      toast({ variant: 'destructive', title: t('business.errors.promptGenerationFailed.title'), description: t('business.errors.promptGenerationFailed.description') });
     } finally {
       setIsGenerating(false);
     }
@@ -146,7 +137,6 @@ export function BusinessTab() {
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      // Specify the MIME type for wider compatibility
       const options = { mimeType: 'audio/webm' };
       const mediaRecorder = new MediaRecorder(stream, options);
       mediaRecorderRef.current = mediaRecorder;
@@ -171,7 +161,7 @@ export function BusinessTab() {
             setIdeaText(transcription);
           } catch (error) {
             console.error('Transcription Error:', error);
-            toast({ variant: 'destructive', title: 'Transcription Failed', description: 'Could not transcribe audio. Please try again.' });
+            toast({ variant: 'destructive', title: t('business.errors.transcriptionFailed.title'), description: t('business.errors.transcriptionFailed.description') });
           } finally {
             setIsTranscribing(false);
           }
@@ -183,7 +173,7 @@ export function BusinessTab() {
       setIsRecording(true);
     } catch (err) {
       console.error('Microphone Error:', err);
-      toast({ variant: 'destructive', title: 'Microphone Error', description: 'Could not access microphone. Please check permissions.' });
+      toast({ variant: 'destructive', title: t('business.errors.microphoneError.title'), description: t('business.errors.microphoneError.description') });
     }
   };
 
@@ -200,7 +190,7 @@ export function BusinessTab() {
         audioPlayerRef.current.play();
       }
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Playback Failed', description: 'Could not generate audio for the business plan. Please try again.' });
+      toast({ variant: 'destructive', title: t('business.errors.playbackFailed.title'), description: t('business.errors.playbackFailed.description') });
     } finally {
       setIsSynthesizing(false);
     }
@@ -214,8 +204,8 @@ export function BusinessTab() {
         <Card>
           <form action={formAction}>
             <CardHeader>
-              <CardTitle>AI Business Plan Generator</CardTitle>
-              <CardDescription>Enter a simple idea, refine it with AI into a detailed prompt, and then generate a full business plan.</CardDescription>
+              <CardTitle>{t('business.generator.title')}</CardTitle>
+              <CardDescription>{t('business.generator.description')}</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
@@ -224,7 +214,7 @@ export function BusinessTab() {
                     <Languages className="text-muted-foreground" />
                     <Select onValueChange={setLanguage} defaultValue={language} disabled={isProcessing}>
                       <SelectTrigger className="w-full sm:w-[120px]">
-                        <SelectValue placeholder="Language" />
+                        <SelectValue placeholder={t('common.language')} />
                       </SelectTrigger>
                       <SelectContent>
                         {languages.map(lang => (
@@ -235,19 +225,19 @@ export function BusinessTab() {
                   </div>
                   <Button type="button" variant="outline" onClick={handleRecord} disabled={isProcessing} className="w-full sm:w-auto">
                     {isRecording ? <Square className="mr-2 text-red-500" /> : <Mic className="mr-2" />}
-                    {isRecording ? 'Stop' : isTranscribing ? 'Transcribing...' : 'Record Idea'}
+                    {isRecording ? t('business.recorder.stop') : isTranscribing ? t('business.recorder.transcribing') : t('business.recorder.recordIdea')}
                   </Button>
                    <Button type="button" variant="outline" onClick={handleGeneratePrompt} disabled={isProcessing} className="w-full sm:w-auto">
                     {isGenerating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2"/>}
-                    {isGenerating ? 'Generating...' : 'Generate Prompt'}
+                    {isGenerating ? t('common.generating') : t('business.generatePromptButton')}
                   </Button>
                 </div>
                  <div className="space-y-2">
-                  <Label htmlFor="business-idea">Your Business Idea</Label>
+                  <Label htmlFor="business-idea">{t('business.ideaLabel')}</Label>
                   <Textarea
                     id="business-idea"
                     name="businessIdea"
-                    placeholder="e.g., 'An app for selling handmade crafts by rural women' or use the voice recorder."
+                    placeholder={t('business.ideaPlaceholder')}
                     rows={8}
                     required
                     minLength={20}
@@ -255,7 +245,7 @@ export function BusinessTab() {
                     onChange={(e) => setIdeaText(e.target.value)}
                     disabled={isProcessing}
                   />
-                  <p className="text-xs text-muted-foreground">Start with a simple idea, then click "Generate Prompt" to let AI expand it for a better analysis.</p>
+                  <p className="text-xs text-muted-foreground">{t('business.ideaHelpText')}</p>
                 </div>
               </div>
               {/* @ts-ignore */}
@@ -271,10 +261,10 @@ export function BusinessTab() {
         {state?.businessPlan && (
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>AI-Generated Business Plan</CardTitle>
+              <CardTitle>{t('business.generatedPlan.title')}</CardTitle>
               <Button onClick={handlePlayAnalysis} disabled={isSynthesizing || isRecording} size="icon" variant="outline">
                 {isSynthesizing ? <Loader2 className="animate-spin" /> : <Play />}
-                <span className="sr-only">Play Business Plan</span>
+                <span className="sr-only">{t('business.generatedPlan.playAlt')}</span>
               </Button>
             </CardHeader>
             <CardContent>
@@ -288,34 +278,34 @@ export function BusinessTab() {
       </div>
 
       <div className="space-y-6">
-        <h2 className="text-2xl font-bold font-headline">Funding Assistance</h2>
+        <h2 className="text-2xl font-bold font-headline">{t('business.funding.title')}</h2>
         {fundingSchemes.map(scheme => (
           <Card key={scheme.name}>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Landmark className="text-primary"/>{scheme.name}</CardTitle>
-              <CardDescription>{scheme.description}</CardDescription>
+              <CardTitle className="flex items-center gap-2"><Landmark className="text-primary"/>{t(`business.funding.schemes.${scheme.name.toLowerCase().replace(/ /g, '')}.name`)}</CardTitle>
+              <CardDescription>{t(`business.funding.schemes.${scheme.descriptionKey}`)}</CardDescription>
             </CardHeader>
             <CardContent className="text-sm space-y-2">
-              <p><strong>Interest Rate:</strong> {scheme.interest}</p>
-              <p><strong>Eligibility:</strong> {scheme.eligibility}</p>
+              <p><strong>{t('business.funding.interestRate')}:</strong> {t(`business.funding.schemes.${scheme.interestKey}`)}</p>
+              <p><strong>{t('business.funding.eligibility')}:</strong> {t(`business.funding.schemes.${scheme.eligibilityKey}`)}</p>
             </CardContent>
             <CardFooter>
-              <Button variant="secondary" className="w-full">Learn More</Button>
+              <Button variant="secondary" className="w-full">{t('common.learnMore')}</Button>
             </CardFooter>
           </Card>
         ))}
 
-        <h2 className="text-2xl font-bold font-headline mt-8">Explore Banks</h2>
+        <h2 className="text-2xl font-bold font-headline mt-8">{t('business.banks.title')}</h2>
          {indianBanks.map(bank => (
           <Card key={bank.name}>
             <CardHeader className='pb-4'>
               <CardTitle className="flex items-center gap-2 text-xl"><Landmark className="text-primary h-5 w-5"/>{bank.name}</CardTitle>
-              <CardDescription>{bank.description}</CardDescription>
+              <CardDescription>{t(`business.banks.list.${bank.descriptionKey}`)}</CardDescription>
             </CardHeader>
             <CardFooter>
               <Button variant="outline" className="w-full" asChild>
                 <Link href={bank.website} target="_blank" rel="noopener noreferrer">
-                  Visit Website
+                  {t('business.banks.visitWebsite')}
                 </Link>
               </Button>
             </CardFooter>

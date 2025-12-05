@@ -4,90 +4,91 @@ import { Bot, Briefcase, Handshake, Lightbulb, LocateFixed, Shield, Settings } f
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { EmploymentTab } from './employment-tab';
 import { BusinessTab } from './business-tab';
 import { MultilingualAssistant } from './multilingual-assistant';
 import { SettingsTab } from './settings-tab';
+import { useTranslations } from '@/hooks/use-translations';
 
 type DashboardProps = {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   theme: string;
   onThemeChange: (isDark: boolean) => void;
+  onLanguageChange: (lang: string) => void;
 };
 
-export function Dashboard({ activeTab, setActiveTab, theme, onThemeChange }: DashboardProps) {
-  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
+export function Dashboard({ activeTab, setActiveTab, theme, onThemeChange, onLanguageChange }: DashboardProps) {
+  const { t } = useTranslations();
 
   return (
     <>
       <div className="container pt-12 pb-12 px-4">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-6xl font-headline font-bold text-foreground">
-            Welcome to ShaktiSphere
+            {t('dashboard.welcomeTitle')}
           </h1>
           <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            A complete ecosystem that empowers Indian women to find safe jobs, launch businesses, and receive constant guidance and protection.
+            {t('dashboard.welcomeSubtitle')}
           </p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-4 max-w-3xl mx-auto h-auto p-2">
-            <TabsTrigger value="overview" className="py-2 sm:text-base">Overview</TabsTrigger>
-            <TabsTrigger value="employment" className="py-2 sm:text-base">Employment</TabsTrigger>
-            <TabsTrigger value="business" className="py-2 sm:text-base">Business</TabsTrigger>
-            <TabsTrigger value="settings" className="py-2 sm:text-base">Settings</TabsTrigger>
+            <TabsTrigger value="overview" className="py-2 sm:text-base">{t('tabs.overview')}</TabsTrigger>
+            <TabsTrigger value="employment" className="py-2 sm:text-base">{t('tabs.employment')}</TabsTrigger>
+            <TabsTrigger value="business" className="py-2 sm:text-base">{t('tabs.business')}</TabsTrigger>
+            <TabsTrigger value="settings" className="py-2 sm:text-base">{t('tabs.settings')}</TabsTrigger>
           </TabsList>
           
           <TabsContent value="overview" className="mt-6">
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><Briefcase className="text-primary"/> Job Opportunities</CardTitle>
+                  <CardTitle className="flex items-center gap-2"><Briefcase className="text-primary"/> {t('overview.jobOpportunities.title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription>Access verified jobs for educated & uneducated women, powered by AI-driven matching.</CardDescription>
+                  <CardDescription>{t('overview.jobOpportunities.description')}</CardDescription>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><Lightbulb className="text-primary"/> Business & Entrepreneurship</CardTitle>
+                  <CardTitle className="flex items-center gap-2"><Lightbulb className="text-primary"/> {t('overview.businessAndEntrepreneurship.title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription>Get AI feedback on your business ideas and guidance on funding and resources.</CardDescription>
+                  <CardDescription>{t('overview.businessAndEntrepreneurship.description')}</CardDescription>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><Shield className="text-primary"/> Unmatched Safety</CardTitle>
+                  <CardTitle className="flex items-center gap-2"><Shield className="text-primary"/> {t('overview.unmatchedSafety.title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription>Work confidently with safety-verified jobs, live location tracking, and real-time alerts.</CardDescription>
+                  <CardDescription>{t('overview.unmatchedSafety.description')}</CardDescription>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><Handshake className="text-primary"/> Funding Assistance</CardTitle>
+                  <CardTitle className="flex items-center gap-2"><Handshake className="text-primary"/> {t('overview.fundingAssistance.title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription>Explore government schemes, bank loans, and fintech options with AI-powered guidance.</CardDescription>
+                  <CardDescription>{t('overview.fundingAssistance.description')}</CardDescription>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><Bot className="text-primary"/> AI Assistant</CardTitle>
+                  <CardTitle className="flex items-center gap-2"><Bot className="text-primary"/> {t('overview.aiAssistant.title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription>Your 24/7 personal guide available in 24 Indian languages for all your queries.</CardDescription>
+                  <CardDescription>{t('overview.aiAssistant.description')}</CardDescription>
                 </CardContent>
               </Card>
                <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><LocateFixed className="text-primary"/> Safety Monitoring</CardTitle>
+                  <CardTitle className="flex items-center gap-2"><LocateFixed className="text-primary"/> {t('overview.safetyMonitoring.title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription>Secure location tracking system to ensure your safety when you travel for work.</CardDescription>
+                  <CardDescription>{t('overview.safetyMonitoring.description')}</CardDescription>
                 </CardContent>
               </Card>
               <Card 
@@ -95,10 +96,10 @@ export function Dashboard({ activeTab, setActiveTab, theme, onThemeChange }: Das
                 onClick={() => setActiveTab('settings')}
               >
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><Settings className="text-primary"/> App Settings</CardTitle>
+                  <CardTitle className="flex items-center gap-2"><Settings className="text-primary"/> {t('overview.appSettings.title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription>Customize your language, notifications, and other application preferences.</CardDescription>
+                  <CardDescription>{t('overview.appSettings.description')}</CardDescription>
                 </CardContent>
               </Card>
             </div>
@@ -113,7 +114,11 @@ export function Dashboard({ activeTab, setActiveTab, theme, onThemeChange }: Das
           </TabsContent>
 
           <TabsContent value="settings" className="mt-6">
-            <SettingsTab theme={theme} onThemeChange={onThemeChange} />
+            <SettingsTab 
+              theme={theme} 
+              onThemeChange={onThemeChange}
+              onLanguageChange={onLanguageChange}
+             />
           </TabsContent>
         </Tabs>
       </div>
