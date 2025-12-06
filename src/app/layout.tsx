@@ -4,7 +4,7 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'HerConnect',
+  title: 'Rise Next',
   description: 'An AI-Powered Women Empowerment Platform.',
 };
 

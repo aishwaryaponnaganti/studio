@@ -10,7 +10,7 @@ export const translations = {
       settings: 'Settings',
     },
     footer: {
-      copyright: 'Built to empower. © {{year}} HerConnect. All rights reserved.',
+      copyright: 'Built to empower. © {{year}} Rise Next. All rights reserved.',
     },
     tabs: {
       overview: 'Overview',
@@ -19,7 +19,7 @@ export const translations = {
       settings: 'Settings',
     },
     dashboard: {
-      welcomeTitle: 'Welcome to HerConnect',
+      welcomeTitle: 'Welcome to Rise Next',
       welcomeSubtitle: 'A complete ecosystem that empowers Indian women to find safe jobs, launch businesses, and receive constant guidance and protection.',
     },
     overview: {
@@ -220,7 +220,7 @@ export const translations = {
       settings: 'सेटिंग्स',
     },
     footer: {
-      copyright: 'सशक्त बनाने के लिए निर्मित। © {{year}} हरकनेक्ट। सर्वाधिकार सुरक्षित।',
+      copyright: 'सशक्त बनाने के लिए निर्मित। © {{year}} राइज नेक्स्ट। सर्वाधिकार सुरक्षित।',
     },
     tabs: {
       overview: 'अवलोकन',
@@ -229,7 +229,7 @@ export const translations = {
       settings: 'सेटिंग्स',
     },
     dashboard: {
-      welcomeTitle: 'हरकनेक्ट में आपका स्वागत है',
+      welcomeTitle: 'राइज नेक्स्ट में आपका स्वागत है',
       welcomeSubtitle: 'एक संपूर्ण पारिस्थितिकी तंत्र जो भारतीय महिलाओं को सुरक्षित नौकरी खोजने, व्यवसाय शुरू करने और निरंतर मार्गदर्शन और सुरक्षा प्राप्त करने के लिए सशक्त बनाता है।',
     },
     overview: {
@@ -423,10 +423,10 @@ export const translations = {
   as: {
     common: { generating: 'সৃষ্টি কৰা হৈছে...', language: 'ভাষা', learnMore: 'অধিক জানক' },
     header: { settings: 'ছেটিংছ' },
-    footer: { copyright: 'সশক্তিকৰণৰ বাবে নিৰ্মিত। © {{year}} হাৰকানেক্ট। সৰ্বস্বত্ব সংৰক্ষিত।' },
+    footer: { copyright: 'সশক্তিকৰণৰ বাবে নিৰ্মিত। © {{year}} ৰাইজ নেক্সট। সৰ্বস্বত্ব সংৰক্ষিত।' },
     tabs: { overview: 'অৱলোকন', employment: 'নিয়োগ', business: 'ব্যৱসায়', settings: 'ছেটিংছ' },
     dashboard: {
-      welcomeTitle: 'হাৰকানেক্টলৈ স্বাগতম',
+      welcomeTitle: 'ৰাইজ নেক্সটলৈ স্বাগতম',
       welcomeSubtitle: 'এখন সম্পূৰ্ণ পৰিৱেশ তন্ত্ৰ যি ভাৰতীয় মহিলাসকলক সুৰক্ষিত চাকৰি বিচাৰি উলিওৱা, ব্যৱসায় আৰম্ভ কৰা, আৰু নিৰন্তৰ নিৰ্দেশনা আৰু সুৰক্ষা লাভ কৰাত সহায় কৰে।',
     },
     overview: {
@@ -528,10 +528,10 @@ export const translations = {
   bn: {
     common: { generating: 'তৈরি করা হচ্ছে...', language: 'ভাষা', learnMore: 'আরও জানুন' },
     header: { settings: 'সেটিংস' },
-    footer: { copyright: 'ক্ষমতায়নের জন্য নির্মিত। © {{year}} হারকানেক্ট। সর্বস্বত্ব সংরক্ষিত।' },
+    footer: { copyright: 'ক্ষমতায়নের জন্য নির্মিত। © {{year}} রাইজ নেক্সট। সর্বস্বত্ব সংরক্ষিত।' },
     tabs: { overview: 'সংক্ষিপ্ত বিবরণ', employment: 'কর্মসংস্থান', business: 'ব্যবসা', settings: 'সেটিংস' },
     dashboard: {
-      welcomeTitle: 'হারকানেক্ট-এ স্বাগতম',
+      welcomeTitle: 'রাইজ নেক্সট-এ স্বাগতম',
       welcomeSubtitle: 'একটি সম্পূর্ণ ইকোসিস্টেম যা ভারতীয় মহিলাদের নিরাপদ চাকরি খুঁজে পেতে, ব্যবসা শুরু করতে এবং ক্রমাগত নির্দেশনা ও সুরক্ষা পেতে ক্ষমতায়ন করে।',
     },
     overview: {
@@ -633,10 +633,10 @@ export const translations = {
   gu: {
     common: { generating: 'બનાવવામાં આવી રહ્યું છે...', language: 'ભાષા', learnMore: 'વધુ જાણો' },
     header: { settings: 'સેટિંગ્સ' },
-    footer: { copyright: 'સશક્તિકરણ માટે બનાવેલ. © {{year}} હરકનેક્ટ। સર્વાધિકાર સુરક્ષિત.' },
+    footer: { copyright: 'સશક્તિકરણ માટે બનાવેલ. © {{year}} રાઇઝ નેક્સ્ટ। સર્વાધિકાર સુરક્ષિત.' },
     tabs: { overview: 'ઝાંખી', employment: 'રોજગાર', business: 'વ્યવસાય', settings: 'સેટિંગ્સ' },
     dashboard: {
-      welcomeTitle: 'હરકનેક્ટમાં આપનું સ્વાગત છે',
+      welcomeTitle: 'રાઇઝ નેક્સ્ટમાં આપનું સ્વાગત છે',
       welcomeSubtitle: 'એક સંપૂર્ણ ઇકોસિસ્ટમ જે ભારતીય મહિલાઓને સુરક્ષિત નોકરીઓ શોધવા, વ્યવસાયો શરૂ કરવા અને સતત માર્ગદર્શન અને સુરક્ષા મેળવવા માટે સશક્ત બનાવે છે.',
     },
     overview: {
@@ -738,10 +738,10 @@ export const translations = {
   kn: {
     common: { generating: 'ರಚಿಸಲಾಗುತ್ತಿದೆ...', language: 'ಭಾಷೆ', learnMore: 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ' },
     header: { settings: 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು' },
-    footer: { copyright: 'ಸಬಲೀಕರಣಕ್ಕಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ. © {{year}} ಹರ್‌ಕನೆಕ್ಟ್. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.' },
+    footer: { copyright: 'ಸಬಲೀಕರಣಕ್ಕಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ. © {{year}} ರೈಸ್ ನೆಕ್ಸ್ಟ್. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.' },
     tabs: { overview: 'ಅವಲೋಕನ', employment: 'ಉದ್ಯೋಗ', business: 'ವ್ಯವಹಾರ', settings: 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು' },
     dashboard: {
-      welcomeTitle: 'ಹರ್‌ಕನೆಕ್ಟ್‌ಗೆ ಸುಸ್ವಾಗತ',
+      welcomeTitle: 'ರೈಸ್ ನೆಕ್ಸ್ಟ್‌ಗೆ ಸುಸ್ವಾಗತ',
       welcomeSubtitle: 'ಭಾರತೀಯ ಮಹಿಳೆಯರಿಗೆ ಸುರಕ್ಷಿತ ಉದ್ಯೋಗಗಳನ್ನು ಹುಡುಕಲು, ವ್ಯವಹಾರಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲು ಮತ್ತು ನಿರಂತರ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ರಕ್ಷಣೆಯನ್ನು ಪಡೆಯಲು ಅಧಿಕಾರ ನೀಡುವ ಸಂಪೂರ್ಣ ಪರಿಸರ ವ್ಯವಸ್ಥೆ.',
     },
     overview: {
@@ -843,10 +843,10 @@ export const translations = {
   ml: {
     common: { generating: 'സൃഷ്ടിക്കുന്നു...', language: 'ഭാഷ', learnMore: 'കൂടുതലറിയുക' },
     header: { settings: 'ക്രമീകരണങ്ങൾ' },
-    footer: { copyright: 'അധികാരപ്പെടുത്തുന്നതിനായി നിർമ്മിച്ചത്. © {{year}} ഹെർകണക്ട്. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.' },
+    footer: { copyright: 'അധികാരപ്പെടുത്തുന്നതിനായി നിർമ്മിച്ചത്. © {{year}} റൈസ് നെക്സ്റ്റ്. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.' },
     tabs: { overview: 'അവലോകനം', employment: 'തൊഴിൽ', business: 'ബിസിനസ്', settings: 'ക്രമീകരണങ്ങൾ' },
     dashboard: {
-      welcomeTitle: 'ഹെർകണക്ടിലേക്ക് സ്വാഗതം',
+      welcomeTitle: 'റൈസ് നെക്സ്റ്റിലേക്ക് സ്വാഗതം',
       welcomeSubtitle: 'ഇന്ത്യൻ സ്ത്രീകൾക്ക് സുരക്ഷിതമായ ജോലികൾ കണ്ടെത്താനും, ബിസിനസുകൾ ആരംഭിക്കാനും, നിരന്തരമായ മാർഗ്ഗനിർദ്ദേശവും സംരക്ഷണവും നേടാനും അധികാരം നൽകുന്ന ഒരു സമ്പൂർണ്ണ പരിസ്ഥിതി വ്യവസ്ഥ.',
     },
     overview: {
@@ -948,10 +948,10 @@ export const translations = {
   mni: {
     common: { generating: 'শেমজিনবগী থবক চত্থরি...', language: 'লোল', learnMore: 'খঙহনবীয়ু' },
     header: { settings: 'সেটিংস' },
-    footer: { copyright: 'পঙ্গল পীনবগীদমক শেমখিবা। © {{year}} হারকানেক্ট। হকশিং পুম্নমক লৌশিনজরে।' },
+    footer: { copyright: 'পঙ্গল পীনবগীদমক শেমখিবা। © {{year}} রাইজ নেক্সট। হকশিং পুম্নমক লৌশিনজরে।' },
     tabs: { overview: 'অৱলোকন', employment: 'থবক', business: 'সিনফম', settings: 'সেটিংস' },
     dashboard: {
-      welcomeTitle: 'হারকানেক্টতা তরাম্না ওকচরি',
+      welcomeTitle: 'রাইজ নেক্সটতা তরাম্না ওকচরি',
       welcomeSubtitle: 'ভারতকী নুপীশিংদা অশোই-অঙাম থোকতনবা থবক থিবা, সিনফম হৌদোকপা অমসুং লেপ্তনা লমজিং-লমতাক অমদি ঙাকশেল ফংনবগীদমক পাঙ্গল পীনবা অপুনবা ইকোসিস্টেম অমা।',
     },
     overview: {
@@ -1027,7 +1027,7 @@ export const translations = {
       errors: {
         ideaTooShortForPlan: 'অকুপ্পা সিনফমগী ৱাখল্লোন অমা পীবা হায়জরি (খ্বাইদগী তানা ২০টা ক্যারেক্টার)।',
         planGenerationFailed: 'সিনফমগী প্লান শেমখিবদা মায় পাকত্রে। অমুক হন্না হোৎনবীয়ু।',
-        ideaTooShortForPrompt: { title: 'ৱাখল্লোন অদু অপীকপা ওইরে', description: 'অহানবদা অপীকপা সিনফমগী ৱাখল্লোন অমা ইন্টর তৌবীয়ু (খ্বাইদগী তানা ১০টা ক্যারেক্টার)।' },
+        ideaTooShortForPrompt: { title: 'ৱাখল্লোন অদু অপীকপা ওইরে', description: 'অহানবদা অপীকপা সিনফমগী ৱাখল্লোন অমা ইন্টর तৌবীয়ু (খ্বাইদগী তানা ১০টা ক্যারেক্টার)।' },
         promptGenerationFailed: { title: 'প্রম্পট শেমখিবদা মায় পাকত্রে', description: 'অফবা প্রম্পট শেমগৎপা ঙমদ্রে। অমুক হন্না হোৎনবীয়ু।' },
         transcriptionFailed: { title: 'ট্রান্সক্রিপশন মায় পাকত্রে', description: 'অডিও ট্রান্সক্রাইব তৌবা ঙমদ্রে। অমুক হন্না হোৎনবীয়ু।' },
         microphoneError: { title: 'মাইক্রোফোনগী অশোইবা', description: 'মাইক্রোফোন এক্সেস তৌবা ঙমদ্রে। পার্মিশনশিং চেক তৌবীয়ু।' },
@@ -1053,10 +1053,10 @@ export const translations = {
   or: {
     common: { generating: 'ଜେନେରେଟ୍ କରାଯାଉଛି...', language: 'ଭାଷା', learnMore: 'ଅଧିକ ଜାଣନ୍ତୁ' },
     header: { settings: 'ସେଟିଙ୍ଗ୍‌ସ୍' },
-    footer: { copyright: 'ସଶକ୍ତିକରଣ ପାଇଁ ନିର୍ମିତ। © {{year}} ହର୍‌କନେକ୍ଟ। ସର୍ବସ୍ୱତ୍ତ୍ୱ ସଂରକ୍ଷିତ।' },
+    footer: { copyright: 'ସଶକ୍ତିକରଣ ପାଇଁ ନିର୍ମିତ। © {{year}} ରାଇଜ୍ ନେକ୍ସ୍ଟ। ସର୍ବସ୍ୱତ୍ତ୍ୱ ସଂରକ୍ଷିତ।' },
     tabs: { overview: 'ପର୍ଯ୍ୟବେକ୍ଷଣ', employment: 'ନିଯୁକ୍ତି', business: 'ବ୍ୟବସାୟ', settings: 'ସେଟିଙ୍ଗ୍‌ସ୍' },
     dashboard: {
-      welcomeTitle: 'ହର୍‌କନେକ୍ଟକୁ ସ୍ୱାଗତ',
+      welcomeTitle: 'ରାଇଜ୍ ନେକ୍ସ୍ଟକୁ ସ୍ୱାଗତ',
       welcomeSubtitle: 'ଏକ ସମ୍ପୂର୍ଣ୍ଣ ପରିବେଶ ବ୍ୟବସ୍ଥା ଯାହା ଭାରତୀୟ ମହିଳାମାନଙ୍କୁ ସୁରକ୍ଷିତ ଚାକିରି ଖୋଜିବା, ବ୍ୟବସାୟ ଆରମ୍ଭ କରିବା ଏବଂ ନିରନ୍ତର ମାର୍ଗଦର୍ଶନ ଓ ସୁରକ୍ଷା ପାଇବା ପାଇଁ ସଶକ୍ତ କରେ।',
     },
     overview: {
@@ -1158,10 +1158,10 @@ export const translations = {
   pa: {
     common: { generating: 'ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...', language: 'ਭਾਸ਼ਾ', learnMore: 'ਹੋਰ ਜਾਣੋ' },
     header: { settings: 'ਸੈਟਿੰਗਾਂ' },
-    footer: { copyright: 'ਸ਼ਕਤੀਕਰਨ ਲਈ ਬਣਾਇਆ ਗਿਆ। © {{year}} ਹਰਕਨੈਕਟ। ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।' },
+    footer: { copyright: 'ਸ਼ਕਤੀਕਰਨ ਲਈ ਬਣਾਇਆ ਗਿਆ। © {{year}} ਰਾਈਜ਼ ਨੈਕਸਟ। ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।' },
     tabs: { overview: 'ਸੰਖੇਪ ਜਾਣਕਾਰੀ', employment: 'ਰੁਜ਼ਗਾਰ', business: 'ਕਾਰੋਬਾਰ', settings: 'ਸੈਟਿੰਗਾਂ' },
     dashboard: {
-      welcomeTitle: 'ਹਰਕਨੈਕਟ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ',
+      welcomeTitle: 'ਰਾਈਜ਼ ਨੈਕਸਟ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ',
       welcomeSubtitle: 'ਇੱਕ ਸੰਪੂਰਨ ਈਕੋਸਿਸਟਮ ਜੋ ਭਾਰਤੀ ਔਰਤਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਨੌਕਰੀਆਂ ਲੱਭਣ, ਕਾਰੋਬਾਰ ਸ਼ੁਰੂ ਕਰਨ, ਅਤੇ ਨਿਰੰਤਰ ਮਾਰਗਦਰਸ਼ਨ ਅਤੇ ਸੁਰੱਖਿਆ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਸ਼ਕਤੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।',
     },
     overview: {
@@ -1263,10 +1263,10 @@ export const translations = {
   sat: {
     common: { generating: 'ତିଆରି କରାଯାଉଛି...', language: 'ଭାଷା', learnMore: 'ଅଧିକ ଜାଣନ୍ତୁ' },
     header: { settings: 'ସେଟିଂସ' },
-    footer: { copyright: 'ସଶକ୍ତିକରଣ ପାଇଁ ତିଆରି। © {{year}} ହରକନେକ୍ଟ। ସମସ୍ତ ଅଧିକାର ସୁରକ୍ଷିତ।' },
+    footer: { copyright: 'ସଶକ୍ତିକରଣ ପାଇଁ ତିଆରି। © {{year}} ରାଇଜ୍ ନେକ୍ସ୍ଟ। ସମସ୍ତ ଅଧିକାର ସୁରକ୍ଷିତ।' },
     tabs: { overview: 'ପର୍ଯ୍ୟବେକ୍ଷଣ', employment: 'ନିଯୁକ୍ତି', business: 'ବ୍ୟବସାୟ', settings: 'ସେଟିଂସ' },
     dashboard: {
-      welcomeTitle: 'ହରକନେକ୍ଟକୁ ସ୍ୱାଗତ',
+      welcomeTitle: 'ରାଇଜ୍ ନେକ୍ସ୍ଟକୁ ସ୍ୱାଗତ',
       welcomeSubtitle: 'ଏକ ସମ୍ପୂର୍ଣ୍ଣ ପରିବେଶ ଯାହା ଭାରତୀୟ ମହିଳାମାନଙ୍କୁ ସୁରକ୍ଷିତ ଚାକିରି ଖୋଜିବା, ବ୍ୟବସାୟ ଆରମ୍ଭ କରିବା ଏବଂ ନିରନ୍ତର ମାର୍ଗଦର୍ଶନ ଓ ସୁରକ୍ଷା ପାଇବା ପାଇଁ ସଶକ୍ତ କରେ।',
     },
     overview: {
@@ -1368,10 +1368,10 @@ export const translations = {
   ta: {
     common: { generating: 'உருவாக்கப்படுகிறது...', language: 'மொழி', learnMore: 'மேலும் அறிக' },
     header: { settings: 'அமைப்புகள்' },
-    footer: { copyright: 'அதிகாரமளிப்பதற்காக உருவாக்கப்பட்டது. © {{year}} ஹெர்கனெக்ட். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.' },
+    footer: { copyright: 'அதிகாரமளிப்பதற்காக உருவாக்கப்பட்டது. © {{year}} ரைஸ் நெக்ஸ்ட். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.' },
     tabs: { overview: 'கண்ணோட்டம்', employment: 'வேலைவாய்ப்பு', business: 'வணிகம்', settings: 'அமைப்புகள்' },
     dashboard: {
-      welcomeTitle: 'ஹெர்கனெக்டிற்கு வரவேற்கிறோம்',
+      welcomeTitle: 'ரைஸ் நெக்ஸ்டிற்கு வரவேற்கிறோம்',
       welcomeSubtitle: 'இந்தியப் பெண்களுக்குப் பாதுகாப்பான வேலைகளைக் கண்டறியவும், வணிகங்களைத் தொடங்கவும், நிலையான வழிகாட்டுதலையும் பாதுகாப்பையும் பெறவும் அதிகாரம் அளிக்கும் ஒரு முழுமையான சூழலமைப்பு.',
     },
     overview: {
@@ -1420,7 +1420,7 @@ export const translations = {
       generatePromptButton: 'தூண்டுதலை உருவாக்கு',
       ideaLabel: 'உங்கள் வணிக யோசனை',
       ideaPlaceholder: "எ.கா., 'கிராமப்புறப் பெண்களால் கையால் செய்யப்பட்ட கைவினைப் பொருட்களை விற்பனை செய்வதற்கான ஒரு செயலி' அல்லது குரல் பதிவைப் பயன்படுத்தவும்.",
-      ideaHelpText: 'ஒரு ലളിതമായ ആശയം ഉപയോഗിച്ച് ആരംഭിക്കുക, തുടർന്ന് മികച്ച വിശകലனത്തിനായി AI-യെ വികസിപ്പിക്കാൻ അനുവദിക്കുന്നതിന് "പ്രോംപ്റ്റ് സൃഷ്‌ടിക്കുക" ക്ലിക്കുചെയ്യുക.',
+      ideaHelpText: 'ഒരു ലളിതമായ ആശയം ഉപയോഗിച്ച് ആരംഭിക്കുക, തുടർന്ന് മികച്ച വിശകലനത്തിനായി AI-യെ വികസിപ്പിക്കാൻ അനുവദിക്കുന്നതിന് "പ്രോംപ്റ്റ് സൃഷ്‌ടിക്കുക" ക്ലിക്കുചെയ്യുക.',
       generatePlanButton: 'வணிகத் திட்டத்தை உருவாக்கு',
       generatedPlan: { title: 'AI-உருவாக்கிய வணிகத் திட்டம்', playAlt: 'வணிகத் திட்டத்தை இயக்கு' },
       funding: {
@@ -1473,10 +1473,10 @@ export const translations = {
   te: {
     common: { generating: 'సృష్టించబడుతోంది...', language: 'భాష', learnMore: 'మరింత తెలుసుకోండి' },
     header: { settings: 'సెట్టింగ్‌లు' },
-    footer: { copyright: 'సాధికారత కోసం నిర్మించబడింది. © {{year}} హర్‌కనెక్ట్. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి.' },
+    footer: { copyright: 'సాధికారత కోసం నిర్మించబడింది. © {{year}} రైజ్ నెక్స్ట్. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి.' },
     tabs: { overview: 'అవలోకనం', employment: 'ఉద్యోగం', business: 'వ్యాపారం', settings: 'సెట్టింగ్‌లు' },
     dashboard: {
-      welcomeTitle: 'హర్‌కనెక్ట్‌కు స్వాగతం',
+      welcomeTitle: 'రైజ్ నెక్స్ట్‌కు స్వాగతం',
       welcomeSubtitle: 'భారతీయ మహిళలకు సురక్షితమైన ఉద్యోగాలను కనుగొనడానికి, వ్యాపారాలను ప్రారంభించడానికి మరియు నిరంతర మార్గదర్శకత్వం మరియు రక్షణను పొందడానికి అధికారం ఇచ్చే పూర్తి పర్యావరణ వ్యవస్థ.',
     },
     overview: {
