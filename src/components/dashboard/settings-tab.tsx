@@ -18,6 +18,17 @@ export function SettingsTab({ theme, onThemeChange, onLanguageChange }: Settings
   const languages = [
     { name: 'English', code: 'en' },
     { name: 'Hindi', code: 'hi' },
+    { name: 'Assamese', code: 'as' },
+    { name: 'Bengali', code: 'bn' },
+    { name: 'Gujarati', code: 'gu' },
+    { name: 'Kannada', code: 'kn' },
+    { name: 'Malayalam', code: 'ml' },
+    { name: 'Manipuri', code: 'mni' },
+    { name: 'Odia', code: 'or' },
+    { name: 'Punjabi', code: 'pa' },
+    { name: 'Santali', code: 'sat' },
+    { name: 'Tamil', code: 'ta' },
+    { name: 'Telugu', code: 'te' },
   ];
 
   return (

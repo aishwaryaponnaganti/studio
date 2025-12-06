@@ -24,7 +24,7 @@ const languages = [
   { name: 'Bodo', code: 'brx-IN' },
   { name: 'Dogri', code: 'doi-IN' },
   { name: 'Gujarati', code: 'gu-IN' },
-  { name: 'Kannada', 'code': 'kn-IN' },
+  { name: 'Kannada', code: 'kn-IN' },
   { name: 'Kashmiri', code: 'ks-IN' },
   { name: 'Konkani', code: 'kok-IN' },
   { name: 'Maithili', code: 'mai-IN' },
