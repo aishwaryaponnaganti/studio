@@ -1,3 +1,4 @@
+
 'use client';
 import { useState, useEffect, createContext } from 'react';
 import { Dashboard } from "@/components/dashboard/dashboard";
@@ -5,6 +6,9 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslations, TranslationsContext } from '@/hooks/use-translations';
+
+type LanguageCode = 'en' | 'hi' | 'as' | 'bn' | 'gu' | 'kn' | 'ml' | 'mni' | 'or' | 'pa' | 'sat' | 'ta' | 'te';
+
 
 // The TranslationsProvider is defined here to avoid JSX in .ts files.
 const TranslationsProvider = ({
@@ -14,7 +18,7 @@ const TranslationsProvider = ({
   children: React.ReactNode;
   language: string;
 }) => {
-  const lang = (language === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
+  const lang = language as LanguageCode;
   const { t } = useTranslations(lang);
 
   return (
