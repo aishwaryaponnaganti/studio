@@ -11,7 +11,7 @@ export function Header({ onSettingsClick }: { onSettingsClick?: () => void }) {
       <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
         <Link href="/" className="flex items-center space-x-2">
           <Logo className="h-6 w-6 text-primary" />
-          <span className="font-bold text-lg font-headline">Rise Next</span>
+          <span className="font-bold text-lg font-headline">Her Connect</span>
         </Link>
         <Button variant="ghost" size="icon" onClick={onSettingsClick}>
           <Settings className="h-5 w-5" />

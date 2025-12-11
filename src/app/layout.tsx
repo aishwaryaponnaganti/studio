@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { ClientRoot } from './client-root';
 
 export const metadata: Metadata = {
-  title: 'Rise Next',
+  title: 'Her Connect',
   description: 'An AI-Powered Women Empowerment Platform.',
 };
 
