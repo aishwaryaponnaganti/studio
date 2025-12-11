@@ -605,7 +605,7 @@ export const translations = {
       results: {
         jobSuggestions: {
           title: 'পৰামৰ্শ দিয়া চাকৰিৰ ভূমিকা',
-          immediateFit: 'तत्काल उपयुक्त',
+          immediateFit: 'তৎক্ষণাত উপযুক্ত',
         },
         skillPlan: {
           title: 'আপোনাৰ দক্ষতা বিকাশ পৰিকল্পনা',
@@ -740,7 +740,7 @@ export const translations = {
       results: {
         jobSuggestions: {
           title: 'সুপারিশকৃত চাকরির ভূমিকা',
-          immediateFit: 'तत्काल उपयुक्त',
+          immediateFit: 'অবিলম্বে উপযুক্ত',
         },
         skillPlan: {
           title: 'আপনার দক্ষতা উন্নয়ন পরিকল্পনা',
@@ -875,7 +875,7 @@ export const translations = {
       results: {
         jobSuggestions: {
           title: 'ભલામણ કરેલ નોકરીની ભૂમિકાઓ',
-          immediateFit: 'तत्काल उपयुक्त',
+          immediateFit: 'તાત્કાલિક યોગ્ય',
         },
         skillPlan: {
           title: 'તમારી કૌશલ્ય વિકાસ યોજના',
@@ -903,11 +903,11 @@ export const translations = {
       },
       jobOpportunities: { title: 'ಉದ್ಯೋಗಾವಕಾಶಗಳು', description: 'AI-ಚಾಲಿತ ಹೊಂದಾಣಿಕೆಯಿಂದ ವಿದ್ಯಾವಂತ ಮತ್ತು ಅವಿದ್ಯಾವಂತ ಮಹಿಳೆಯರಿಗಾಗಿ ಪರಿಶೀಲಿಸಿದ ಉದ್ಯೋಗಗಳನ್ನು ಪ್ರವೇಶಿಸಿ.' },
       businessAndEntrepreneurship: { title: 'ವ್ಯವಹಾರ ಮತ್ತು ಉದ್ಯಮಶೀಲತೆ', description: 'ನಿಮ್ಮ ವ್ಯವಹಾರ ಕಲ್ಪನೆಗಳ ಮೇಲೆ AI ಪ್ರತಿಕ್ರಿಯೆ ಮತ್ತು ನಿಧಿ ಮತ್ತು ಸಂಪನ್ಮೂಲಗಳ ಮೇಲೆ ಮಾರ್ಗದರ್ಶನ ಪಡೆಯಿರಿ.' },
-      unmatchedSafety: { title: 'ಸಾಟಿಯಿಲ್ಲದ ಸುರಕ್ಷತೆ', description: 'ಸುರಕ್ಷತೆ-ಪರಿಶೀಲಿಸಿದ ಉದ್ಯೋಗಗಳು, ಲೈವ್ ಸ್ಥಳ ಟ್ರ್ಯಾಕಿಂಗ್ ಮತ್ತು ನೈಜ-ಸಮಯದ ಎಚ್ಚರಿಕೆಗಳೊಂದಿಗೆ ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಕೆಲಸ ಮಾಡಿ.' },
+      unmatchedSafety: { title: 'ಸಾಟಿಯಿಲ್ಲದ ಸುರಕ್ಷತೆ', description: 'ಸುರಕ್ಷತೆ-ಪರಿಶೀಲಿಸಿದ ಉದ್ಯೋಗಗಳು, ಲೈవ్ ಸ್ಥಳ ಟ್ರ್ಯಾಕಿಂಗ್ ಮತ್ತು ನೈಜ-ಸಮಯದ ಎಚ್ಚರಿಕೆಗಳೊಂದಿಗೆ ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಕೆಲಸ ಮಾಡಿ.' },
       fundingAssistance: { title: 'ನಿಧಿ ನೆರವು', description: 'AI-ಚಾಲಿತ ಮಾರ್ಗದರ್ಶನದೊಂದಿಗೆ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು, ಬ್ಯಾಂಕ್ ಸಾಲಗಳು ಮತ್ತು ಫಿನ್‌ಟೆಕ್ ಆಯ್ಕೆಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.' },
       aiAssistant: { title: 'AI ಸಹಾಯಕ', description: 'ನಿಮ್ಮ ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳಿಗೆ 24 ಭಾರತೀಯ ಭಾಷೆಗಳಲ್ಲಿ ಲಭ್ಯವಿರುವ ನಿಮ್ಮ 24/7 ವೈಯಕ್ತಿಕ ಮಾರ್ಗದರ್ಶಿ.' },
       safetyMonitoring: { title: 'ಸುರಕ್ಷತಾ ಮಾನಿಟರಿಂಗ್', description: 'ನೀವು ಕೆಲಸಕ್ಕಾಗಿ ಪ್ರಯಾಣಿಸುವಾಗ ನಿಮ್ಮ ಸುರಕ್ಷತೆಯನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ಸುರಕ್ಷಿತ ಸ್ಥಳ ಟ್ರ್ಯಾಕಿಂಗ್ ವ್ಯವಸ್ಥೆ.' },
-      appSettings: { title: 'ಅಪ್ಲಿಕೇಶನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು', description: 'ನಿಮ್ಮ ಭಾಷೆ, ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಇತರ ಅಪ್ಲಿಕೇಶನ್ ಆದ್ಯತೆಗಳನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ.' },
+      appSettings: { title: 'ಅಪ್ಲಿಕೇಶನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು', description: 'ನಿಮ್ಮ ಭಾಷೆ, ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಇತರ ಅಪ್ಲಿಕೇಶన్ ಆದ್ಯತೆಗಳನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ.' },
     },
     employment: {
       educatedJobsTitle: 'ವಿದ್ಯಾವಂತ ಮಹಿಳೆಯರಿಗಾಗಿ ಉದ್ಯೋಗಗಳು',
@@ -932,7 +932,7 @@ export const translations = {
         title: 'ಸುರಕ್ಷತಾ ಮಾನಿಟರಿಂಗ್',
         description: 'ಉದ್ಯೋಗಕ್ಕಾಗಿ ಪ್ರಯಾಣಿಸುವಾಗ ನಿಮ್ಮ ಭದ್ರತೆಯನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ಲೈವ್ ಮಾನಿಟರಿಂಗ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.',
         enableMonitoring: 'ಮಾನಿಟರಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸಿ',
-        monitoringActive: 'ಮಾನಿਟರಿಂಗ್ ಸಕ್ರಿಯ',
+        monitoringActive: 'ಮಾನಿಟರಿಂಗ್ ಸಕ್ರಿಯ',
         sendAlertButton: 'ತುರ್ತು ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಿ',
         status: { title: 'ಸ್ಥಿತಿ: ಸುರಕ್ಷಿತ ಮತ್ತು ಮೇಲ್ವಿಚಾರಣೆಯಲ್ಲಿ', description: 'ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ({{lat}}, {{long}}) ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ. ಅಸುರಕ್ಷಿತ ಪ್ರದೇಶಕ್ಕೆ ವಿಚಲನಗೊಂಡರೆ, ನಿಮ್ಮ ತುರ್ತು ಸಂಪರ್ಕಗಳಿಗೆ ಎಚ್ಚರಿಕೆ ನೀಡಲಾಗುತ್ತದೆ.' },
         enabled: { title: 'ಮಾನಿಟರಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ', description: 'ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಈಗ ಸುರಕ್ಷಿತವಾಗಿ ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಲಾಗುತ್ತಿದೆ.' },
@@ -982,14 +982,14 @@ export const translations = {
     },
     settings: {
       title: 'ಅಪ್ಲಿಕೇಶನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
-      description: 'ನಿಮ್ಮ ಭಾಷೆ, ಅಧಿಸੂಚನೆ ಮತ್ತು ಥೀಮ್ ಆದ್ಯತೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ.',
+      description: 'ನಿಮ್ಮ ಭಾಷೆ, ಅಧಿಸೂಚನೆ ಮತ್ತು ಥೀಮ್ ಆದ್ಯತೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ.',
       language: { label: 'ಭಾಷೆ', placeholder: 'ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ' },
       notifications: { label: 'ಪುಶ್ ಅಧಿಸೂಚನೆಗಳು', description: 'ಹೊಸ ಉದ್ಯೋಗಗಳು ಮತ್ತು ವೈಶಿಷ್ಟ್ಯಗಳ ಬಗ್ಗೆ ನವೀಕರಣಗಳನ್ನು ಸ್ವೀಕರಿಸಿ.' },
       darkMode: { label: 'ಡಾರ್ಕ್ ಮೋಡ್', description: 'ಬೆಳಕು ಮತ್ತು ಡಾರ್ಕ್ ಥೀಮ್‌ಗಳ ನಡುವೆ ಬದಲಿಸಿ.' },
     },
     assistant: {
       title: '24/7 AI ಸಹಾಯಕ',
-      description: 'ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಮಾರ್ಗದರ್ಶಿ. ನಿಮ್ಮ মাতৃभाषೆಯಲ್ಲಿ ನನಗೆ ಏನು ಬೇಕಾದರೂ ಕೇಳಿ.',
+      description: 'ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಮಾರ್ಗದರ್ಶಿ. ನಿಮ್ಮ मातृभाषೆಯಲ್ಲಿ ನನಗೆ ಏನು ಬೇಕಾದರೂ ಕೇಳಿ.',
       open: 'AI ಸಹಾಯಕವನ್ನು ತೆರೆಯಿರಿ',
       selectLanguagePlaceholder: 'ಒಂದು ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
       inputPlaceholder: 'ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ...',
@@ -1010,11 +1010,11 @@ export const translations = {
       results: {
         jobSuggestions: {
           title: 'ಶಿಫಾರಸು ಮಾಡಲಾದ ಉದ್ಯೋಗ ಪಾತ್ರಗಳು',
-          immediateFit: 'तत्काल उपयुक्त',
+          immediateFit: 'ತಕ್ಷಣದ ಹೊಂದಾಣಿಕೆ',
         },
         skillPlan: {
           title: 'ನಿಮ್ಮ ಕೌಶಲ್ಯ ಅಭಿವೃದ್ಧಿ ಯೋಜನೆ',
-          nextStep: 'ಉತ್ತಮ ವೃತ್ತಿಜೀವನದತ್ತ ನಿಮ್ಮ ಮುಂದಿನ ಹೆಜ್ಜೆ',
+          nextStep: 'ಉತ್ತమ ವೃತ್ತಿಜೀವನದತ್ತ ನಿಮ್ಮ ಮುಂದಿನ ಹೆಜ್ಜೆ',
         },
         futureCareers: {
           title: 'ನಿಮ್ಮ ಭವಿಷ್ಯದ ವೃತ್ತಿ ಮಾರ್ಗ',
@@ -1124,7 +1124,7 @@ export const translations = {
     },
     assistant: {
       title: '24/7 AI അസിസ്റ്റന്റ്',
-      description: 'നിങ്ങളുടെ സ്വകാര്യ ഗൈഡ്. നിങ്ങളുടെ মাতৃभाषೆಯಲ್ಲಿ എന്നോട് എന്തും ചോദിക്കൂ.',
+      description: 'നിങ്ങളുടെ സ്വകാര്യ ഗൈഡ്. നിങ്ങളുടെ मातृभाषೆಯಲ್ಲಿ എന്നോട് എന്തും ചോദിക്കൂ.',
       open: 'AI അസിസ്റ്റന്റ് തുറക്കുക',
       selectLanguagePlaceholder: 'ഒരു ഭാഷ തിരഞ്ഞെടുക്കുക',
       inputPlaceholder: 'നിങ്ങളുടെ സന്ദേശം ടൈപ്പ് ചെയ്യുക...',
@@ -1145,7 +1145,7 @@ export const translations = {
       results: {
         jobSuggestions: {
           title: 'ശുപാർശ ചെയ്യുന്ന ജോലി റോളുകൾ',
-          immediateFit: 'तत्काल उपयुक्त',
+          immediateFit: 'ഉടനടി അനുയോജ്യം',
         },
         skillPlan: {
           title: 'നിങ്ങളുടെ നൈപുണ്യ വികസന പദ്ധതി',
@@ -1176,7 +1176,7 @@ export const translations = {
       unmatchedSafety: { title: 'মান্নবা লৈতবা অশোই-অঙাম থোকশেল', description: 'অশোই-অঙাম থোকশেলগীদমক ওন্থোকপা থবকশিং, লাইভ মফম ট্রেকিং অমসুং মতমগা চান্ননা ৱা ফংহনবগা লোইননা থাজবগা লোইননা থবক তৌবীয়ু।' },
       fundingAssistance: { title: 'শেনফমগী মতেং', description: 'AI-না লমজিংবা মতেংগা লোইননা সরকারী স্কিমশিং, বেঙ্ক লোনশিং অমসুং ফিনটেক খুদোংচাবশিং থিদুনা থিজবীয়ু।' },
       aiAssistant: { title: 'AI মতেং পাংবী', description: 'নহাক্কী পুং ২৪/৭ ব্যক্তিগত লমজিংবী, নহাক্কী ৱাহংশিং পুম্নমক্কীদমক ভারতকী লোল ২৪দা ফংই।' },
-      safetyMonitoring: { title: 'অশোই-অঙাম থোকশেল নিংশিংবা', description: 'নহাক থবক্কীদমক চৎপদা নহাক্কী অশোই-অঙাম থোকশেল ফংনবগীদমক সেক্যুর মফম ট্রেকিং সিস্টেম।' },
+      safetyMonitoring: { title: 'অশোই-অঙام থোকশেল নিংশিংবা', description: 'নহাক থবক্কীদমক চৎপদা নহাক্কী অশোই-অঙাম থোকশেল ফংনবগীদমক সেক্যুর মফম ট্রেকিং সিস্টেম।' },
       appSettings: { title: 'অ্যাপ সেটিংস', description: 'নহাক্কী লোল, নোটিফিকেশনশিং অমসুং অতোপ্পা এপ্লিকেশন অপাম্বশিং কাস্টমাইজ তৌবীয়ু।' },
     },
     employment: {
@@ -1280,7 +1280,7 @@ export const translations = {
       results: {
         jobSuggestions: {
           title: 'সজেশন তৌরকপা থবককী রোলশিং',
-          immediateFit: 'तत्काल उपयुक्त',
+          immediateFit: 'খুদিংমক চান্নবা',
         },
         skillPlan: {
           title: 'নহাক্কী স্কিল দিবলপমেন্ট প্লান',
@@ -1398,7 +1398,7 @@ export const translations = {
       open: 'AI ସହାୟକ ଖୋଲନ୍ତୁ',
       selectLanguagePlaceholder: 'ଏକ ଭାଷା ବାଛନ୍ତୁ',
       inputPlaceholder: 'ଆପଣଙ୍କ ବାର୍ତ୍ତା ଟାଇପ୍ କରନ୍ତୁ...',
-      error: 'କ୍ଷମା କରନ୍ତୁ, ମୁଁ ଆପଣଙ୍କ ଅନୁରୋଧ ପ୍ରକ୍ରିୟାକରଣ କରିପାରିଲି ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+      error: 'କ୍ଷମା କରନ୍ତୁ, ମୁଁ ଆପଣଙ୍କ ଅନୁରୋଧ ପ୍ରକ୍ରିୟାକରଣ କରିପାରିଲି ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।',
     },
     careerAdvisor: {
       title: 'AI କ୍ୟାରିଅର୍ ପରାମର୍ଶଦାତା',
@@ -1415,7 +1415,7 @@ export const translations = {
       results: {
         jobSuggestions: {
           title: 'ସୁପାରିଶ କରାଯାଇଥିବା ଚାକିରି ଭୂମିକା',
-          immediateFit: 'तत्काल उपयुक्त',
+          immediateFit: 'ତୁରନ୍ତ ଉପଯୁକ୍ତ',
         },
         skillPlan: {
           title: 'ଆପଣଙ୍କ କୌଶଳ ବିକାଶ ଯୋଜନା',
@@ -1550,7 +1550,7 @@ export const translations = {
       results: {
         jobSuggestions: {
           title: 'ਸਿਫਾਰਸ਼ ਕੀਤੇ ਗਏ ਨੌਕਰੀ ਦੇ ਰੋਲ',
-          immediateFit: 'तत्काल उपयुक्त',
+          immediateFit: 'ਤੁਰੰਤ ਫਿੱਟ',
         },
         skillPlan: {
           title: 'ਤੁਹਾਡੀ ਹੁਨਰ ਵਿਕਾਸ ਯੋਜਨਾ',
@@ -1647,7 +1647,7 @@ export const translations = {
       },
       errors: {
         ideaTooShortForPlan: 'ଦୟାକରି ଏକ ବିସ୍ତୃତ ବ୍ୟବସାୟ ଧାରଣା ପ୍ରଦାନ କରନ୍ତୁ (ଅତିକମରେ ୨୦ ଅକ୍ଷର)।',
-        planGenerationFailed: 'ବ୍ୟବସାୟ ଯୋଜନା ଜେନେରେଟ କରିବାରେ ବିଫଳ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।',
+        planGenerationFailed: 'ବ୍ୟବସାୟ ଯୋଜନା ଜେନେରେଟ କରିବାରେ ବିଫଳ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
         ideaTooShortForPrompt: { title: 'ଧାରଣା ବହୁତ ଛୋଟ', description: 'ଦୟାକରି ପ୍ରଥମେ ଏକ ସଂକ୍ଷିପ୍ତ ବ୍ୟବସାୟ ଧାରଣା ଦିଅନ୍ତୁ (ଅତିକମରେ ୧୦ ଅକ୍ଷର)।' },
         promptGenerationFailed: { title: 'ପ୍ରମ୍ପ୍ଟ ଜେନେରେସନ ବିଫଳ', description: 'ଏକ ଭଲ ପ୍ରମ୍ପ୍ଟ ଜେନେରେଟ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।' },
         transcriptionFailed: { title: 'ଟ୍ରାନ୍ସକ୍ରିପସନ ବିଫଳ', description: 'ଅଡିଓ ଟ୍ରାନ୍ସକ୍ରାଇବ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।' },
@@ -1685,7 +1685,7 @@ export const translations = {
       results: {
         jobSuggestions: {
           title: 'ସୁପାରିଶ କରାଯାଇଥିବା ଚାକିରି ଭୂମିକା',
-          immediateFit: 'तत्काल उपयुक्त',
+          immediateFit: 'ତୁରନ୍ତ ଉପଯୁକ୍ତ',
         },
         skillPlan: {
           title: 'ଆପଣଙ୍କ କୌଶଳ ବିକାଶ ଯୋଜନା',
@@ -1820,7 +1820,7 @@ export const translations = {
       results: {
         jobSuggestions: {
           title: 'பரிந்துரைக்கப்பட்ட வேலைப் பாத்திரங்கள்',
-          immediateFit: 'तत्काल उपयुक्त',
+          immediateFit: 'உடனடி பொருத்தம்',
         },
         skillPlan: {
           title: 'உங்கள் திறன் மேம்பாட்டுத் திட்டம்',
@@ -1955,7 +1955,7 @@ export const translations = {
       results: {
         jobSuggestions: {
           title: 'సిఫార్సు చేయబడిన ఉద్యోగ పాత్రలు',
-          immediateFit: 'तत्काल उपयुक्त',
+          immediateFit: 'తక్షణ సరిపోలిక',
         },
         skillPlan: {
           title: 'మీ నైపుణ్య అభివృద్ధి ప్రణాళిక',
@@ -1990,3 +1990,5 @@ const flattenObject = (obj: NestedObject<string>, prefix = ''): Record<string, s
 export type TranslationKey = keyof typeof enFlattened;
 
 const enFlattened = flattenObject(translations.en);
+
+    

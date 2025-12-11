@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useActionState, useState } from 'react';
@@ -11,6 +12,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslations } from '@/hooks/use-translations';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
 
 function SubmitButton({ pending }: { pending: boolean }) {
   const { t } = useTranslations();
@@ -156,3 +158,5 @@ export function CareerAdvisor() {
     </>
   );
 }
+
+    
