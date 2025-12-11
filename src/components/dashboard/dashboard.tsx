@@ -1,6 +1,6 @@
 'use client';
 
-import { Bot, Briefcase, Handshake, Lightbulb, LocateFixed, Shield, Settings } from 'lucide-react';
+import { Bot, Briefcase, Handshake, Lightbulb, LocateFixed, Shield, Settings, Sparkles } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -43,6 +43,17 @@ export function Dashboard({ activeTab, setActiveTab, theme, onThemeChange, onLan
           
           <TabsContent value="overview" className="mt-6">
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <Card 
+                className="cursor-pointer hover:bg-muted/50 transition-colors"
+                onClick={() => setActiveTab('employment')}
+              >
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2"><Sparkles className="text-primary"/> {t('overview.careerPath.title')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription>{t('overview.careerPath.description')}</CardDescription>
+                </CardContent>
+              </Card>
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2"><Briefcase className="text-primary"/> {t('overview.jobOpportunities.title')}</CardTitle>

@@ -16,6 +16,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '../ui/textarea';
 import { useTranslations } from '@/hooks/use-translations';
+import { CareerAdvisor } from './career-advisor';
 
 const jobs = [
     // Educated Jobs from various sources
@@ -187,6 +188,7 @@ export function EmploymentTab() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <div className="lg:col-span-2 space-y-8">
+        <CareerAdvisor />
         <div>
           <h2 className="text-2xl font-bold font-headline mb-4">{t('employment.educatedJobsTitle')}</h2>
           <div className="grid gap-6 md:grid-cols-2">

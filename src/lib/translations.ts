@@ -5,6 +5,7 @@ export const translations = {
       generating: 'Generating...',
       language: 'Language',
       learnMore: 'Learn More',
+      error: 'Error',
     },
     header: {
       settings: 'Settings',
@@ -23,6 +24,10 @@ export const translations = {
       welcomeSubtitle: 'A complete ecosystem that empowers Indian women to find safe jobs, launch businesses, and receive constant guidance and protection.',
     },
     overview: {
+       careerPath: {
+        title: 'AI Career Path',
+        description: 'Get a personalized career plan from our AI, suggesting jobs and skills just for you.',
+      },
       jobOpportunities: {
         title: 'Job Opportunities',
         description: 'Access verified jobs for educated & uneducated women, powered by AI-driven matching.',
@@ -209,18 +214,45 @@ export const translations = {
       inputPlaceholder: 'Type your message...',
       error: "Sorry, I couldn't process your request. Please try again.",
     },
+    careerAdvisor: {
+      title: 'AI Career Advisor',
+      description: "Don't know where to start? Tell us your skills and interests, and our AI will create a personalized career plan for you.",
+      skillsLabel: 'Your Skills',
+      skillsPlaceholder: 'e.g., cooking, cleaning, can read a little',
+      interestsLabel: 'Your Interests',
+      interestsPlaceholder: 'e.g., making clothes, helping people, driving',
+      button: 'Get My Career Plan',
+      errors: {
+        missingFields: 'Please tell us your skills and interests.',
+        generationFailed: 'Could not generate a career plan. Please try again later.',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'Recommended Job Roles',
+          immediateFit: 'Immediate Fit',
+        },
+        skillPlan: {
+          title: 'Your Skill Development Plan',
+          nextStep: 'Your Next Step to a Better Career',
+        },
+        futureCareers: {
+          title: 'Your Future Career Path',
+        },
+      },
+    }
   },
   hi: {
     common: {
       generating: 'बनाया जा रहा है...',
       language: 'भाषा',
       learnMore: 'और जानें',
+      error: 'त्रुटि',
     },
     header: {
       settings: 'सेटिंग्स',
     },
     footer: {
-      copyright: 'सशक्त बनाने के लिए निर्मित। © {{year}} राइज नेक्स्ट। सर्वाधिकार सुरक्षित।',
+      copyright: 'सशक्त बनाने के लिए निर्मित। © {{year}} राइज़ नेक्स्ट। सर्वाधिकार सुरक्षित।',
     },
     tabs: {
       overview: 'अवलोकन',
@@ -229,10 +261,14 @@ export const translations = {
       settings: 'सेटिंग्स',
     },
     dashboard: {
-      welcomeTitle: 'राइज नेक्स्ट में आपका स्वागत है',
+      welcomeTitle: 'राइज़ नेक्स्ट में आपका स्वागत है',
       welcomeSubtitle: 'एक संपूर्ण पारिस्थितिकी तंत्र जो भारतीय महिलाओं को सुरक्षित नौकरी खोजने, व्यवसाय शुरू करने और निरंतर मार्गदर्शन और सुरक्षा प्राप्त करने के लिए सशक्त बनाता है।',
     },
     overview: {
+      careerPath: {
+        title: 'AI करियर पथ',
+        description: 'हमारे AI से एक व्यक्तिगत करियर योजना प्राप्त करें, जो सिर्फ आपके लिए नौकरियों और कौशल का सुझाव देती है।',
+      },
       jobOpportunities: {
         title: 'नौकरी के अवसर',
         description: 'AI-संचालित मिलान द्वारा शिक्षित और अशिक्षित महिलाओं के लिए सत्यापित नौकरियों तक पहुँचें।',
@@ -419,9 +455,35 @@ export const translations = {
       inputPlaceholder: 'अपना संदेश टाइप करें...',
       error: 'क्षमा करें, मैं आपके अनुरोध को संसाधित नहीं कर सका। कृपया फिर से प्रयास करें।',
     },
+    careerAdvisor: {
+      title: 'AI करियर सलाहकार',
+      description: 'समझ नहीं आ रहा कहाँ से शुरू करें? हमें अपने कौशल और रुचियां बताएं, और हमारा AI आपके लिए एक व्यक्तिगत करियर योजना बनाएगा।',
+      skillsLabel: 'आपके कौशल',
+      skillsPlaceholder: 'जैसे, खाना बनाना, सफाई करना, थोड़ा पढ़ सकती हूँ',
+      interestsLabel: 'आपकी रुचियां',
+      interestsPlaceholder: 'जैसे, कपड़े बनाना, लोगों की मदद करना, गाड़ी चलाना',
+      button: 'मेरी करियर योजना प्राप्त करें',
+      errors: {
+        missingFields: 'कृपया हमें अपने कौशल और रुचियों के बारे में बताएं।',
+        generationFailed: 'करियर योजना बनाने में विफल। कृपया बाद में पुनः प्रयास करें।',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'अनुशंसित नौकरी भूमिकाएं',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'आपकी कौशल विकास योजना',
+          nextStep: 'एक बेहतर करियर की ओर आपका अगला कदम',
+        },
+        futureCareers: {
+          title: 'आपका भविष्य का करियर पथ',
+        },
+      },
+    }
   },
   as: {
-    common: { generating: 'সৃষ্টি কৰা হৈছে...', language: 'ভাষা', learnMore: 'অধিক জানক' },
+    common: { generating: 'সৃষ্টি কৰা হৈছে...', language: 'ভাষা', learnMore: 'অধিক জানক', error: 'ত্রুটি' },
     header: { settings: 'ছেটিংছ' },
     footer: { copyright: 'সশক্তিকৰণৰ বাবে নিৰ্মিত। © {{year}} ৰাইজ নেক্সট। সৰ্বস্বত্ব সংৰক্ষিত।' },
     tabs: { overview: 'অৱলোকন', employment: 'নিয়োগ', business: 'ব্যৱসায়', settings: 'ছেটিংছ' },
@@ -430,13 +492,17 @@ export const translations = {
       welcomeSubtitle: 'এখন সম্পূৰ্ণ পৰিৱেশ তন্ত্ৰ যি ভাৰতীয় মহিলাসকলক সুৰক্ষিত চাকৰি বিচাৰি উলিওৱা, ব্যৱসায় আৰম্ভ কৰা, আৰু নিৰন্তৰ নিৰ্দেশনা আৰু সুৰক্ষা লাভ কৰাত সহায় কৰে।',
     },
     overview: {
+      careerPath: {
+        title: 'AI কেৰিয়াৰ পথ',
+        description: 'আমাৰ AI-ৰ পৰা এটা ব্যক্তিগত কেৰিয়াৰ পৰিকল্পনা লাভ কৰক, যিয়ে কেৱল আপোনাৰ বাবে চাকৰি আৰু দক্ষতাৰ পৰামৰ্শ দিয়ে।',
+      },
       jobOpportunities: { title: 'চাকৰিৰ সুযোগ', description: 'AI-চালিত মিলৰ দ্বাৰা শিক্ষিত আৰু অশিক্ষিত মহিলাৰ বাবে প্ৰমাণিত চাকৰি লাভ কৰক।' },
       businessAndEntrepreneurship: { title: 'ব্যৱসায় আৰু উদ্যমিতা', description: 'আপোনাৰ ব্যৱসায়িক ধাৰণাবোৰৰ ওপৰত AI মতামত লাভ কৰক আৰু পুঁজি আৰু সম্পদৰ ওপৰত নিৰ্দেশনা লাভ কৰক।' },
       unmatchedSafety: { title: 'অতুলনীয় সুৰক্ষা', description: 'সুৰক্ষা-প্ৰমাণিত চাকৰি, লাইভ অৱস্থান ট্ৰেকিং, আৰু ৰিয়েল-টাইম সতৰ্কতাৰ সৈতে আত্মবিশ্বাসেৰে কাম কৰক।' },
       fundingAssistance: { title: 'পুঁজিৰ সহায়', description: 'AI-চালিত নিৰ্দেশনাৰ সৈতে চৰকাৰী আঁচনি, বেংক ঋণ, আৰু ফিনটেক বিকল্পসমূহ অন্বেষণ কৰক।' },
       aiAssistant: { title: 'AI সহায়ক', description: 'আপোনাৰ ২৪/৭ ব্যক্তিগত সহায়ক ২৪টা ভাৰতীয় ভাষাত আপোনাৰ সকলো প্ৰশ্নৰ বাবে উপলব্ধ।' },
       safetyMonitoring: { title: 'সুৰক্ষা নিৰীক্ষণ', description: 'কামৰ বাবে ভ্ৰমণ কৰোঁতে আপোনাৰ সুৰক্ষা নিশ্চিত কৰিবলৈ সুৰক্ষিত অৱস্থান ট্ৰেকিং প্ৰণালী।' },
-      appSettings: { title: 'এপ ছেটিংছ', description: 'আপোনাৰ ভাষা, অধিসূচনা, আৰু অন্য এপ্লিকেচন পছন্দসমূহ अनुकूलিত কৰক।' },
+      appSettings: { title: 'এপ ছেটিংছ', description: 'আপোনাৰ ভাষা, অধিসূচনা, আৰু অন্য এপ্লিকেচন পছন্দসমূহ अनुकूलित কৰক।' },
     },
     employment: {
       educatedJobsTitle: 'শিক্ষিত মহিলাৰ বাবে চাকৰি',
@@ -524,9 +590,35 @@ export const translations = {
       inputPlaceholder: 'আপোনাৰ বাৰ্তা টাইপ কৰক...',
       error: 'ಕ್ಷমা কৰিব, মই আপোনাৰ অনুৰোধ প্ৰক্ৰিয়া কৰিব নোৱাৰিলোঁ। অনুগ্ৰহ কৰি আকৌ চেষ্টা কৰক।',
     },
+    careerAdvisor: {
+      title: 'AI কেৰিয়াৰ উপদেষ্টা',
+      description: 'ক\'ৰ পৰা আৰম্ভ কৰিব নাজানে? আপোনাৰ দক্ষতা আৰু আগ্ৰহবোৰ আমাক কওক, আৰু আমাৰ AI-এ আপোনাৰ বাবে এটা ব্যক্তিগত কেৰিয়াৰ পৰিকল্পনা তৈয়াৰ কৰিব।',
+      skillsLabel: 'আপোনাৰ দক্ষতা',
+      skillsPlaceholder: 'যেনে, ৰন্ধা-বঢ়া, চাফ-চিকুণ, অলপ পঢ়িব পাৰো',
+      interestsLabel: 'আপোনাৰ আগ্ৰহ',
+      interestsPlaceholder: 'যেনে, কাপোৰ চিলাই, মানুহক সহায় কৰি, গাড়ী চলাই',
+      button: 'মোৰ কেৰিয়াৰ পৰিকল্পনা লওক',
+      errors: {
+        missingFields: 'অনুগ্ৰহ কৰি আপোনাৰ দক্ষতা আৰু আগ্ৰহবোৰ আমাক জনাওক।',
+        generationFailed: 'কেৰিয়াৰ পৰিকল্পনা সৃষ্টি কৰিব পৰা নগল। অনুগ্ৰহ কৰি পিছত আকৌ চেষ্টা কৰক।',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'পৰামৰ্শ দিয়া চাকৰিৰ ভূমিকা',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'আপোনাৰ দক্ষতা বিকাশ পৰিকল্পনা',
+          nextStep: 'এটা উন্নত কেৰিয়াৰৰ দিশে আপোনাৰ পৰৱৰ্তী পদক্ষেপ',
+        },
+        futureCareers: {
+          title: 'আপোনাৰ ভৱিষ্যতৰ কেৰিয়াৰ পথ',
+        },
+      },
+    }
   },
   bn: {
-    common: { generating: 'তৈরি করা হচ্ছে...', language: 'ভাষা', learnMore: 'আরও জানুন' },
+    common: { generating: 'তৈরি করা হচ্ছে...', language: 'ভাষা', learnMore: 'আরও জানুন', error: 'ত্রুটি' },
     header: { settings: 'সেটিংস' },
     footer: { copyright: 'ক্ষমতায়নের জন্য নির্মিত। © {{year}} রাইজ নেক্সট। সর্বস্বত্ব সংরক্ষিত।' },
     tabs: { overview: 'সংক্ষিপ্ত বিবরণ', employment: 'কর্মসংস্থান', business: 'ব্যবসা', settings: 'সেটিংস' },
@@ -535,6 +627,10 @@ export const translations = {
       welcomeSubtitle: 'একটি সম্পূর্ণ ইকোসিস্টেম যা ভারতীয় মহিলাদের নিরাপদ চাকরি খুঁজে পেতে, ব্যবসা শুরু করতে এবং ক্রমাগত নির্দেশনা ও সুরক্ষা পেতে ক্ষমতায়ন করে।',
     },
     overview: {
+      careerPath: {
+        title: 'AI কেরিয়ার পথ',
+        description: 'আমাদের AI থেকে একটি ব্যক্তিগত কেরিয়ার প্ল্যান পান, যা শুধু আপনার জন্য চাকরি এবং দক্ষতার পরামর্শ দেয়।',
+      },
       jobOpportunities: { title: 'চাকরির সুযোগ', description: 'AI-চালিত ম্যাচিং দ্বারা শিক্ষিত ও অশিক্ষিত মহিলাদের জন্য যাচাইকৃত চাকরিতে অ্যাক্সেস পান।' },
       businessAndEntrepreneurship: { title: 'ব্যবসা ও উদ্যোক্তা', description: 'আপনার ব্যবসার ধারণাগুলিতে AI প্রতিক্রিয়া এবং তহবিল ও সংস্থানগুলির উপর নির্দেশনা পান।' },
       unmatchedSafety: { title: 'অপ্রতিদ্বন্দ্বী সুরক্ষা', description: 'সুরক্ষা-যাচাইকৃত চাকরি, লাইভ লোকেশন ট্র্যাকিং এবং রিয়েল-টাইম সতর্কতার সাথে আত্মবিশ্বাসের সাথে কাজ করুন।' },
@@ -629,9 +725,35 @@ export const translations = {
       inputPlaceholder: 'আপনার বার্তা টাইপ করুন...',
       error: 'দুঃখিত, আমি আপনার অনুরোধ প্রক্রিয়া করতে পারিনি। অনুগ্রহ করে আবার চেষ্টা করুন।',
     },
+    careerAdvisor: {
+      title: 'AI কেরিয়ার উপদেষ্টা',
+      description: 'কোথা থেকে শুরু করবেন জানেন না? আপনার দক্ষতা এবং আগ্রহ আমাদের বলুন, এবং আমাদের AI আপনার জন্য একটি ব্যক্তিগতকৃত কেরিয়ার পরিকল্পনা তৈরি করবে।',
+      skillsLabel: 'আপনার দক্ষতা',
+      skillsPlaceholder: 'যেমন, রান্না, পরিষ্কার করা, সামান্য পড়তে পারি',
+      interestsLabel: 'আপনার আগ্রহ',
+      interestsPlaceholder: 'যেমন, পোশাক তৈরি, লোকেদের সাহায্য করা, গাড়ি চালানো',
+      button: 'আমার কেরিয়ার পরিকল্পনা পান',
+      errors: {
+        missingFields: 'অনুগ্রহ করে আপনার দক্ষতা এবং আগ্রহ আমাদের জানান।',
+        generationFailed: 'কেরিয়ার পরিকল্পনা তৈরি করা যায়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'সুপারিশকৃত চাকরির ভূমিকা',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'আপনার দক্ষতা উন্নয়ন পরিকল্পনা',
+          nextStep: 'একটি উন্নত কেরিয়ারের দিকে আপনার পরবর্তী পদক্ষেপ',
+        },
+        futureCareers: {
+          title: 'আপনার ভবিষ্যতের কেরিয়ার পথ',
+        },
+      },
+    }
   },
   gu: {
-    common: { generating: 'બનાવવામાં આવી રહ્યું છે...', language: 'ભાષા', learnMore: 'વધુ જાણો' },
+    common: { generating: 'બનાવવામાં આવી રહ્યું છે...', language: 'ભાષા', learnMore: 'વધુ જાણો', error: 'ભૂલ' },
     header: { settings: 'સેટિંગ્સ' },
     footer: { copyright: 'સશક્તિકરણ માટે બનાવેલ. © {{year}} રાઇઝ નેક્સ્ટ। સર્વાધિકાર સુરક્ષિત.' },
     tabs: { overview: 'ઝાંખી', employment: 'રોજગાર', business: 'વ્યવસાય', settings: 'સેટિંગ્સ' },
@@ -640,6 +762,10 @@ export const translations = {
       welcomeSubtitle: 'એક સંપૂર્ણ ઇકોસિસ્ટમ જે ભારતીય મહિલાઓને સુરક્ષિત નોકરીઓ શોધવા, વ્યવસાયો શરૂ કરવા અને સતત માર્ગદર્શન અને સુરક્ષા મેળવવા માટે સશક્ત બનાવે છે.',
     },
     overview: {
+      careerPath: {
+        title: 'AI કારકિર્દી પથ',
+        description: 'અમારા AI પાસેથી વ્યક્તિગત કારકિર્દી યોજના મેળવો, જે ફક્ત તમારા માટે નોકરીઓ અને કુશળતા સૂચવે છે.',
+      },
       jobOpportunities: { title: 'નોકરીની તકો', description: 'AI-સંચાલિત મેચિંગ દ્વારા શિક્ષિત અને અશિક્ષિત મહિલાઓ માટે ચકાસાયેલ નોકરીઓ ઍક્સેસ કરો.' },
       businessAndEntrepreneurship: { title: 'વ્યવસાય અને ઉદ્યોગસાહસિકતા', description: 'તમારા વ્યવસાયિક વિચારો પર AI પ્રતિસાદ અને ભંડોળ અને સંસાધનો પર માર્ગદર્શન મેળવો.' },
       unmatchedSafety: { title: 'અપ્રતિમ સુરક્ષા', description: 'સુરક્ષા-ચકાસાયેલ નોકરીઓ, લાઇવ લોકેશન ટ્રેકિંગ અને રીઅલ-ટાઇમ ચેતવણીઓ સાથે આત્મવિશ્વાસપૂર્વક કામ કરો.' },
@@ -694,7 +820,7 @@ export const translations = {
         eligibility: 'પાત્રતા',
         schemes: {
           mudraYojana: { name: 'મુદ્રા યોજના', description: 'બિન-કોર્પોરેટ, બિન-ખેતી નાના/માઇક્રો ઉદ્યોગો માટે ₹૧૦ લાખ સુધીની કોલેટરલ-મુક્ત લોન.', interest: 'બેંક પ્રમાણે બદલાય છે', eligibility: 'બધા બિન-ખેતી વ્યવસાયો' },
-          standUpIndia: { name: 'સ્ટેન્ડ-અપ ઇન્ડિયા', description: 'બેંક દીઠ ઓછામાં ઓછા એક SC/ST અને એક મહિલા ઉધાર લેનારને ₹૧૦ લાખથી ₹૧ કરોડની બેંક લોન।', interest: 'બેઝ રેટ + ૩% + ટેનર પ્રીમિયમ', eligibility: 'SC/ST અથવા મહિલા ઉદ્યોગસાહસિકો' },
+          standUpIndia: { name: 'સ્ટેન્ડ-અપ ઇન્ડિઆ', description: 'બેંક દીઠ ઓછામાં ઓછા એક SC/ST અને એક મહિલા ઉધાર લેનારને ₹૧૦ લાખથી ₹૧ કરોડની બેંક લોન।', interest: 'બેઝ રેટ + ૩% + ટેનર પ્રીમિયમ', eligibility: 'SC/ST અથવા મહિલા ઉદ્યોગસાહસિકો' },
           pmegp: { name: 'PMEGP', description: 'બિન-ખેતી ક્ષેત્રમાં નવા માઇક્રો-ઉદ્યોગો સ્થાપવા માટે ક્રેડિટ-લિંક્ડ સબસિડી કાર્યક્રમ।', interest: 'બદલાય છે', eligibility: '૧૮ વર્ષથી વધુ, ૮મું ધોરણ પાસ' },
         },
       },
@@ -734,9 +860,35 @@ export const translations = {
       inputPlaceholder: 'તમારો સંદેશ ટાઇપ કરો...',
       error: 'માફ કરશો, હું તમારી વિનંતી પર પ્રક્રિયા કરી શક્યો નથી. કૃપા કરીને ફરી પ્રયાસ કરો.',
     },
+    careerAdvisor: {
+      title: 'AI કારકિર્દી સલાહકાર',
+      description: 'ક્યાંથી શરૂ કરવું તે ખબર નથી? અમને તમારી કુશળતા અને રુચિઓ જણાવો, અને અમારું AI તમારા માટે વ્યક્તિગત કારકિર્દી યોજના બનાવશે।',
+      skillsLabel: 'તમારી કુશળતા',
+      skillsPlaceholder: 'દા.ત., રસોઈ, સફાઈ, થોડું વાંચી શકું છું',
+      interestsLabel: 'તમારી રુચિઓ',
+      interestsPlaceholder: 'દા.ત., કપડાં બનાવવા, લોકોને મદદ કરવી, ડ્રાઇવિંગ',
+      button: 'મારી કારકિર્દી યોજના મેળવો',
+      errors: {
+        missingFields: 'કૃપા કરીને અમને તમારી કુશળતા અને રુચિઓ વિશે જણાવો।',
+        generationFailed: 'કારકિર્દી યોજના બનાવવામાં નિષ્ફળ. કૃપા કરીને પછીથી ફરી પ્રયાસ કરો।',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'ભલામણ કરેલ નોકરીની ભૂમિકાઓ',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'તમારી કૌશલ્ય વિકાસ યોજના',
+          nextStep: 'વધુ સારી કારકિર્દી તરફ તમારું આગલું પગલું',
+        },
+        futureCareers: {
+          title: 'તમારો ભવિષ્યનો કારકિર્દી પથ',
+        },
+      },
+    }
   },
   kn: {
-    common: { generating: 'ರಚಿಸಲಾಗುತ್ತಿದೆ...', language: 'ಭಾಷೆ', learnMore: 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ' },
+    common: { generating: 'ರಚಿಸಲಾಗುತ್ತಿದೆ...', language: 'ಭಾಷೆ', learnMore: 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ', error: 'ದೋಷ' },
     header: { settings: 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು' },
     footer: { copyright: 'ಸಬಲೀಕರಣಕ್ಕಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ. © {{year}} ರೈಸ್ ನೆಕ್ಸ್ಟ್. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.' },
     tabs: { overview: 'ಅವಲೋಕನ', employment: 'ಉದ್ಯೋಗ', business: 'ವ್ಯವಹಾರ', settings: 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು' },
@@ -745,6 +897,10 @@ export const translations = {
       welcomeSubtitle: 'ಭಾರತೀಯ ಮಹಿಳೆಯರಿಗೆ ಸುರಕ್ಷಿತ ಉದ್ಯೋಗಗಳನ್ನು ಹುಡುಕಲು, ವ್ಯವಹಾರಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲು ಮತ್ತು ನಿರಂತರ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ರಕ್ಷಣೆಯನ್ನು ಪಡೆಯಲು ಅಧಿಕಾರ ನೀಡುವ ಸಂಪೂರ್ಣ ಪರಿಸರ ವ್ಯವಸ್ಥೆ.',
     },
     overview: {
+      careerPath: {
+        title: 'AI ವೃತ್ತಿ ಮಾರ್ಗ',
+        description: 'ನಮ್ಮ AI ನಿಂದ ವೈಯಕ್ತಿಕಗೊಳಿಸಿದ ವೃತ್ತಿ ಯೋಜನೆಯನ್ನು ಪಡೆಯಿರಿ, ನಿಮಗಾಗಿ ಉದ್ಯೋಗಗಳು ಮತ್ತು ಕೌಶಲ್ಯಗಳನ್ನು ಸೂಚಿಸುತ್ತದೆ.',
+      },
       jobOpportunities: { title: 'ಉದ್ಯೋಗಾವಕಾಶಗಳು', description: 'AI-ಚಾಲಿತ ಹೊಂದಾಣಿಕೆಯಿಂದ ವಿದ್ಯಾವಂತ ಮತ್ತು ಅವಿದ್ಯಾವಂತ ಮಹಿಳೆಯರಿಗಾಗಿ ಪರಿಶೀಲಿಸಿದ ಉದ್ಯೋಗಗಳನ್ನು ಪ್ರವೇಶಿಸಿ.' },
       businessAndEntrepreneurship: { title: 'ವ್ಯವಹಾರ ಮತ್ತು ಉದ್ಯಮಶೀಲತೆ', description: 'ನಿಮ್ಮ ವ್ಯವಹಾರ ಕಲ್ಪನೆಗಳ ಮೇಲೆ AI ಪ್ರತಿಕ್ರಿಯೆ ಮತ್ತು ನಿಧಿ ಮತ್ತು ಸಂಪನ್ಮೂಲಗಳ ಮೇಲೆ ಮಾರ್ಗದರ್ಶನ ಪಡೆಯಿರಿ.' },
       unmatchedSafety: { title: 'ಸಾಟಿಯಿಲ್ಲದ ಸುರಕ್ಷತೆ', description: 'ಸುರಕ್ಷತೆ-ಪರಿಶೀಲಿಸಿದ ಉದ್ಯೋಗಗಳು, ಲೈವ್ ಸ್ಥಳ ಟ್ರ್ಯಾಕಿಂಗ್ ಮತ್ತು ನೈಜ-ಸಮಯದ ಎಚ್ಚರಿಕೆಗಳೊಂದಿಗೆ ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಕೆಲಸ ಮಾಡಿ.' },
@@ -776,7 +932,7 @@ export const translations = {
         title: 'ಸುರಕ್ಷತಾ ಮಾನಿಟರಿಂಗ್',
         description: 'ಉದ್ಯೋಗಕ್ಕಾಗಿ ಪ್ರಯಾಣಿಸುವಾಗ ನಿಮ್ಮ ಭದ್ರತೆಯನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ಲೈವ್ ಮಾನಿಟರಿಂಗ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.',
         enableMonitoring: 'ಮಾನಿಟರಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸಿ',
-        monitoringActive: 'ಮಾನಿಟರಿಂಗ್ ಸಕ್ರಿಯ',
+        monitoringActive: 'ಮಾನಿਟರಿಂಗ್ ಸಕ್ರಿಯ',
         sendAlertButton: 'ತುರ್ತು ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಿ',
         status: { title: 'ಸ್ಥಿತಿ: ಸುರಕ್ಷಿತ ಮತ್ತು ಮೇಲ್ವಿಚಾರಣೆಯಲ್ಲಿ', description: 'ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ({{lat}}, {{long}}) ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ. ಅಸುರಕ್ಷಿತ ಪ್ರದೇಶಕ್ಕೆ ವಿಚಲನಗೊಂಡರೆ, ನಿಮ್ಮ ತುರ್ತು ಸಂಪರ್ಕಗಳಿಗೆ ಎಚ್ಚರಿಕೆ ನೀಡಲಾಗುತ್ತದೆ.' },
         enabled: { title: 'ಮಾನಿಟರಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ', description: 'ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಈಗ ಸುರಕ್ಷಿತವಾಗಿ ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಲಾಗುತ್ತಿದೆ.' },
@@ -826,7 +982,7 @@ export const translations = {
     },
     settings: {
       title: 'ಅಪ್ಲಿಕೇಶನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
-      description: 'ನಿಮ್ಮ ಭಾಷೆ, ಅಧಿಸೂಚನೆ ಮತ್ತು ಥೀಮ್ ಆದ್ಯತೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ.',
+      description: 'ನಿಮ್ಮ ಭಾಷೆ, ಅಧಿಸੂಚನೆ ಮತ್ತು ಥೀಮ್ ಆದ್ಯತೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ.',
       language: { label: 'ಭಾಷೆ', placeholder: 'ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ' },
       notifications: { label: 'ಪುಶ್ ಅಧಿಸೂಚನೆಗಳು', description: 'ಹೊಸ ಉದ್ಯೋಗಗಳು ಮತ್ತು ವೈಶಿಷ್ಟ್ಯಗಳ ಬಗ್ಗೆ ನವೀಕರಣಗಳನ್ನು ಸ್ವೀಕರಿಸಿ.' },
       darkMode: { label: 'ಡಾರ್ಕ್ ಮೋಡ್', description: 'ಬೆಳಕು ಮತ್ತು ಡಾರ್ಕ್ ಥೀಮ್‌ಗಳ ನಡುವೆ ಬದಲಿಸಿ.' },
@@ -839,9 +995,35 @@ export const translations = {
       inputPlaceholder: 'ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ...',
       error: 'ಕ್ಷಮಿಸಿ, ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲು ನನಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     },
+    careerAdvisor: {
+      title: 'AI ವೃತ್ತಿ ಸಲಹೆಗಾರ',
+      description: 'ಎಲ್ಲಿಂದ ಪ್ರಾರಂಭಿಸಬೇಕು ಎಂದು ತಿಳಿದಿಲ್ಲವೇ? ನಿಮ್ಮ ಕೌಶಲ್ಯ ಮತ್ತು ಆಸಕ್ತಿಗಳನ್ನು ನಮಗೆ ತಿಳಿಸಿ, ಮತ್ತು ನಮ್ಮ AI ನಿಮಗಾಗಿ ವೈಯಕ್ತಿಕಗೊಳಿಸಿದ ವೃತ್ತಿ ಯೋಜನೆಯನ್ನು ರಚಿಸುತ್ತದೆ.',
+      skillsLabel: 'ನಿಮ್ಮ ಕೌಶಲ್ಯಗಳು',
+      skillsPlaceholder: 'ಉದಾ., ಅಡುಗೆ, ಸ್ವಚ್ಛಗೊಳಿಸುವಿಕೆ, ಸ್ವಲ್ಪ ಓದಬಲ್ಲೆ',
+      interestsLabel: 'ನಿಮ್ಮ ಆಸಕ್ತಿಗಳು',
+      interestsPlaceholder: 'ಉದಾ., ಬಟ್ಟೆಗಳನ್ನು ತಯಾರಿಸುವುದು, ಜನರಿಗೆ ಸಹಾಯ ಮಾಡುವುದು, ವಾಹನ ಚಲಾಯಿಸುವುದು',
+      button: 'ನನ್ನ ವೃತ್ತಿ ಯೋಜನೆ ಪಡೆಯಿರಿ',
+      errors: {
+        missingFields: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಕೌಶಲ್ಯ ಮತ್ತು ಆಸಕ್ತಿಗಳನ್ನು ನಮಗೆ ತಿಳಿಸಿ.',
+        generationFailed: 'ವೃತ್ತಿ ಯೋಜನೆಯನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'ಶಿಫಾರಸು ಮಾಡಲಾದ ಉದ್ಯೋಗ ಪಾತ್ರಗಳು',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'ನಿಮ್ಮ ಕೌಶಲ್ಯ ಅಭಿವೃದ್ಧಿ ಯೋಜನೆ',
+          nextStep: 'ಉತ್ತಮ ವೃತ್ತಿಜೀವನದತ್ತ ನಿಮ್ಮ ಮುಂದಿನ ಹೆಜ್ಜೆ',
+        },
+        futureCareers: {
+          title: 'ನಿಮ್ಮ ಭವಿಷ್ಯದ ವೃತ್ತಿ ಮಾರ್ಗ',
+        },
+      },
+    }
   },
   ml: {
-    common: { generating: 'സൃഷ്ടിക്കുന്നു...', language: 'ഭാഷ', learnMore: 'കൂടുതലറിയുക' },
+    common: { generating: 'സൃഷ്ടിക്കുന്നു...', language: 'ഭാഷ', learnMore: 'കൂടുതലറിയുക', error: 'പിശക്' },
     header: { settings: 'ക്രമീകരണങ്ങൾ' },
     footer: { copyright: 'അധികാരപ്പെടുത്തുന്നതിനായി നിർമ്മിച്ചത്. © {{year}} റൈസ് നെക്സ്റ്റ്. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.' },
     tabs: { overview: 'അവലോകനം', employment: 'തൊഴിൽ', business: 'ബിസിനസ്', settings: 'ക്രമീകരണങ്ങൾ' },
@@ -850,6 +1032,10 @@ export const translations = {
       welcomeSubtitle: 'ഇന്ത്യൻ സ്ത്രീകൾക്ക് സുരക്ഷിതമായ ജോലികൾ കണ്ടെത്താനും, ബിസിനസുകൾ ആരംഭിക്കാനും, നിരന്തരമായ മാർഗ്ഗനിർദ്ദേശവും സംരക്ഷണവും നേടാനും അധികാരം നൽകുന്ന ഒരു സമ്പൂർണ്ണ പരിസ്ഥിതി വ്യവസ്ഥ.',
     },
     overview: {
+      careerPath: {
+        title: 'AI കരിയർ പാത',
+        description: 'ഞങ്ങളുടെ AI-ൽ നിന്ന് ഒരു വ്യക്തിഗത കരിയർ പ്ലാൻ നേടുക, അത് നിങ്ങൾക്കായി മാത്രം ജോലികളും കഴിവുകളും നിർദ്ദേശിക്കുന്നു.',
+      },
       jobOpportunities: { title: 'തൊഴിലവസരങ്ങൾ', description: 'AI- പവർ ചെയ്യുന്ന പൊരുത്തപ്പെടുത്തൽ വഴി വിദ്യാസമ്പന്നരും വിദ്യാഭ്യാസമില്ലാത്തവരുമായ സ്ത്രീകൾക്കായി പരിശോധിച്ച ജോലികൾ ആക്സസ് ചെയ്യുക.' },
       businessAndEntrepreneurship: { title: 'ബിസിനസും സംരംഭകത്വവും', description: 'നിങ്ങളുടെ ബിസിനസ്സ് ആശയങ്ങളിൽ AI ഫീഡ്‌ബാക്ക് നേടുകയും ഫണ്ടിംഗിലും വിഭവങ്ങളിലും മാർഗ്ഗനിർദ്ദേശം നേടുകയും ചെയ്യുക.' },
       unmatchedSafety: { title: 'സമാനതകളില്ലാത്ത സുരക്ഷ', description: 'സുരക്ഷാ-പരിശോധിച്ച ജോലികൾ, തത്സമയ ലൊക്കേഷൻ ട്രാക്കിംഗ്, തത്സമയ അലേർട്ടുകൾ എന്നിവ ഉപയോഗിച്ച് ആത്മവിശ്വാസത്തോടെ പ്രവർത്തിക്കുക.' },
@@ -944,9 +1130,35 @@ export const translations = {
       inputPlaceholder: 'നിങ്ങളുടെ സന്ദേശം ടൈപ്പ് ചെയ്യുക...',
       error: 'ക്ഷമിക്കണം, എനിക്ക് നിങ്ങളുടെ അഭ്യർത്ഥന പ്രോസസ്സ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.',
     },
+    careerAdvisor: {
+      title: 'AI കരിയർ ഉപദേശകൻ',
+      description: 'എവിടെ തുടങ്ങണമെന്ന് അറിയില്ലേ? നിങ്ങളുടെ കഴിവും താൽപ്പര്യങ്ങളും ഞങ്ങളോട് പറയൂ, ഞങ്ങളുടെ AI നിങ്ങൾക്കായി ഒരു വ്യക്തിഗത കരിയർ പ്ലാൻ ഉണ്ടാക്കും.',
+      skillsLabel: 'നിങ്ങളുടെ കഴിവുകൾ',
+      skillsPlaceholder: 'ഉദാ., പാചകം, വൃത്തിയാക്കൽ, അല്പം വായിക്കാൻ അറിയാം',
+      interestsLabel: 'നിങ്ങളുടെ താൽപ്പര്യങ്ങൾ',
+      interestsPlaceholder: 'ഉദാ., വസ്ത്രങ്ങൾ ഉണ്ടാക്കൽ, ആളുകളെ സഹായിക്കൽ, ഡ്രൈവിംഗ്',
+      button: 'എൻ്റെ കരിയർ പ്ലാൻ നേടുക',
+      errors: {
+        missingFields: 'ദയവായി നിങ്ങളുടെ കഴിവും താൽപ്പര്യങ്ങളും ഞങ്ങളോട് പറയുക.',
+        generationFailed: 'കരിയർ പ്ലാൻ ഉണ്ടാക്കാൻ കഴിഞ്ഞില്ല. ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'ശുപാർശ ചെയ്യുന്ന ജോലി റോളുകൾ',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'നിങ്ങളുടെ നൈപുണ്യ വികസന പദ്ധതി',
+          nextStep: 'ഒരു മികച്ച കരിയറിലേക്കുള്ള നിങ്ങളുടെ അടുത്ത ചുവട്',
+        },
+        futureCareers: {
+          title: 'നിങ്ങളുടെ ഭാവി കരിയർ പാത',
+        },
+      },
+    }
   },
   mni: {
-    common: { generating: 'শেমজিনবগী থবক চত্থরি...', language: 'লোল', learnMore: 'খঙহনবীয়ু' },
+    common: { generating: 'শেমজিনবগী থবক চত্থরি...', language: 'লোল', learnMore: 'খঙহনবীয়ু', error: 'অশোইবা' },
     header: { settings: 'সেটিংস' },
     footer: { copyright: 'পঙ্গল পীনবগীদমক শেমখিবা। © {{year}} রাইজ নেক্সট। হকশিং পুম্নমক লৌশিনজরে।' },
     tabs: { overview: 'অৱলোকন', employment: 'থবক', business: 'সিনফম', settings: 'সেটিংস' },
@@ -955,6 +1167,10 @@ export const translations = {
       welcomeSubtitle: 'ভারতকী নুপীশিংদা অশোই-অঙাম থোকতনবা থবক থিবা, সিনফম হৌদোকপা অমসুং লেপ্তনা লমজিং-লমতাক অমদি ঙাকশেল ফংনবগীদমক পাঙ্গল পীনবা অপুনবা ইকোসিস্টেম অমা।',
     },
     overview: {
+      careerPath: {
+        title: 'AI কেরিয়র পথ',
+        description: 'ঐখোয়গী AI-দগী ব্যক্তিগত কেরিয়র প্লান অমা ফংবীয়ু, মসিনা নহাক্কীদমক খক্তা থবকশিং অমসুং স্কিলশিং സജেশন তৌই।',
+      },
       jobOpportunities: { title: 'থবককী খুদোংচাবা', description: 'AI-না চান্নহনবগী মতেংনা লাইরিক হেইরবী অমদি হৈতবী নুপীশিংগীদমক ওন্থোকপা য়াবা থবকশিং ফংবীয়ু।' },
       businessAndEntrepreneurship: { title: 'সিনফম অমসুং উদ্যমিতা', description: 'নহাক্কী সিনফমগী ৱাখল্লোনশিংদা AI-গী পাউতাক ফংবীয়ু অমসুং শেনফম অমদি রিসোর্সশিংগীদমক লমজিং-লমতাক ফংবীয়ু।' },
       unmatchedSafety: { title: 'মান্নবা লৈতবা অশোই-অঙাম থোকশেল', description: 'অশোই-অঙাম থোকশেলগীদমক ওন্থোকপা থবকশিং, লাইভ মফম ট্রেকিং অমসুং মতমগা চান্ননা ৱা ফংহনবগা লোইননা থাজবগা লোইননা থবক তৌবীয়ু।' },
@@ -1049,9 +1265,35 @@ export const translations = {
       inputPlaceholder: 'নহাক্কী ৱাহৈ টাইপ তৌবীয়ু...',
       error: 'ঙাকপীয়ু, ঐনা নহাক্কী হায়জবা অদু প্রসেস তৌবা ঙমদ্রে। অমুক হন্না হোৎনবীয়ু।',
     },
+    careerAdvisor: {
+      title: 'AI কেরিয়র سلاਹकार',
+      description: 'কদাইদগী হৌগনি খঙদ্রব্রা? ঐখোয়দা নহাক্কী স্কিলশিং অমসুং ইন্টারেস্টশিং খঙহনবীয়ু, অমসুং ঐখোয়গী AI-না নহাক্কীদমক ব্যক্তিগত কেরিয়র প্লান অমা শেমগনি।',
+      skillsLabel: 'নহাক্কী স্কিলশিং',
+      skillsPlaceholder: 'খু., চাক থোংবা, লুমাই তোইবা, খরা পাবা ঙম্মি',
+      interestsLabel: 'নহাক্কী ইন্টারেস্টশিং',
+      interestsPlaceholder: 'খু., ফী শেম্বা, মীওইবশিংদা মতেং পাংবা, গারী থৌবা',
+      button: 'ঐগী কেরিয়র প্লান ফংবীয়ু',
+      errors: {
+        missingFields: 'নহাক্কী স্কিলশিং অমসুং ইন্টারেস্টশিং ঐখোয়দা খঙহনবীয়ু।',
+        generationFailed: 'কেরিয়র প্লান শেমগৎপা ঙমদ্রে। মতম খরা লেংদুনা অমুক হন্না হোৎনবীয়ু।',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'সজেশন তৌরকপা থবককী রোলশিং',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'নহাক্কী স্কিল দিবলপমেন্ট প্লান',
+          nextStep: 'অফবা কেরিয়র অমগীদমক নহাক্কী মথংগী খোঙথাং',
+        },
+        futureCareers: {
+          title: 'নহাক্কী তুংগী কেরিয়র পথ',
+        },
+      },
+    }
   },
   or: {
-    common: { generating: 'ଜେନେରେଟ୍ କରାଯାଉଛି...', language: 'ଭାଷା', learnMore: 'ଅଧିକ ଜାଣନ୍ତୁ' },
+    common: { generating: 'ଜେନେରେଟ୍ କରାଯାଉଛି...', language: 'ଭାଷା', learnMore: 'ଅଧିକ ଜାଣନ୍ତୁ', error: 'ତ୍ରୁଟି' },
     header: { settings: 'ସେଟିଙ୍ଗ୍‌ସ୍' },
     footer: { copyright: 'ସଶକ୍ତିକରଣ ପାଇଁ ନିର୍ମିତ। © {{year}} ରାଇଜ୍ ନେକ୍ସ୍ଟ। ସର୍ବସ୍ୱତ୍ତ୍ୱ ସଂରକ୍ଷିତ।' },
     tabs: { overview: 'ପର୍ଯ୍ୟବେକ୍ଷଣ', employment: 'ନିଯୁକ୍ତି', business: 'ବ୍ୟବସାୟ', settings: 'ସେଟିଙ୍ଗ୍‌ସ୍' },
@@ -1060,6 +1302,10 @@ export const translations = {
       welcomeSubtitle: 'ଏକ ସମ୍ପୂର୍ଣ୍ଣ ପରିବେଶ ବ୍ୟବସ୍ଥା ଯାହା ଭାରତୀୟ ମହିଳାମାନଙ୍କୁ ସୁରକ୍ଷିତ ଚାକିରି ଖୋଜିବା, ବ୍ୟବସାୟ ଆରମ୍ଭ କରିବା ଏବଂ ନିରନ୍ତର ମାର୍ଗଦର୍ଶନ ଓ ସୁରକ୍ଷା ପାଇବା ପାଇଁ ସଶକ୍ତ କରେ।',
     },
     overview: {
+      careerPath: {
+        title: 'AI କ୍ୟାରିଅର୍ ପଥ',
+        description: 'ଆମ AI ରୁ ଏକ ବ୍ୟକ୍ତିଗତ କ୍ୟାରିଅର୍ ଯୋଜନା ପାଆନ୍ତୁ, ଯାହା କେବଳ ଆପଣଙ୍କ ପାଇଁ ଚାକିରି ଏବଂ କୌଶଳ ପରାମର୍ଶ ଦେଇଥାଏ।',
+      },
       jobOpportunities: { title: 'ଚାକିରି ସୁଯୋଗ', description: 'AI-ଚାଳିତ ମେଳଣ ଦ୍ୱାରା ଶିକ୍ଷିତ ଓ ଅଶିକ୍ଷିତ ମହିଳାଙ୍କ ପାଇଁ ପ୍ରମାଣିତ ଚାକିରି ପ୍ରାପ୍ତ କରନ୍ତୁ।' },
       businessAndEntrepreneurship: { title: 'ବ୍ୟବସାୟ ଓ ଉଦ୍ୟମିତା', description: 'ଆପଣଙ୍କ ବ୍ୟବସାୟିକ ଧାରଣା ଉପରେ AI ମତାମତ ଏବଂ ପାଣ୍ଠି ଓ ସମ୍ବଳ ଉପରେ ମାର୍ଗଦର୍ଶନ ପାଆନ୍ତୁ।' },
       unmatchedSafety: { title: 'ଅତୁଳନୀୟ ସୁରକ୍ଷା', description: 'ସୁରକ୍ଷା-ପ୍ରମାଣିତ ଚାକିରି, ଲାଇଭ୍ ଲୋକେସନ୍ ଟ୍ରାକିଂ ଏବଂ ରିଅଲ୍-ଟାଇମ୍ ଆଲର୍ଟ ସହିତ ଆତ୍ମବିଶ୍ୱାସର ସହିତ କାମ କରନ୍ତୁ।' },
@@ -1083,7 +1329,7 @@ export const translations = {
         jobTitlePlaceholder: 'ଉଦା., ମାଷ୍ଟର ଟେଲର',
         keywordsLabel: 'କୀୱାର୍ଡସ୍',
         keywordsPlaceholder: 'ଉଦା., କାଟିବା, ସିଲେଇ କରିବା, ପ୍ୟାଟର୍ନ ତିଆରି କରିବା, ଟିମ୍ ପର୍ଯ୍ୟବେକ୍ଷଣ',
-        error: { missingFields: 'ଦୟାକରି ଚାକିରି ଶୀର୍ଷକ ଏବଂ କୀୱାର୍ଡ ଉଭୟ ପ୍ରଦାନ କରନ୍ତୁ।', generationFailed: 'ଚାକିରି ବିବରଣୀ ଜେନେରେଟ୍ କରିବାରେ ବିଫଳ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।' },
+        error: { missingFields: 'ଦୟାକରି ଚାକିରି ଶୀର୍ଷକ ଏବଂ କୀୱାର୍ଡ ଉଭୟ ପ୍ରଦାନ କରନ୍ତୁ।', generationFailed: 'ଚାକିରି ବିବରଣୀ ଜେନେରେଟ୍ କରିବାରେ ବିଫଳ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।' },
       },
       generateDescriptionButton: 'ବିବରଣୀ ଜେନେରେଟ୍ କରନ୍ତୁ',
       generatedJobDescription: { title: 'ଜେନେରେଟ୍ ହୋଇଥିବା ଚାକିରି ବିବରଣୀ' },
@@ -1133,10 +1379,10 @@ export const translations = {
         ideaTooShortForPlan: 'ଦୟାକରି ଏକ ବିସ୍ତୃତ ବ୍ୟବସାୟ ଧାରଣା ପ୍ରଦାନ କରନ୍ତୁ (ଅତିକମରେ ୨୦ ଅକ୍ଷର)।',
         planGenerationFailed: 'ବ୍ୟବସାୟ ଯୋଜନା ଜେନେରେଟ୍ କରିବାରେ ବିଫଳ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
         ideaTooShortForPrompt: { title: 'ଧାରଣା ବହୁତ ଛୋଟ', description: 'ଦୟାକରି ପ୍ରଥମେ ଏକ ସଂକ୍ଷିପ୍ତ ବ୍ୟବସାୟ ଧାରଣା ଦିଅନ୍ତୁ (ଅତିକମରେ ୧୦ ଅକ୍ଷର)।' },
-        promptGenerationFailed: { title: 'ପ୍ରମ୍ପ୍ଟ ଜେନେରେସନ୍ ବିଫଳ', description: 'ଏକ ଭଲ ପ୍ରମ୍ପ୍ଟ ଜେନେରେଟ୍ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।' },
-        transcriptionFailed: { title: 'ଟ୍ରାନ୍ସକ୍ରିପସନ୍ ବିଫଳ', description: 'ଅଡିଓ ଟ୍ରାନ୍ସକ୍ରାଇବ୍ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।' },
+        promptGenerationFailed: { title: 'ପ୍ରମ୍ପ୍ଟ ଜେନେରେସନ୍ ବିଫଳ', description: 'ଏକ ଭଲ ପ୍ରମ୍ପ୍ଟ ଜେନେରେଟ୍ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।' },
+        transcriptionFailed: { title: 'ଟ୍ରାନ୍ସକ୍ରିପସନ୍ ବିଫଳ', description: 'ଅଡିଓ ଟ୍ରାନ୍ସକ୍ରାଇବ୍ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।' },
         microphoneError: { title: 'ମାଇକ୍ରୋଫୋନ୍ ତ୍ରୁଟି', description: 'ମାଇକ୍ରୋଫୋନ୍ ଆକ୍ସେସ୍ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ଅନୁମତି ଯାଞ୍ଚ କରନ୍ତୁ।' },
-        playbackFailed: { title: 'ପ୍ଲେବ୍ୟାକ୍ ବିଫଳ', description: 'ବ୍ୟବସାୟ ଯୋଜନା ପାଇଁ ଅଡିଓ ଜେନେରେଟ୍ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।' },
+        playbackFailed: { title: 'ପ୍ଲେବ୍ୟାକ୍ ବିଫଳ', description: 'ବ୍ୟବସାୟ ଯୋଜନା ପାଇଁ ଅଡିଓ ଜେନେରେଟ୍ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।' },
       },
     },
     settings: {
@@ -1154,9 +1400,35 @@ export const translations = {
       inputPlaceholder: 'ଆପଣଙ୍କ ବାର୍ତ୍ତା ଟାଇପ୍ କରନ୍ତୁ...',
       error: 'କ୍ଷମା କରନ୍ତୁ, ମୁଁ ଆପଣଙ୍କ ଅନୁରୋଧ ପ୍ରକ୍ରିୟାକରଣ କରିପାରିଲି ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
     },
+    careerAdvisor: {
+      title: 'AI କ୍ୟାରିଅର୍ ପରାମର୍ଶଦାତା',
+      description: 'କେଉଁଠାରୁ ଆରମ୍ଭ କରିବେ ଜାଣି ନାହାଁନ୍ତି? ଆମକୁ ଆପଣଙ୍କ କୌଶଳ ଏବଂ ଆଗ୍ରହ କୁହନ୍ତୁ, ଏବଂ ଆମ AI ଆପଣଙ୍କ ପାଇଁ ଏକ ବ୍ୟକ୍ତିଗତ କ୍ୟାରିଅର୍ ଯୋଜନା ତିଆରି କରିବ।',
+      skillsLabel: 'ଆପଣଙ୍କ କୌଶଳ',
+      skillsPlaceholder: 'ଉଦା., ରୋଷେଇ, ସଫା କରିବା, ଅଳ୍ପ ପଢ଼ିପାରେ',
+      interestsLabel: 'ଆପଣଙ୍କ ଆଗ୍ରହ',
+      interestsPlaceholder: 'ଉଦା., ପୋଷାକ ତିଆରି କରିବା, ଲୋକଙ୍କୁ ସାହାଯ୍ୟ କରିବା, ଗାଡ଼ି ଚଳାଇବା',
+      button: 'ମୋର କ୍ୟାରିଅର୍ ଯୋଜନା ପାଆନ୍ତୁ',
+      errors: {
+        missingFields: 'ଦୟାକରି ଆମକୁ ଆପଣଙ୍କ କୌଶଳ ଏବଂ ଆଗ୍ରହ ବିଷୟରେ କୁହନ୍ତୁ।',
+        generationFailed: 'କ୍ୟାରିଅର୍ ଯୋଜନା ତିଆରି କରାଯାଇପାରିଲା ନାହିଁ। ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'ସୁପାରିଶ କରାଯାଇଥିବା ଚାକିରି ଭୂମିକା',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'ଆପଣଙ୍କ କୌଶଳ ବିକାଶ ଯୋଜନା',
+          nextStep: 'ଏକ ଉତ୍ତମ କ୍ୟାରିଅର୍ ଦିଗରେ ଆପଣଙ୍କ ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପ',
+        },
+        futureCareers: {
+          title: 'ଆପଣଙ୍କ ଭବିଷ୍ୟତର କ୍ୟାରିଅର୍ ପଥ',
+        },
+      },
+    }
   },
   pa: {
-    common: { generating: 'ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...', language: 'ਭਾਸ਼ਾ', learnMore: 'ਹੋਰ ਜਾਣੋ' },
+    common: { generating: 'ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...', language: 'ਭਾਸ਼ਾ', learnMore: 'ਹੋਰ ਜਾਣੋ', error: 'ਗਲਤੀ' },
     header: { settings: 'ਸੈਟਿੰਗਾਂ' },
     footer: { copyright: 'ਸ਼ਕਤੀਕਰਨ ਲਈ ਬਣਾਇਆ ਗਿਆ। © {{year}} ਰਾਈਜ਼ ਨੈਕਸਟ। ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।' },
     tabs: { overview: 'ਸੰਖੇਪ ਜਾਣਕਾਰੀ', employment: 'ਰੁਜ਼ਗਾਰ', business: 'ਕਾਰੋਬਾਰ', settings: 'ਸੈਟਿੰਗਾਂ' },
@@ -1165,6 +1437,10 @@ export const translations = {
       welcomeSubtitle: 'ਇੱਕ ਸੰਪੂਰਨ ਈਕੋਸਿਸਟਮ ਜੋ ਭਾਰਤੀ ਔਰਤਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਨੌਕਰੀਆਂ ਲੱਭਣ, ਕਾਰੋਬਾਰ ਸ਼ੁਰੂ ਕਰਨ, ਅਤੇ ਨਿਰੰਤਰ ਮਾਰਗਦਰਸ਼ਨ ਅਤੇ ਸੁਰੱਖਿਆ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਸ਼ਕਤੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।',
     },
     overview: {
+      careerPath: {
+        title: 'AI ਕੈਰੀਅਰ ਮਾਰਗ',
+        description: 'ਸਾਡੇ AI ਤੋਂ ਇੱਕ ਵਿਅਕਤੀਗਤ ਕੈਰੀਅਰ ਯੋਜਨਾ ਪ੍ਰਾਪਤ ਕਰੋ, ਜੋ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਲਈ ਨੌਕਰੀਆਂ ਅਤੇ ਹੁਨਰਾਂ ਦਾ ਸੁਝਾਅ ਦਿੰਦੀ ਹੈ।',
+      },
       jobOpportunities: { title: 'ਨੌਕਰੀ ਦੇ ਮੌਕੇ', description: 'AI-ਸੰਚਾਲਿਤ ਮੈਚਿੰਗ ਦੁਆਰਾ ਪੜ੍ਹੀਆਂ-ਲਿਖੀਆਂ ਅਤੇ ਅਨਪੜ੍ਹ ਔਰਤਾਂ ਲਈ ਪ੍ਰਮਾਣਿਤ ਨੌਕਰੀਆਂ ਤੱਕ ਪਹੁੰਚ ਪ੍ਰਾਪਤ ਕਰੋ।' },
       businessAndEntrepreneurship: { title: 'ਕਾਰੋਬਾਰ ਅਤੇ ਉੱਦਮਤਾ', description: 'ਆਪਣੇ ਕਾਰੋਬਾਰੀ ਵਿਚਾਰਾਂ ਤੇ AI ਫੀਡਬੈਕ ਅਤੇ ਫੰਡਿੰਗ ਅਤੇ ਸਰੋਤਾਂ ਤੇ ਮਾਰਗਦਰਸ਼ਨ ਪ੍ਰਾਪਤ ਕਰੋ।' },
       unmatchedSafety: { title: 'ਬੇਮਿਸਾਲ ਸੁਰੱਖਿਆ', description: 'ਸੁਰੱਖਿਆ-ਪ੍ਰਮਾਣਿਤ ਨੌਕਰੀਆਂ, ਲਾਈਵ ਟਿਕਾਣਾ ਟਰੈਕਿੰਗ, ਅਤੇ ਰੀਅਲ-ਟਾਈਮ ਚੇਤਾਵਨੀਆਂ ਨਾਲ ਭਰੋਸੇ ਨਾਲ ਕੰਮ ਕਰੋ।' },
@@ -1259,9 +1535,35 @@ export const translations = {
       inputPlaceholder: 'ਆਪਣਾ ਸੁਨੇਹਾ ਟਾਈਪ ਕਰੋ...',
       error: 'ਮਾਫ ਕਰਨਾ, ਮੈਂ ਤੁਹਾਡੀ ਬੇਨਤੀ ਦੀ ਪ੍ਰਕਿਰਿਆ ਨਹੀਂ ਕਰ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
     },
+    careerAdvisor: {
+      title: 'AI ਕੈਰੀਅਰ ਸਲਾਹਕਾਰ',
+      description: 'ਕਿੱਥੋਂ ਸ਼ੁਰੂ ਕਰਨਾ ਹੈ, ਇਹ ਨਹੀਂ ਜਾਣਦੇ? ਸਾਨੂੰ ਆਪਣੇ ਹੁਨਰ ਅਤੇ ਰੁਚੀਆਂ ਦੱਸੋ, ਅਤੇ ਸਾਡਾ AI ਤੁਹਾਡੇ ਲਈ ਇੱਕ ਵਿਅਕਤੀਗਤ ਕੈਰੀਅਰ ਯੋਜਨਾ ਤਿਆਰ ਕਰੇਗਾ।',
+      skillsLabel: 'ਤੁਹਾਡੇ ਹੁਨਰ',
+      skillsPlaceholder: 'ਜਿਵੇਂ, ਖਾਣਾ ਬਣਾਉਣਾ, ਸਫਾਈ ਕਰਨਾ, ਥੋੜ੍ਹਾ ਪੜ੍ਹ ਸਕਦੀ ਹਾਂ',
+      interestsLabel: 'ਤੁਹਾਡੀਆਂ ਰੁਚੀਆਂ',
+      interestsPlaceholder: 'ਜਿਵੇਂ, ਕੱਪੜੇ ਬਣਾਉਣਾ, ਲੋਕਾਂ ਦੀ ਮਦਦ ਕਰਨਾ, ਗੱਡੀ ਚਲਾਉਣਾ',
+      button: 'ਮੇਰੀ ਕੈਰੀਅਰ ਯੋਜਨਾ ਪ੍ਰਾਪਤ ਕਰੋ',
+      errors: {
+        missingFields: 'ਕਿਰਪਾ ਕਰਕੇ ਸਾਨੂੰ ਆਪਣੇ ਹੁਨਰ ਅਤੇ ਰੁਚੀਆਂ ਬਾਰੇ ਦੱਸੋ।',
+        generationFailed: 'ਕੈਰੀਅਰ ਯੋਜਨਾ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'ਸਿਫਾਰਸ਼ ਕੀਤੇ ਗਏ ਨੌਕਰੀ ਦੇ ਰੋਲ',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'ਤੁਹਾਡੀ ਹੁਨਰ ਵਿਕਾਸ ਯੋਜਨਾ',
+          nextStep: 'ਇੱਕ ਬਿਹਤਰ ਕੈਰੀਅਰ ਵੱਲ ਤੁਹਾਡਾ ਅਗਲਾ ਕਦਮ',
+        },
+        futureCareers: {
+          title: 'ਤੁਹਾਡਾ ਭਵਿੱਖ ਦਾ ਕੈਰੀਅਰ ਮਾਰਗ',
+        },
+      },
+    }
   },
   sat: {
-    common: { generating: 'ତିଆରି କରାଯାଉଛି...', language: 'ଭାଷା', learnMore: 'ଅଧିକ ଜାଣନ୍ତୁ' },
+    common: { generating: 'ତିଆରି କରାଯାଉଛି...', language: 'ଭାଷା', learnMore: 'ଅଧିକ ଜାଣନ୍ତୁ', error: 'ତ୍ରୁଟି' },
     header: { settings: 'ସେଟିଂସ' },
     footer: { copyright: 'ସଶକ୍ତିକରଣ ପାଇଁ ତିଆରି। © {{year}} ରାଇଜ୍ ନେକ୍ସ୍ଟ। ସମସ୍ତ ଅଧିକାର ସୁରକ୍ଷିତ।' },
     tabs: { overview: 'ପର୍ଯ୍ୟବେକ୍ଷଣ', employment: 'ନିଯୁକ୍ତି', business: 'ବ୍ୟବସାୟ', settings: 'ସେଟିଂସ' },
@@ -1270,6 +1572,10 @@ export const translations = {
       welcomeSubtitle: 'ଏକ ସମ୍ପୂର୍ଣ୍ଣ ପରିବେଶ ଯାହା ଭାରତୀୟ ମହିଳାମାନଙ୍କୁ ସୁରକ୍ଷିତ ଚାକିରି ଖୋଜିବା, ବ୍ୟବସାୟ ଆରମ୍ଭ କରିବା ଏବଂ ନିରନ୍ତର ମାର୍ଗଦର୍ଶନ ଓ ସୁରକ୍ଷା ପାଇବା ପାଇଁ ସଶକ୍ତ କରେ।',
     },
     overview: {
+      careerPath: {
+        title: 'AI କ୍ୟାରିଅର୍ ପଥ',
+        description: 'ଆମ AI ରୁ ଏକ ବ୍ୟକ୍ତିଗତ କ୍ୟାରିଅର୍ ଯୋଜନା ପାଆନ୍ତୁ, ଯାହା କେବଳ ଆପଣଙ୍କ ପାଇଁ ଚାକିରି ଏବଂ କୌଶଳ ପରାମର୍ଶ ଦେଇଥାଏ।',
+      },
       jobOpportunities: { title: 'ଚାକିରି ସୁଯୋଗ', description: 'AI-ଚାଳିତ ମେଳଣ ଦ୍ୱାରା ଶିକ୍ଷିତ ଓ ଅଶିକ୍ଷିତ ମହିଳାଙ୍କ ପାଇଁ ପ୍ରମାଣିତ ଚାକିରି ପାଆନ୍ତୁ।' },
       businessAndEntrepreneurship: { title: 'ବ୍ୟବସାୟ ଓ ଉଦ୍ୟମିତା', description: 'ଆପଣଙ୍କ ବ୍ୟବସାୟିକ ଧାରଣା ଉପରେ AI ମତାମତ ଏବଂ ପାଣ୍ଠି ଓ ସମ୍ବଳ ଉପରେ ମାର୍ଗଦର୍ଶନ ପାଆନ୍ତୁ।' },
       unmatchedSafety: { title: 'ଅତୁଳନୀୟ ସୁରକ୍ଷା', description: 'ସୁରକ୍ଷା-ପ୍ରମାଣିତ ଚାକିରି, ଲାଇଭ ଲୋକେସନ ଟ୍ରାକିଂ ଏବଂ ରିଅଲ-ଟାଇମ ଆଲର୍ଟ ସହିତ ଆତ୍ମବିଶ୍ୱାସର ସହିତ କାମ କରନ୍ତୁ।' },
@@ -1293,7 +1599,7 @@ export const translations = {
         jobTitlePlaceholder: 'ଉଦା., ମାଷ୍ଟର ଟେଲର',
         keywordsLabel: 'କୀୱାର୍ଡସ',
         keywordsPlaceholder: 'ଉଦା., କାଟିବା, ସିଲେଇ କରିବା, ପ୍ୟାଟର୍ନ ତିଆରି କରିବା, ଟିମ ପର୍ଯ୍ୟବେକ୍ଷଣ',
-        error: { missingFields: 'ଦୟାକରି ଚାକିରି ଶୀର୍ଷକ ଏବଂ କୀୱାର୍ଡ ଉଭୟ ପ୍ରଦାନ କରନ୍ତୁ।', generationFailed: 'ଚାକିରି ବିବରଣୀ ଜେନେରେଟ କରିବାରେ ବିଫଳ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।' },
+        error: { missingFields: 'ଦୟାକରି ଚାକିରି ଶୀର୍ଷକ ଏବଂ କୀୱାର୍ଡ ଉଭୟ ପ୍ରଦਾਨ କରନ୍ତୁ।', generationFailed: 'ଚାକିରି ବିବରଣୀ ଜେନେରେଟ କରିବାରେ ବିଫଳ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।' },
       },
       generateDescriptionButton: 'ବିବରଣୀ ଜେନେରେଟ କରନ୍ତୁ',
       generatedJobDescription: { title: 'ଜେନେରେଟ ହୋଇଥିବା ଚାକିରି ବିବରଣୀ' },
@@ -1341,12 +1647,12 @@ export const translations = {
       },
       errors: {
         ideaTooShortForPlan: 'ଦୟାକରି ଏକ ବିସ୍ତୃତ ବ୍ୟବସାୟ ଧାରଣା ପ୍ରଦାନ କରନ୍ତୁ (ଅତିକମରେ ୨୦ ଅକ୍ଷର)।',
-        planGenerationFailed: 'ବ୍ୟବସାୟ ଯୋଜନା ଜେନେରେଟ କରିବାରେ ବିଫଳ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+        planGenerationFailed: 'ବ୍ୟବସାୟ ଯୋଜନା ଜେନେରେଟ କରିବାରେ ବିଫଳ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।',
         ideaTooShortForPrompt: { title: 'ଧାରଣା ବହୁତ ଛୋଟ', description: 'ଦୟାକରି ପ୍ରଥମେ ଏକ ସଂକ୍ଷିପ୍ତ ବ୍ୟବସାୟ ଧାରଣା ଦିଅନ୍ତୁ (ଅତିକମରେ ୧୦ ଅକ୍ଷର)।' },
-        promptGenerationFailed: { title: 'ପ୍ରମ୍ପ୍ଟ ଜେନେରେସନ ବିଫଳ', description: 'ଏକ ଭଲ ପ୍ରମ୍ପ୍ଟ ଜେନେରେଟ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।' },
-        transcriptionFailed: { title: 'ଟ୍ରାନ୍ସକ୍ରିପସନ ବିଫଳ', description: 'ଅଡିଓ ଟ୍ରାନ୍ସକ୍ରାଇବ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।' },
+        promptGenerationFailed: { title: 'ପ୍ରମ୍ପ୍ଟ ଜେନେରେସନ ବିଫଳ', description: 'ଏକ ଭଲ ପ୍ରମ୍ପ୍ଟ ଜେନେରେଟ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।' },
+        transcriptionFailed: { title: 'ଟ୍ରାନ୍ସକ୍ରିପସନ ବିଫଳ', description: 'ଅଡିଓ ଟ୍ରାନ୍ସକ୍ରାଇବ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।' },
         microphoneError: { title: 'ମାଇକ୍ରୋଫୋନ ତ୍ରୁଟି', description: 'ମାଇକ୍ରୋଫୋନ ଆକ୍ସେସ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ଅନୁମତି ଯାଞ୍ଚ କରନ୍ତୁ।' },
-        playbackFailed: { title: 'ପ୍ଲେବ୍ୟାକ ବିଫଳ', description: 'ବ୍ୟବସାୟ ଯୋଜନା ପାଇଁ ଅଡିଓ ଜେନେରେଟ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।' },
+        playbackFailed: { title: 'ପ୍ଲେବ୍ୟାକ ବିଫଳ', description: 'ବ୍ୟବସାୟ ଯୋଜନା ପାଇଁ ଅଡିଓ ଜେନେରେଟ କରାଯାଇ ପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।' },
       },
     },
     settings: {
@@ -1362,11 +1668,37 @@ export const translations = {
       open: 'AI ସହାୟକ ଖୋଲନ୍ତୁ',
       selectLanguagePlaceholder: 'ଏକ ଭାଷା ବାଛନ୍ତୁ',
       inputPlaceholder: 'ଆପଣଙ୍କ ବାର୍ତ୍ତା ଟାଇପ କରନ୍ତୁ...',
-      error: 'କ୍ଷମା କରନ୍ତୁ, ମୁଁ ଆପଣଙ୍କ ଅନୁରୋଧ ପ୍ରକ୍ରିୟାକରଣ କରିପାରିଲି ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+      error: 'କ୍ଷମା କରନ୍ତୁ, ମୁଁ ଆପଣଙ୍କ ଅନୁରୋଧ ପ୍ରକ୍ରିୟାକରଣ କରିପାରିଲି ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।',
     },
+    careerAdvisor: {
+      title: 'AI କ୍ୟାରିଅର୍ ପରାମର୍ଶଦାତା',
+      description: 'କେଉଁଠାରୁ ଆରମ୍ଭ କରିବେ ଜାଣି ନାହାଁନ୍ତି? ଆମକୁ ଆପଣଙ୍କ କୌଶଳ ଏବଂ ଆଗ୍ରହ କୁହନ୍ତୁ, ଏବଂ ଆମ AI ଆପଣଙ୍କ ପାଇଁ ଏକ ବ୍ୟକ୍ତିଗତ କ୍ୟାରିଅର୍ ଯୋଜନା ତିଆରି କରିବ।',
+      skillsLabel: 'ଆପଣଙ୍କ କୌଶଳ',
+      skillsPlaceholder: 'ଉଦା., ରୋଷେଇ, ସଫା କରିବା, ଅଳ୍ପ ପଢ଼ିପାରେ',
+      interestsLabel: 'ଆପଣଙ୍କ ଆଗ୍ରହ',
+      interestsPlaceholder: 'ଉଦା., ପୋଷାକ ତିଆରି କରିବା, ଲୋକଙ୍କୁ ସାହାଯ୍ୟ କରିବା, ଗାଡ଼ି ଚଳାଇବା',
+      button: 'ମୋର କ୍ୟାରିଅର୍ ଯୋଜନା ପାଆନ୍ତୁ',
+      errors: {
+        missingFields: 'ଦୟାକରି ଆମକୁ ଆପଣଙ୍କ କୌଶଳ ଏବଂ ଆଗ୍ରହ ବିଷୟରେ କୁହନ୍ତୁ।',
+        generationFailed: 'କ୍ୟାରିଅର୍ ଯୋଜନା ତିଆରି କରାଯାଇପାରିଲା ନାହିଁ। ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟా କରନ୍ତୁ।',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'ସୁପାରିଶ କରାଯାଇଥିବା ଚାକିରି ଭୂମିକା',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'ଆପଣଙ୍କ କୌଶଳ ବିକାଶ ଯୋଜନା',
+          nextStep: 'ଏକ ଉତ୍ତମ କ୍ୟାରିଅର୍ ଦିଗରେ ଆପଣଙ୍କ ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପ',
+        },
+        futureCareers: {
+          title: 'ଆପଣଙ୍କ ଭବିଷ୍ୟତର କ୍ୟାରିଅର୍ ପଥ',
+        },
+      },
+    }
   },
   ta: {
-    common: { generating: 'உருவாக்கப்படுகிறது...', language: 'மொழி', learnMore: 'மேலும் அறிக' },
+    common: { generating: 'உருவாக்கப்படுகிறது...', language: 'மொழி', learnMore: 'மேலும் அறிக', error: 'பிழை' },
     header: { settings: 'அமைப்புகள்' },
     footer: { copyright: 'அதிகாரமளிப்பதற்காக உருவாக்கப்பட்டது. © {{year}} ரைஸ் நெக்ஸ்ட். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.' },
     tabs: { overview: 'கண்ணோட்டம்', employment: 'வேலைவாய்ப்பு', business: 'வணிகம்', settings: 'அமைப்புகள்' },
@@ -1375,6 +1707,10 @@ export const translations = {
       welcomeSubtitle: 'இந்தியப் பெண்களுக்குப் பாதுகாப்பான வேலைகளைக் கண்டறியவும், வணிகங்களைத் தொடங்கவும், நிலையான வழிகாட்டுதலையும் பாதுகாப்பையும் பெறவும் அதிகாரம் அளிக்கும் ஒரு முழுமையான சூழலமைப்பு.',
     },
     overview: {
+      careerPath: {
+        title: 'AI தொழில் பாதை',
+        description: 'எங்கள் AI இலிருந்து ஒரு தனிப்பயனாக்கப்பட்ட தொழில் திட்டத்தைப் பெறுங்கள், இது உங்களுக்காக மட்டுமே வேலைகளையும் திறன்களையும் பரிந்துரைக்கிறது.',
+      },
       jobOpportunities: { title: 'வேலை வாய்ப்புகள்', description: 'AI-ಚಾಲಿತ ಹೊಂದಾಣಿಕೆಯಿಂದ ವಿದ್ಯಾವಂತ ಮತ್ತು ಅವಿದ್ಯಾವಂತ ಮಹಿಳೆಯರಿಗಾಗಿ ಪರಿಶೀಲಿಸಿದ ಉದ್ಯೋಗಗಳನ್ನು ಪ್ರವೇಶಿಸಿ.' },
       businessAndEntrepreneurship: { title: 'வணிகம் மற்றும் தொழில்முனைவு', description: 'உங்கள் வணிக யோசனைகள் மீது AI கருத்தைப் பெறுங்கள் மற்றும் நிதி மற்றும் வளங்கள் மீது வழிகாட்டுதலைப் பெறுங்கள்.' },
       unmatchedSafety: { title: 'இணையற்ற பாதுகாப்பு', description: 'பாதுகாப்பு-சரிபார்க்கப்பட்ட வேலைகள், நேரடி இருப்பிட கண்காணிப்பு மற்றும் நிகழ்நேர எச்சரிக்கைகளுடன் நம்பிக்கையுடன் வேலை செய்யுங்கள்.' },
@@ -1450,7 +1786,7 @@ export const translations = {
         ideaTooShortForPrompt: { title: 'யோசனை மிகவும் சிறியது', description: 'தயచేసి ముందుగా ఒక సంక్షిప్త వ్యాపార ఆలోచనను నమోదు చేయండి (కనీసం 10 అక్షరాలు).' },
         promptGenerationFailed: { title: 'தூண்டுதல் உருவாக்கம் தோல்வியடைந்தது', description: 'சிறந்த தூண்டுதலை உருவாக்க முடியவில்லை. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.' },
         transcriptionFailed: { title: 'படியெடுத்தல் தோல்வியடைந்தது', description: 'ஆடியோவைப் படியெடுக்க முடியவில்லை. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.' },
-        microphoneError: { title: 'மைக்ரோஃபோன் பிழை', description: 'மைக்ரோஃபோனை அணுக முடியவில்லை. ದಯವಿಟ್ಟು ಅನುமதிகளைச் சரிபார்க்கவும்.' },
+        microphoneError: { title: 'மைக்ரோஃபோன் பிழை', description: 'மைக்ரோஃபோனை அணுக முடியவில்லை. ದಯವಿಟ್ಟು ಅನುಮதிகளைச் சரிபார்க்கவும்.' },
         playbackFailed: { title: 'பிளேபேக் தோல்வியடைந்தது', description: 'வணிகத் திட்டத்திற்கான ஆடியோவை உருவாக்க முடியவில்லை. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.' },
       },
     },
@@ -1469,9 +1805,35 @@ export const translations = {
       inputPlaceholder: 'உங்கள் செய்தியைத் தட்டச்சு செய்யவும்...',
       error: 'மன்னிக்கவும், உங்கள் கோரிக்கையைச் செயல்படுத்த முடியவில்லை. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     },
+    careerAdvisor: {
+      title: 'AI தொழில் ஆலோசகர்',
+      description: 'எവിടെ തുടങ്ങണമെന്ന് അറിയില്ലേ? നിങ്ങളുടെ കഴിവും താൽപ്പര്യങ്ങളും ഞങ്ങളോട് പറയൂ, ഞങ്ങളുടെ AI നിങ്ങൾക്കായി ഒരു വ്യക്തിഗത കരിയർ പ്ലാൻ ഉണ്ടാക്കും.',
+      skillsLabel: 'உங்கள் திறன்கள்',
+      skillsPlaceholder: 'எ.கா., சமையல், சுத்தம் செய்தல், கொஞ்சம் படிக்க முடியும்',
+      interestsLabel: 'உங்கள் ஆர்வங்கள்',
+      interestsPlaceholder: 'எ.கா., ஆடைகள் தயாரித்தல், மக்களுக்கு உதவுதல், வாகனம் ஓட்டுதல்',
+      button: 'எனது தொழில் திட்டத்தைப் பெறுங்கள்',
+      errors: {
+        missingFields: 'தயచేసి మీ నైపుణ్యాలు మరియు ఆసక్తులను మాకు తెలియజేయండి.',
+        generationFailed: 'தொழில் திட்டத்தை உருவாக்க முடியவில்லை. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'பரிந்துரைக்கப்பட்ட வேலைப் பாத்திரங்கள்',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'உங்கள் திறன் மேம்பாட்டுத் திட்டம்',
+          nextStep: 'சிறந்த தொழிலுக்கான உங்கள் அடுத்த படி',
+        },
+        futureCareers: {
+          title: 'உங்கள் எதிர்கால தொழில் பாதை',
+        },
+      },
+    }
   },
   te: {
-    common: { generating: 'సృష్టించబడుతోంది...', language: 'భాష', learnMore: 'మరింత తెలుసుకోండి' },
+    common: { generating: 'సృష్టించబడుతోంది...', language: 'భాష', learnMore: 'మరింత తెలుసుకోండి', error: 'దోషం' },
     header: { settings: 'సెట్టింగ్‌లు' },
     footer: { copyright: 'సాధికారత కోసం నిర్మించబడింది. © {{year}} రైజ్ నెక్స్ట్. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి.' },
     tabs: { overview: 'అవలోకనం', employment: 'ఉద్యోగం', business: 'వ్యాపారం', settings: 'సెట్టింగ్‌లు' },
@@ -1480,6 +1842,10 @@ export const translations = {
       welcomeSubtitle: 'భారతీయ మహిళలకు సురక్షితమైన ఉద్యోగాలను కనుగొనడానికి, వ్యాపారాలను ప్రారంభించడానికి మరియు నిరంతర మార్గదర్శకత్వం మరియు రక్షణను పొందడానికి అధికారం ఇచ్చే పూర్తి పర్యావరణ వ్యవస్థ.',
     },
     overview: {
+      careerPath: {
+        title: 'AI కెరీర్ మార్గం',
+        description: 'మా AI నుండి వ్యక్తిగతీకరించిన కెరీర్ ప్రణాళికను పొందండి, ఇది మీ కోసం ఉద్యోగాలు మరియు నైపుణ్యాలను సూచిస్తుంది.',
+      },
       jobOpportunities: { title: 'ఉద్యోగ అవకాశాలు', description: 'AI-ఆధారిత మ్యాచింగ్ ద్వారా విద్యావంతులైన మరియు అవిద్యావంతులైన మహిళల కోసం ధృవీకరించబడిన ఉద్యోగాలను యాక్సెస్ చేయండి.' },
       businessAndEntrepreneurship: { title: 'వ్యాపారం మరియు వ్యవస్థాపకత', description: 'మీ వ్యాపార ఆలోచనలపై AI అభిప్రాయాన్ని మరియు నిధులు మరియు వనరులపై మార్గదర్శకత్వాన్ని పొందండి.' },
       unmatchedSafety: { title: 'అసాటిలేని భద్రత', description: 'భద్రత-ధృవీకరించబడిన ఉద్యోగాలు, ప్రత్యక్ష స్థాన ట్రాకింగ్ మరియు నిజ-సమయ హెచ్చరికలతో విశ్వాసంగా పని చేయండి.' },
@@ -1574,6 +1940,32 @@ export const translations = {
       inputPlaceholder: 'మీ సందేశాన్ని టైప్ చేయండి...',
       error: 'క్షమించండి, నేను మీ అభ్యర్థనను ప్రాసెస్ చేయలేకపోయాను. దయచేసి మళ్లీ ప్రయత్నించండి.',
     },
+    careerAdvisor: {
+      title: 'AI కెరీర్ సలహాదారు',
+      description: 'ఎక్కడ ప్రారంభించాలో తెలియదా? మీ నైపుణ్యాలు మరియు ఆసక్తులను మాకు చెప్పండి, మరియు మా AI మీ కోసం వ్యక్తిగతీకరించిన కెరీర్ ప్రణాళికను సృష్టిస్తుంది.',
+      skillsLabel: 'మీ నైపుణ్యాలు',
+      skillsPlaceholder: 'ఉదా., వంట, శుభ్రపరచడం, కొద్దిగా చదవగలను',
+      interestsLabel: 'మీ ఆసక్తులు',
+      interestsPlaceholder: 'ఉదా., బట్టలు తయారు చేయడం, ప్రజలకు సహాయం చేయడం, డ్రైవింగ్',
+      button: 'నా కెరీర్ ప్రణాళికను పొందండి',
+      errors: {
+        missingFields: 'దయచేసి మీ నైపుణ్యాలు మరియు ఆసక్తులను మాకు తెలియజేయండి.',
+        generationFailed: 'కెరీర్ ప్రణాళికను రూపొందించలేకపోయాము. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.',
+      },
+      results: {
+        jobSuggestions: {
+          title: 'సిఫార్సు చేయబడిన ఉద్యోగ పాత్రలు',
+          immediateFit: 'तत्काल उपयुक्त',
+        },
+        skillPlan: {
+          title: 'మీ నైపుణ్య అభివృద్ధి ప్రణాళిక',
+          nextStep: 'మెరుగైన కెరీర్ వైపు మీ తదుపరి అడుగు',
+        },
+        futureCareers: {
+          title: 'మీ భవిష్యత్ కెరీర్ మార్గం',
+        },
+      },
+    }
   },
 };
 
