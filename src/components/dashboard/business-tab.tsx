@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { useTranslations } from '@/hooks/use-translations';
 import { CareerAdvisor } from './career-advisor';
+import { BusinessBrandingGenerator } from './business-branding-generator';
 
 const languages = [
   { name: 'English', code: 'en-IN' },
@@ -203,6 +204,7 @@ export function BusinessTab() {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <div className="lg:col-span-2 space-y-8">
         <CareerAdvisor />
+        <BusinessBrandingGenerator />
         <Card>
           <form action={formAction}>
             <CardHeader>
