@@ -2,7 +2,7 @@
 
 import { useActionState, useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Landmark, Loader2, Mic, Play, Square, Languages, Wand2 } from 'lucide-react';
+import { ArrowRight, Landmark, Loader2, Mic, Play, Square, Languages, Wand2, FileText } from 'lucide-react';
 import { generateBusinessPlan } from '@/ai/flows/generate-business-plan';
 import { generateBusinessPrompt } from '@/ai/flows/generate-business-prompt';
 import { textToSpeech } from '@/ai/flows/text-to-speech-flow';
@@ -56,6 +56,13 @@ const indianBanks = [
   { name: 'Bank of Baroda', descriptionKey: 'bob.description', website: 'https://www.bankofbaroda.in' },
   { name: 'HDFC Bank', descriptionKey: 'hdfc.description', website: 'https://www.hdfcbank.com' },
   { name: 'ICICI Bank', descriptionKey: 'icici.description', website: 'https://www.icicibank.com' },
+];
+
+const registrationHelp = [
+  { name: 'GST Registration', descriptionKey: 'gst.description', benefitsKey: 'gst.benefits' },
+  { name: 'MSME Registration', descriptionKey: 'msme.description', benefitsKey: 'msme.benefits' },
+  { name: 'FSSAI License', descriptionKey: 'fssai.description', benefitsKey: 'fssai.benefits' },
+  { name: 'Trademark Basics', descriptionKey: 'trademark.description', benefitsKey: 'trademark.benefits' },
 ];
 
 function SubmitButton({ pending }: { pending: boolean }) {
@@ -295,6 +302,25 @@ export function BusinessTab() {
             </CardContent>
             <CardFooter>
               <Button variant="secondary" className="w-full">{t('common.learnMore')}</Button>
+            </CardFooter>
+          </Card>
+        ))}
+
+        <h2 className="text-2xl font-bold font-headline mt-8">{t('business.registration.title')}</h2>
+        {registrationHelp.map(item => (
+          <Card key={item.name}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-xl">
+                <FileText className="text-primary h-5 w-5"/>
+                {t(`business.registration.items.${item.name.toLowerCase().replace(/ /g, '').replace(/,/g, '')}.name`)}
+              </CardTitle>
+              <CardDescription>{t(`business.registration.items.${item.descriptionKey}`)}</CardDescription>
+            </CardHeader>
+            <CardContent className="text-sm space-y-2">
+               <p><strong>{t('business.registration.benefits')}:</strong> {t(`business.registration.items.${item.benefitsKey}`)}</p>
+            </CardContent>
+            <CardFooter>
+                <Button variant="secondary" className="w-full">{t('common.learnMore')}</Button>
             </CardFooter>
           </Card>
         ))}
