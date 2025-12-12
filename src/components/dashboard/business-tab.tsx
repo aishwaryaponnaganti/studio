@@ -1,8 +1,9 @@
+
 'use client';
 
 import { useActionState, useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Landmark, Loader2, Mic, Play, Square, Languages, Wand2, FileText, PiggyBank, Shield, GitCompareArrows, CalendarClock, TrendingUp } from 'lucide-react';
+import { ArrowRight, Landmark, Loader2, Mic, Play, Square, Languages, Wand2, FileText, PiggyBank, Shield, GitCompareArrows, CalendarClock, TrendingUp, Users, LocateFixed } from 'lucide-react';
 import { generateBusinessPlan } from '@/ai/flows/generate-business-plan';
 import { generateBusinessPrompt } from '@/ai/flows/generate-business-prompt';
 import { textToSpeech } from '@/ai/flows/text-to-speech-flow';
@@ -17,6 +18,8 @@ import { useToast } from '@/hooks/use-toast';
 import { useTranslations } from '@/hooks/use-translations';
 import { CareerAdvisor } from './career-advisor';
 import { BusinessBrandingGenerator } from './business-branding-generator';
+import { Switch } from '../ui/switch';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 
 const languages = [
   { name: 'English', code: 'en-IN' },
@@ -105,6 +108,12 @@ export function BusinessTab() {
   const audioChunksRef = useRef<Blob[]>([]);
   const audioPlayerRef = useRef<HTMLAudioElement | null>(null);
   const { toast } = useToast();
+  
+  const [monitoring, setMonitoring] = useState(false);
+  const [shareSchedule, setShareSchedule] = useState(false);
+  const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
+  const [locationError, setLocationError] = useState<string | null>(null);
+
 
   useEffect(() => {
     // @ts-ignore
@@ -191,6 +200,49 @@ export function BusinessTab() {
     } catch (err) {
       console.error('Microphone Error:', err);
       toast({ variant: 'destructive', title: t('business.errors.microphoneError.title'), description: t('business.errors.microphoneError.description') });
+    }
+  };
+  
+    const handleMonitoringChange = (checked: boolean) => {
+    setMonitoring(checked);
+    if (checked) {
+      setLocationError(null);
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          setLocation({
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+          });
+          toast({
+            title: t('employment.monitoring.enabled.title'),
+            description: t('employment.monitoring.enabled.description'),
+          });
+        },
+        (error) => {
+          console.error('Geolocation Error:', error);
+          let description = t('employment.monitoring.error.unknown');
+          if (error.code === error.PERMISSION_DENIED) {
+            description = t('employment.monitoring.error.permissionDenied');
+          } else if (error.code === error.POSITION_UNAVAILABLE) {
+            description = t('employment.monitoring.error.unavailable');
+          }
+          setLocationError(description);
+          toast({
+            variant: 'destructive',
+            title: t('employment.monitoring.error.title'),
+            description,
+          });
+          setMonitoring(false);
+          setLocation(null);
+        }
+      );
+    } else {
+      setLocation(null);
+      setLocationError(null);
+      toast({
+        title: t('employment.monitoring.disabled.title'),
+        description: t('employment.monitoring.disabled.description'),
+      });
     }
   };
 
@@ -297,7 +349,56 @@ export function BusinessTab() {
       </div>
 
       <div className="space-y-6">
-        <h2 className="text-2xl font-bold font-headline">{t('business.funding.title')}</h2>
+        <Card className="sticky top-20">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2"><Users className="text-primary"/> {t('employment.familySafety.title')}</CardTitle>
+            <CardDescription>{t('employment.familySafety.description')}</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center space-x-4 p-4 border rounded-lg bg-background">
+              <div className='flex-grow'>
+                <Label htmlFor="safety-monitoring-business" className="font-medium flex items-center gap-2">
+                  <LocateFixed className='h-4 w-4'/>
+                  {monitoring ? t('employment.monitoring.monitoringActive') : t('employment.monitoring.enableMonitoring')}
+                </Label>
+                 <p className="text-xs text-muted-foreground mt-1">{t('employment.familySafety.liveLocation')}</p>
+              </div>
+              <Switch id="safety-monitoring-business" checked={monitoring} onCheckedChange={handleMonitoringChange} />
+            </div>
+             <div className="flex items-center space-x-4 p-4 border rounded-lg bg-background">
+              <div className='flex-grow'>
+                <Label htmlFor="share-schedule-business" className="font-medium flex items-center gap-2">
+                  <CalendarClock className='h-4 w-4'/>
+                  {t('employment.familySafety.shareSchedule.label')}
+                </Label>
+                <p className="text-xs text-muted-foreground mt-1">{t('employment.familySafety.shareSchedule.description')}</p>
+              </div>
+              <Switch id="share-schedule-business" checked={shareSchedule} onCheckedChange={setShareSchedule} />
+            </div>
+
+            {monitoring && location && (
+               <Alert>
+                <LocateFixed className="h-4 w-4" />
+                <AlertTitle>{t('employment.monitoring.status.title')}</AlertTitle>
+                <AlertDescription>
+                  {t('employment.monitoring.status.description', { lat: location.latitude.toFixed(4), long: location.longitude.toFixed(4) })}
+                </AlertDescription>
+              </Alert>
+            )}
+             {locationError && (
+              <Alert variant="destructive">
+                <LocateFixed className="h-4 w-4" />
+                <AlertTitle>{t('employment.monitoring.error.title')}</AlertTitle>
+                <AlertDescription>{locationError}</AlertDescription>
+              </Alert>
+            )}
+            <Button variant="destructive" className="w-full">
+              {t('employment.monitoring.sendAlertButton')}
+            </Button>
+          </CardContent>
+        </Card>
+
+        <h2 className="text-2xl font-bold font-headline mt-8">{t('business.funding.title')}</h2>
         {fundingSchemes.map(scheme => (
           <Card key={scheme.name}>
             <CardHeader>
@@ -370,3 +471,5 @@ export function BusinessTab() {
     </div>
   );
 }
+
+    
