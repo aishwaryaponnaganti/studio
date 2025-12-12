@@ -2,7 +2,7 @@
 
 import { useActionState, useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Landmark, Loader2, Mic, Play, Square, Languages, Wand2, FileText } from 'lucide-react';
+import { ArrowRight, Landmark, Loader2, Mic, Play, Square, Languages, Wand2, FileText, PiggyBank, Shield, GitCompareArrows, CalendarClock, TrendingUp } from 'lucide-react';
 import { generateBusinessPlan } from '@/ai/flows/generate-business-plan';
 import { generateBusinessPrompt } from '@/ai/flows/generate-business-prompt';
 import { textToSpeech } from '@/ai/flows/text-to-speech-flow';
@@ -63,6 +63,14 @@ const registrationHelp = [
   { name: 'MSME Registration', descriptionKey: 'msme.description', benefitsKey: 'msme.benefits' },
   { name: 'FSSAI License', descriptionKey: 'fssai.description', benefitsKey: 'fssai.benefits' },
   { name: 'Trademark Basics', descriptionKey: 'trademark.description', benefitsKey: 'trademark.benefits' },
+];
+
+const financialTools = [
+  { name: 'sipCalculator', icon: TrendingUp },
+  { name: 'autoSaving', icon: PiggyBank },
+  { name: 'insurance', icon: Shield },
+  { name: 'loanComparison', icon: GitCompareArrows },
+  { name: 'emiPlanner', icon: CalendarClock },
 ];
 
 function SubmitButton({ pending }: { pending: boolean }) {
@@ -306,6 +314,22 @@ export function BusinessTab() {
           </Card>
         ))}
 
+        <h2 className="text-2xl font-bold font-headline mt-8">{t('business.financialTools.title')}</h2>
+        {financialTools.map(tool => (
+          <Card key={tool.name}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-xl">
+                <tool.icon className="text-primary h-5 w-5" />
+                {t(`business.financialTools.tools.${tool.name}.title`)}
+              </CardTitle>
+              <CardDescription>{t(`business.financialTools.tools.${tool.name}.description`)}</CardDescription>
+            </CardHeader>
+            <CardFooter>
+                <Button variant="secondary" className="w-full">{t('business.financialTools.button')}</Button>
+            </CardFooter>
+          </Card>
+        ))}
+        
         <h2 className="text-2xl font-bold font-headline mt-8">{t('business.registration.title')}</h2>
         {registrationHelp.map(item => (
           <Card key={item.name}>
