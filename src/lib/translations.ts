@@ -310,18 +310,35 @@ export const translations = {
     },
     settings: {
       title: 'Application Settings',
-      description: 'Manage your language, notification, and theme preferences.',
+      description: 'Manage your app preferences and account settings.',
       language: {
         label: 'Language',
         placeholder: 'Select language',
       },
       notifications: {
-        label: 'Push Notifications',
-        description: 'Receive updates about new jobs and features.',
+        title: 'Notification Preferences',
+        description: 'Choose what updates you want to receive.',
+        jobAlerts: {
+          label: 'Job Alerts',
+          description: 'Get notified about new job opportunities matching your profile.',
+        },
+        projectAlerts: {
+          label: 'Freelance Project Alerts',
+          description: 'Receive alerts for new freelance projects in your skill category.',
+        },
       },
       darkMode: {
         label: 'Dark Mode',
         description: 'Switch between light and dark themes.',
+      },
+      privacy: {
+        title: 'Privacy & Safety',
+        description: 'Manage your safety settings and personal data.',
+        trustedContacts: {
+          label: 'Trusted Contacts',
+          description: 'Add or remove family members for your Family Safety Sync.',
+          button: 'Manage',
+        },
       },
     },
     assistant: {
@@ -711,18 +728,35 @@ export const translations = {
     },
     settings: {
       title: 'एप्लिकेशन सेटिंग्स',
-      description: 'अपनी भाषा, अधिसूचना और थीम प्राथमिकताएं प्रबंधित करें।',
+      description: 'अपनी ऐप प्राथमिकताएं और खाता सेटिंग्स प्रबंधित करें।',
       language: {
         label: 'भाषा',
         placeholder: 'भाषा चुनें',
       },
       notifications: {
-        label: 'पुश सूचनाएं',
-        description: 'नई नौकरियों और सुविधाओं के बारे में अपडेट प्राप्त करें।',
+        title: 'अधिसूचना प्राथमिकताएं',
+        description: 'चुनें कि आप कौन से अपडेट प्राप्त करना चाहते हैं।',
+        jobAlerts: {
+          label: 'नौकरी अलर्ट',
+          description: 'अपनी प्रोफ़ाइल से मेल खाने वाले नए नौकरी के अवसरों के बारे में सूचित करें।',
+        },
+        projectAlerts: {
+          label: 'फ्रीलांस प्रोजेक्ट अलर्ट',
+          description: 'अपनी कौशल श्रेणी में नए फ्रीलांस प्रोजेक्ट के लिए अलर्ट प्राप्त करें।',
+        },
       },
       darkMode: {
         label: 'डार्क मोड',
         description: 'लाइट और डार्क थीम के बीच स्विच करें।',
+      },
+      privacy: {
+        title: 'गोपनीयता और सुरक्षा',
+        description: 'अपनी सुरक्षा सेटिंग्स और व्यक्तिगत डेटा प्रबंधित करें।',
+        trustedContacts: {
+          label: 'विश्वसनीय संपर्क',
+          description: 'अपनी पारिवारिक सुरक्षा सिंक के लिए परिवार के सदस्यों को जोड़ें या हटाएं।',
+          button: 'प्रबंधित करें',
+        },
       },
     },
     assistant: {
