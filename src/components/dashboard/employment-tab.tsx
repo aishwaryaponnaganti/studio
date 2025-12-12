@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useActionState, useState } from 'react';
-import { Building, MapPin, Shield, Star, LocateFixed, Loader2, ArrowRight, Link as LinkIcon } from 'lucide-react';
+import { Building, MapPin, Shield, Star, LocateFixed, Loader2, ArrowRight, Link as LinkIcon, CalendarClock, Users } from 'lucide-react';
 import { generateJobDescription } from '@/ai/flows/generate-job-descriptions';
 
 import { Badge } from '@/components/ui/badge';
@@ -68,6 +68,7 @@ function SubmitButton({ pending }: { pending: boolean }) {
 export function EmploymentTab() {
   const { t } = useTranslations();
   const [monitoring, setMonitoring] = useState(false);
+  const [shareSchedule, setShareSchedule] = useState(false);
   const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
   const [state, formAction, isPending] = useActionState(generateJobDescriptionAction, null);
@@ -247,34 +248,49 @@ export function EmploymentTab() {
       <div>
         <Card className="sticky top-20">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><LocateFixed className="text-primary"/> {t('employment.safetyMonitoring.title')}</CardTitle>
-            <CardDescription>{t('employment.safetyMonitoring.description')}</CardDescription>
+            <CardTitle className="flex items-center gap-2"><Users className="text-primary"/> {t('employment.familySafety.title')}</CardTitle>
+            <CardDescription>{t('employment.familySafety.description')}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center space-x-4 p-4 border rounded-lg bg-background">
-              <Label htmlFor="safety-monitoring" className="text-base font-medium flex-grow">
-                {monitoring ? t('employment.safetyMonitoring.monitoringActive') : t('employment.safetyMonitoring.enableMonitoring')}
-              </Label>
+              <div className='flex-grow'>
+                <Label htmlFor="safety-monitoring" className="font-medium flex items-center gap-2">
+                  <LocateFixed className='h-4 w-4'/>
+                  {monitoring ? t('employment.monitoring.monitoringActive') : t('employment.monitoring.enableMonitoring')}
+                </Label>
+                 <p className="text-xs text-muted-foreground mt-1">{t('employment.familySafety.liveLocation')}</p>
+              </div>
               <Switch id="safety-monitoring" checked={monitoring} onCheckedChange={handleMonitoringChange} />
             </div>
+             <div className="flex items-center space-x-4 p-4 border rounded-lg bg-background">
+              <div className='flex-grow'>
+                <Label htmlFor="share-schedule" className="font-medium flex items-center gap-2">
+                  <CalendarClock className='h-4 w-4'/>
+                  {t('employment.familySafety.shareSchedule.label')}
+                </Label>
+                <p className="text-xs text-muted-foreground mt-1">{t('employment.familySafety.shareSchedule.description')}</p>
+              </div>
+              <Switch id="share-schedule" checked={shareSchedule} onCheckedChange={setShareSchedule} />
+            </div>
+
             {monitoring && location && (
                <Alert>
                 <LocateFixed className="h-4 w-4" />
-                <AlertTitle>{t('employment.safetyMonitoring.status.title')}</AlertTitle>
+                <AlertTitle>{t('employment.monitoring.status.title')}</AlertTitle>
                 <AlertDescription>
-                  {t('employment.safetyMonitoring.status.description', { lat: location.latitude.toFixed(4), long: location.longitude.toFixed(4) })}
+                  {t('employment.monitoring.status.description', { lat: location.latitude.toFixed(4), long: location.longitude.toFixed(4) })}
                 </AlertDescription>
               </Alert>
             )}
              {locationError && (
               <Alert variant="destructive">
                 <LocateFixed className="h-4 w-4" />
-                <AlertTitle>{t('employment.safetyMonitoring.error.title')}</AlertTitle>
+                <AlertTitle>{t('employment.monitoring.error.title')}</AlertTitle>
                 <AlertDescription>{locationError}</AlertDescription>
               </Alert>
             )}
             <Button variant="destructive" className="w-full">
-              {t('employment.safetyMonitoring.sendAlertButton')}
+              {t('employment.monitoring.sendAlertButton')}
             </Button>
           </CardContent>
         </Card>
