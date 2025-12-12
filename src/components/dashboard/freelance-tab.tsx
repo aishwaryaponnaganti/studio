@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -9,6 +10,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
+import { CareerAdvisor } from './career-advisor';
 
 const freelancers = [
   { 
@@ -77,6 +79,8 @@ export function FreelanceTab() {
 
   return (
     <div className="space-y-12">
+       <CareerAdvisor />
+       
        <div className="text-center">
         <h1 className="text-3xl font-bold font-headline text-foreground">{t('freelance.title')}</h1>
         <p className="mt-2 text-lg text-muted-foreground">{t('freelance.description')}</p>
