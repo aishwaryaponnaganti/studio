@@ -17,6 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '../ui/textarea';
 import { useTranslations } from '@/hooks/use-translations';
 import { CareerAdvisor } from './career-advisor';
+import { InterviewSimulator } from './interview-simulator';
 
 const jobs = [
     // Professional Jobs
@@ -189,6 +190,7 @@ export function EmploymentTab() {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <div className="lg:col-span-2 space-y-8">
         <CareerAdvisor />
+        <InterviewSimulator />
         <div>
           <h2 className="text-2xl font-bold font-headline mb-4">{t('employment.professionalJobsTitle')}</h2>
           <div className="grid gap-6 md:grid-cols-2">
