@@ -1,3 +1,4 @@
+
 export const translations = {
   en: {
     common: {
@@ -36,9 +37,9 @@ export const translations = {
         title: 'Business & Entrepreneurship',
         description: 'Get AI feedback on your business ideas and guidance on funding and resources.',
       },
-      unmatchedSafety: {
-        title: 'Unmatched Safety',
-        description: 'Work confidently with safety-verified jobs, live location tracking, and real-time alerts.',
+      fraudProtection: {
+        title: 'AI Fraud Protection',
+        description: 'Stay safe with an AI layer that detects scam messages, fake employers, and risky websites.',
       },
       fundingAssistance: {
         title: 'Funding Assistance',
@@ -437,9 +438,9 @@ export const translations = {
         title: 'व्यवसाय और उद्यमिता',
         description: 'अपने व्यावसायिक विचारों पर AI से प्रतिक्रिया प्राप्त करें और धन और संसाधनों पर मार्गदर्शन प्राप्त करें।',
       },
-      unmatchedSafety: {
-        title: 'अद्वितीय सुरक्षा',
-        description: 'सुरक्षा-सत्यापित नौकरियों, लाइव लोकेशन ट्रैकिंग और रीयल-टाइम अलर्ट के साथ आत्मविश्वास से काम करें।',
+      fraudProtection: {
+        title: 'AI धोखाधड़ी से सुरक्षा',
+        description: 'घोटाले के संदेशों, नकली नियोक्ताओं और जोखिम भरी वेबसाइटों का पता लगाने वाली AI परत से सुरक्षित रहें।',
       },
       fundingAssistance: {
         title: 'धन सहायता',
@@ -817,11 +818,11 @@ export const translations = {
       },
       jobOpportunities: { title: 'চাকৰিৰ সুযোগ', description: 'AI-চালিত মিলৰ দ্বাৰা শিক্ষিত আৰু অশিক্ষিত মহিলাৰ বাবে প্ৰমাণিত চাকৰি লাভ কৰক।' },
       businessAndEntrepreneurship: { title: 'ব্যৱসায় আৰু উদ্যমিতা', description: 'আপোনাৰ ব্যৱসায়িক ধাৰণাবোৰৰ ওপৰত AI মতামত লাভ কৰক আৰু পুঁজি আৰু সম্পদৰ ওপৰত নিৰ্দেশনা লাভ কৰক।' },
-      unmatchedSafety: { title: 'অতুলনীয় সুৰক্ষা', description: 'সুৰক্ষা-প্ৰমাণিত চাকৰি, লাইভ অৱস্থান ট্ৰেকিং, আৰু ৰিয়েল-টাইম সতৰ্কতাৰ সৈতে আত্মবিশ্বাসেৰে কাম কৰক।' },
+      fraudProtection: { title: 'AI প্ৰবঞ্চনা সুৰক্ষা', description: 'কেলেংকাৰী বাৰ্তা, ভুৱা নিয়োগকৰ্তা, আৰু বিপদসংকুল ৱেবছাইট ধৰা পেলোৱা এটা AI স্তৰৰ সৈতে সুৰক্ষিত থাকক।' },
       fundingAssistance: { title: 'পুঁজিৰ সহায়', description: 'AI-চালিত নিৰ্দেশনাৰ সৈতে চৰকাৰী আঁচনি, বেংক ঋণ, আৰু ফিনটেক বিকল্পসমূহ অন্বেষণ কৰক।' },
       aiAssistant: { title: 'AI সহায়ক', description: 'আপোনাৰ ২৪/৭ ব্যক্তিগত সহায়ক ২৪টা ভাৰতীয় ভাষাত আপোনাৰ সকলো প্ৰশ্নৰ বাবে উপলব্ধ।' },
       safetyMonitoring: { title: 'সুৰক্ষা নিৰীক্ষণ', description: 'কামৰ বাবে ভ্ৰমণ কৰোঁতে আপোনাৰ সুৰক্ষা নিশ্চিত কৰিবলৈ সুৰক্ষিত অৱস্থান ট্ৰেকিং প্ৰণালী।' },
-      appSettings: { title: 'এপ ছেটিংছ', description: 'আপোনাৰ ভাষা, অধিসূচনা, আৰু অন্য এপ্লিকেচন পছন্দসমূহ अनुकूलিত কৰক।' },
+      appSettings: { title: 'এপ ছেটিংছ', description: 'আপোনাৰ ভাষা, অধিসূচনা, আৰু অন্য এপ্লিকেচন পছন্দসমূহ अनुकूलित কৰক।' },
       freelance: { title: 'ফ্ৰীলান্স বজাৰ', description: 'এটা সুৰक्षित, কেৱল মহিলাৰ বাবে মঞ্চত আপোনাৰ সেৱা আগবঢ়াওক, প্ৰকল্প বিচাৰক আৰু দূৰৰ পৰা উপাৰ্জন কৰক।' }
     },
     employment: {

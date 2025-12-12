@@ -1,6 +1,7 @@
+
 'use client';
 
-import { Bot, Briefcase, Handshake, Lightbulb, LocateFixed, Shield, Settings, Sparkles, Users } from 'lucide-react';
+import { Bot, Briefcase, Handshake, Lightbulb, LocateFixed, Shield, Settings, Sparkles, Users, ShieldAlert } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -85,10 +86,10 @@ export function Dashboard({ activeTab, setActiveTab, theme, onThemeChange, onLan
               </Card>
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><Shield className="text-primary"/> {t('overview.unmatchedSafety.title')}</CardTitle>
+                  <CardTitle className="flex items-center gap-2"><ShieldAlert className="text-primary"/> {t('overview.fraudProtection.title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription>{t('overview.unmatchedSafety.description')}</CardDescription>
+                  <CardDescription>{t('overview.fraudProtection.description')}</CardDescription>
                 </CardContent>
               </Card>
               <Card>
