@@ -19,19 +19,19 @@ import { useTranslations } from '@/hooks/use-translations';
 import { CareerAdvisor } from './career-advisor';
 
 const jobs = [
-    // Educated Jobs from various sources
-    { id: 1, title: 'Senior React Developer', company: 'Tech Mahindra', location: 'Bangalore', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Naukri.com' },
-    { id: 2, title: 'Digital Marketing Manager', company: 'Growthify', location: 'Remote', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'LinkedIn' },
-    { id: 3, title: 'Data Scientist', company: 'Tata Consultancy Services', location: 'Hyderabad', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Foundit' },
-    { id: 4, title: 'Registered Nurse', company: 'Apollo Hospital', location: 'Delhi', type: 'Educated', safety: 5, imageId: 'job-corporate', source: 'Indeed' },
+    // Professional Jobs
+    { id: 1, title: 'Senior React Developer', company: 'Tech Mahindra', location: 'Bangalore', type: 'Professional', safety: 5, imageId: 'job-corporate', source: 'Naukri.com' },
+    { id: 2, title: 'Digital Marketing Manager', company: 'Growthify', location: 'Remote', type: 'Professional', safety: 5, imageId: 'job-corporate', source: 'LinkedIn' },
+    { id: 3, title: 'Data Scientist', company: 'Tata Consultancy Services', location: 'Hyderabad', type: 'Professional', safety: 5, imageId: 'job-corporate', source: 'Foundit' },
+    { id: 4, title: 'Registered Nurse', company: 'Apollo Hospital', location: 'Delhi', type: 'Professional', safety: 5, imageId: 'job-corporate', source: 'Indeed' },
 
-    // Uneducated/Semi-skilled Jobs from various sources
-    { id: 5, title: 'Housekeeping Staff', company: 'Urban Company', location: 'Mumbai', type: 'Uneducated', safety: 4, imageId: 'job-tailor', source: 'Apna App' },
-    { id: 6, title: 'Food Delivery Partner', company: 'Swiggy', location: 'Pune', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'Swiggy Partner App' },
-    { id: 7, title: 'Cook for Household', company: 'Private Residence (via Helper4U)', location: 'Chennai', type: 'Uneducated', safety: 4, imageId: 'job-tailor', source: 'Helper4U' },
-    { id: 8, title: 'Garment Factory Worker', company: 'Shahi Exports (via WorkIndia)', location: 'Tiruppur', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'WorkIndia' },
-    { id: 9, title: 'Electrician Helper', company: 'Local Contractor', location: 'Kolkata', type: 'Uneducated', safety: 3, imageId: 'job-tailor', source: 'OLX Jobs' },
-    { id: 10, title: 'Child Care / Nanny', company: 'BookMyBai Verified', location: 'Noida', type: 'Uneducated', safety: 5, imageId: 'job-tailor', source: 'BookMyBai' }
+    // Home-Based & Local Jobs
+    { id: 5, title: 'Housekeeping Staff', company: 'Urban Company', location: 'Mumbai', type: 'Local', safety: 4, imageId: 'job-tailor', source: 'Apna App' },
+    { id: 6, title: 'Food Delivery Partner', company: 'Swiggy', location: 'Pune', type: 'Local', safety: 3, imageId: 'job-tailor', source: 'Swiggy Partner App' },
+    { id: 7, title: 'Cook for Household', company: 'Private Residence (via Helper4U)', location: 'Chennai', type: 'Local', safety: 4, imageId: 'job-tailor', source: 'Helper4U' },
+    { id: 8, title: 'Garment Factory Worker', company: 'Shahi Exports (via WorkIndia)', location: 'Tiruppur', type: 'Local', safety: 3, imageId: 'job-tailor', source: 'WorkIndia' },
+    { id: 9, title: 'Helper in Small Store', company: 'Local Kirana Store', location: 'Kolkata', type: 'Local', safety: 3, imageId: 'job-tailor', source: 'OLX Jobs' },
+    { id: 10, title: 'Child Care / Nanny', company: 'BookMyBai Verified', location: 'Noida', type: 'Local', safety: 5, imageId: 'job-tailor', source: 'BookMyBai' }
 ];
 
 function SafetyRating({ rating }: { rating: number }) {
@@ -92,8 +92,8 @@ export function EmploymentTab() {
   }
 
 
-  const educatedJobs = jobs.filter(job => job.type === 'Educated');
-  const uneducatedJobs = jobs.filter(job => job.type === 'Uneducated');
+  const professionalJobs = jobs.filter(job => job.type === 'Professional');
+  const localJobs = jobs.filter(job => job.type === 'Local');
 
   const handleMonitoringChange = (checked: boolean) => {
     setMonitoring(checked);
@@ -160,8 +160,8 @@ export function EmploymentTab() {
             <Building className="h-4 w-4" /> {job.company}
           </CardDescription>
           <div className="flex justify-between items-center pt-2">
-            <Badge variant={job.type === 'Educated' ? 'default' : 'secondary'}>
-              {job.type === 'Educated' ? t('employment.jobType.educated') : t('employment.jobType.uneducated')}
+            <Badge variant={job.type === 'Professional' ? 'default' : 'secondary'}>
+              {job.type === 'Professional' ? t('employment.jobType.professional') : t('employment.jobType.local')}
             </Badge>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <MapPin className="h-4 w-4" /> {job.location}
@@ -190,17 +190,17 @@ export function EmploymentTab() {
       <div className="lg:col-span-2 space-y-8">
         <CareerAdvisor />
         <div>
-          <h2 className="text-2xl font-bold font-headline mb-4">{t('employment.educatedJobsTitle')}</h2>
+          <h2 className="text-2xl font-bold font-headline mb-4">{t('employment.professionalJobsTitle')}</h2>
           <div className="grid gap-6 md:grid-cols-2">
-            {educatedJobs.map(job => (
+            {professionalJobs.map(job => (
               <JobCard key={job.id} job={job} />
             ))}
           </div>
         </div>
         <div>
-          <h2 className="text-2xl font-bold font-headline mb-4">{t('employment.uneducatedJobsTitle')}</h2>
+          <h2 className="text-2xl font-bold font-headline mb-4">{t('employment.localJobsTitle')}</h2>
           <div className="grid gap-6 md:grid-cols-2">
-            {uneducatedJobs.map(job => (
+            {localJobs.map(job => (
               <JobCard key={job.id} job={job} />
             ))}
           </div>
@@ -245,7 +245,7 @@ export function EmploymentTab() {
       <div>
         <Card className="sticky top-20">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Shield /> {t('employment.safetyMonitoring.title')}</CardTitle>
+            <CardTitle className="flex items-center gap-2"><LocateFixed className="text-primary"/> {t('employment.safetyMonitoring.title')}</CardTitle>
             <CardDescription>{t('employment.safetyMonitoring.description')}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
