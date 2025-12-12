@@ -29,6 +29,24 @@
       "description": "Illustrations of coins and currency notes.",
       "imageUrl": "https://images.unsplash.com/photo-1624953187665-7d41d0ade16e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtb25leSUyMGZpbmFuY2V8ZW58MHx8fHwxNzYxOTY2NTgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "money finance"
+    },
+    {
+      "id": "freelancer-1",
+      "description": "A female graphic designer working on a laptop.",
+      "imageUrl": "https://images.unsplash.com/photo-1629334803979-c5d9a0d2a84a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmZW1hbGUlMjBkZXNpZ25lcnxlbnwwfHx8fDE3NjE5NzU0MTh8MA&ixlib=rb-4.1.0&q=80&w=400",
+      "imageHint": "female designer"
+    },
+    {
+      "id": "freelancer-2",
+      "description": "A woman writing in a notebook.",
+      "imageUrl": "https://images.unsplash.com/photo-1512820790803-83ca734da794?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMHdyaXRpbmd8ZW58MHx8fHwxNzYxOTc1NDUxfDA&ixlib=rb-4.1.0&q=80&w=400",
+      "imageHint": "woman writing"
+    },
+    {
+      "id": "freelancer-3",
+      "description": "A woman cooking in a kitchen.",
+      "imageUrl": "https://images.unsplash.com/photo-1581347611394-0479d2331599?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGNvb2tpbmd8ZW58MHx8fHwxNzYxOTc1NDc4fDA&ixlib=rb-4.1.0&q=80&w=400",
+      "imageHint": "woman cooking"
     }
   ]
 }

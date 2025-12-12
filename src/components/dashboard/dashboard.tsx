@@ -1,11 +1,12 @@
 'use client';
 
-import { Bot, Briefcase, Handshake, Lightbulb, LocateFixed, Shield, Settings, Sparkles } from 'lucide-react';
+import { Bot, Briefcase, Handshake, Lightbulb, LocateFixed, Shield, Settings, Sparkles, Users } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { EmploymentTab } from './employment-tab';
 import { BusinessTab } from './business-tab';
+import { FreelanceTab } from './freelance-tab';
 import { MultilingualAssistant } from './multilingual-assistant';
 import { SettingsTab } from './settings-tab';
 import { useTranslations } from '@/hooks/use-translations';
@@ -34,10 +35,11 @@ export function Dashboard({ activeTab, setActiveTab, theme, onThemeChange, onLan
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-4 max-w-3xl mx-auto h-auto p-2">
+          <TabsList className="grid w-full grid-cols-5 max-w-4xl mx-auto h-auto p-2">
             <TabsTrigger value="overview" className="py-2 sm:text-base">{t('tabs.overview')}</TabsTrigger>
             <TabsTrigger value="employment" className="py-2 sm:text-base">{t('tabs.employment')}</TabsTrigger>
             <TabsTrigger value="business" className="py-2 sm:text-base">{t('tabs.business')}</TabsTrigger>
+            <TabsTrigger value="freelance" className="py-2 sm:text-base">{t('tabs.freelance')}</TabsTrigger>
             <TabsTrigger value="settings" className="py-2 sm:text-base">{t('tabs.settings')}</TabsTrigger>
           </TabsList>
           
@@ -68,6 +70,17 @@ export function Dashboard({ activeTab, setActiveTab, theme, onThemeChange, onLan
                 </CardHeader>
                 <CardContent>
                   <CardDescription>{t('overview.businessAndEntrepreneurship.description')}</CardDescription>
+                </CardContent>
+              </Card>
+               <Card 
+                className="cursor-pointer hover:bg-muted/50 transition-colors"
+                onClick={() => setActiveTab('freelance')}
+              >
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2"><Users className="text-primary"/> {t('overview.freelance.title')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription>{t('overview.freelance.description')}</CardDescription>
                 </CardContent>
               </Card>
               <Card>
@@ -122,6 +135,10 @@ export function Dashboard({ activeTab, setActiveTab, theme, onThemeChange, onLan
 
           <TabsContent value="business" className="mt-6">
             <BusinessTab />
+          </TabsContent>
+
+          <TabsContent value="freelance" className="mt-6">
+            <FreelanceTab />
           </TabsContent>
 
           <TabsContent value="settings" className="mt-6">
